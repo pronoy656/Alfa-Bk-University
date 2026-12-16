@@ -38,50 +38,51 @@ export default function ProgramDetailPage() {
     Calculator: <Calculator className="h-4 w-4 text-slate-600" />,
   };
 
+  // Lecturer subject follows the program's faculty, so non-finance
+  // programs never show placeholder finance lecturers.
+  const lecturerSubjectByFaculty: Record<string, string> = {
+    "finance-trade-accounting": "International Finance",
+    "foreign-languages": "English Language and Literature",
+    "management-sports": "Sports Management",
+    "information-technologies": "Information Technologies",
+    "mathematics-computer-science": "Mathematics and Computer Science",
+    psychology: "Psychology",
+  };
+  const lecturerSubject =
+    lecturerSubjectByFaculty[program.facultySlug] ||
+    program.faculty.replace(/^Faculty of /, "");
+
   const defaultLecturers = [
     {
       name: "Prof. Sarah Chen",
-      role: "Professor of International Finance",
-      bio: "Prof. Sarah Chen is combining economic theory with finance, preparing graduates for careers in banking, finance, and business consulting.",
       photo:
         "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
     },
     {
       name: "Dr. David Miller",
-      role: "Professor of International Finance",
-      bio: "Dr. David Miller is a comprehensive professor of international finance preparing graduates for careers in banking, finance, and business consulting.",
       photo:
         "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80",
     },
     {
       name: "Dr. Sarai Dinso",
-      role: "Professor of International Finance",
-      bio: "Dr. David Miller is conducting economic theory with financial practice, preparing graduates for careers in banking, finance, and best consulting.",
       photo:
         "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80",
     },
     {
       name: "Prof. John Coe",
-      role: "Professor of International Finance",
-      bio: "Dr. David Miller is a marketing economic economic financial practice, preparing graduates for careers in banking, finance, and best consulting.",
       photo:
         "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
     },
     {
-      name: "Dr. David Miller",
-      role: "Professor of International Finance",
-      bio: "Dr. David Miller is a comprehensive professor of international finance graduates for career in finance, banking and business consulting.",
-      photo:
-        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
-    },
-    {
       name: "Dr. Dara Miller",
-      role: "Professor of International Finance",
-      bio: "Prof. Sarah Chen is combining economic economic theory with mechanics, preparing graduates for careers in in banking, finance, and business consulting.",
       photo:
         "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=400&q=80",
     },
-  ];
+  ].map((lecturer) => ({
+    ...lecturer,
+    role: `Professor of ${lecturerSubject}`,
+    bio: `${lecturer.name} teaches ${lecturerSubject} in the ${program.title} program at the ${program.faculty}.`,
+  }));
 
   const lecturers = program.lecturers || defaultLecturers;
 
@@ -352,7 +353,7 @@ export default function ProgramDetailPage() {
                     <div className="flex items-center justify-between py-1 border-b border-slate-100">
                       <span className="text-slate-400">ECTS Credits</span>
                       <span className="font-semibold text-slate-900">
-                        {program.details?.ectsCredits || 180}
+                        {program.details?.ectsCredits || program.ects.replace(/[^0-9]/g, "")}
                       </span>
                     </div>
                     <div className="flex items-center justify-between py-1 border-b border-slate-100">
@@ -370,7 +371,7 @@ export default function ProgramDetailPage() {
                     <div className="flex items-center justify-between py-1 border-b border-slate-100">
                       <span className="text-slate-400">Faculty</span>
                       <span className="font-semibold text-slate-900 text-right">
-                        {program.details?.faculty || "Finance, Trade & Accounting"}
+                        {program.details?.faculty || program.faculty.replace(/^Faculty of /, "")}
                       </span>
                     </div>
                     <div className="flex items-center justify-between py-1">
@@ -417,7 +418,7 @@ export default function ProgramDetailPage() {
                   Study Structure
                 </SectionHeading>
                 <Subtitle className="mt-1 text-slate-500">
-                  3 years • 6 semesters • 180 ECTS total
+                  {program.duration} • {parseInt(program.duration, 10) * 2} semesters • {program.ects} total
                 </Subtitle>
               </div>
 

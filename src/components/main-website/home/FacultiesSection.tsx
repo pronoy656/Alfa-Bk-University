@@ -3,24 +3,14 @@ import { ArrowUpRight } from "lucide-react";
 import { TitleSubtitle } from "@/components/shared";
 
 export default function FacultiesSection() {
+  // The six faculties in src/data/faculties.json, with matching names,
+  // routes, and colors.
   const faculties = [
     {
-      name: "Finance, Trade &\nAccounting",
+      name: "Finance, Trade and\nAccounting",
       href: "/faculties/finance-trade-accounting",
       bg: "bg-[#998472]",
       hoverBg: "hover:bg-[#8d7967]",
-    },
-    {
-      name: "Information\nTechnologies",
-      href: "/faculties/information-technologies",
-      bg: "bg-[#257DD4]",
-      hoverBg: "hover:bg-[#1f6ebc]",
-    },
-    {
-      name: "Management in Sport",
-      href: "/faculties/management-sports",
-      bg: "bg-[#708090]",
-      hoverBg: "hover:bg-[#627180]",
     },
     {
       name: "Foreign Languages",
@@ -29,40 +19,28 @@ export default function FacultiesSection() {
       hoverBg: "hover:bg-[#cb4f48]",
     },
     {
-      name: "Economics & Political\nSciences",
-      href: "/programs",
-      bg: "bg-[#BE9F5A]",
-      hoverBg: "hover:bg-[#ab8e4e]",
+      name: "Management in Sports",
+      href: "/faculties/management-sports",
+      bg: "bg-[#708090]",
+      hoverBg: "hover:bg-[#627180]",
     },
     {
-      name: "Arts",
-      href: "/programs",
-      bg: "bg-[#BC3B7B]",
-      hoverBg: "hover:bg-[#a6306a]",
+      name: "Information\nTechnologies",
+      href: "/faculties/information-technologies",
+      bg: "bg-[#257DD4]",
+      hoverBg: "hover:bg-[#1f6ebc]",
     },
     {
-      name: "Mathematics &\nComputer Science",
+      name: "Mathematics and\nComputer Science",
       href: "/faculties/mathematics-computer-science",
       bg: "bg-[#6F52B2]",
       hoverBg: "hover:bg-[#60449e]",
     },
     {
-      name: "Entrepreneurship",
-      href: "/programs",
-      bg: "bg-[#96B837]",
-      hoverBg: "hover:bg-[#84a32e]",
-    },
-    {
-      name: "Creative Industries",
-      href: "/programs",
-      bg: "bg-[#E27429]",
-      hoverBg: "hover:bg-[#cb651f]",
-    },
-    {
-      name: "Law",
-      href: "/programs",
-      bg: "bg-[#8B2929]",
-      hoverBg: "hover:bg-[#772121]",
+      name: "Psychology",
+      href: "/faculties/psychology",
+      bg: "bg-[#E11D48]",
+      hoverBg: "hover:bg-[#be123c]",
     },
   ];
 
@@ -79,8 +57,8 @@ export default function FacultiesSection() {
           className="mb-10 fade-up-scroll"
         />
 
-        {/* 10 Colorful Faculty Cards Grid (5 columns x 2 rows) */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+        {/* 6 Colorful Faculty Cards Grid (3 columns x 2 rows) */}
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
           {faculties.map((fac, idx) => (
             <Link
               key={idx}

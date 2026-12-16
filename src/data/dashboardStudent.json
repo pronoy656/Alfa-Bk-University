@@ -34,10 +34,10 @@
       "instructor": "Dr. Hasan",
       "room": "Room 204",
       "time": "11:00 AM",
-      "code": "CSE-310"
+      "code": "CSE-311"
     },
     {
-      "title": "Computer Architecture",
+      "title": "Computer Networks",
       "instructor": "Prof. Milan",
       "room": "Lab 3",
       "time": "02:00 PM",
@@ -54,7 +54,7 @@
     },
     {
       "title": "UML Architecture & Class Diagrams",
-      "course": "Software Engineering (CSE-310)",
+      "course": "Software Engineering (CSE-311)",
       "due": "Due Oct 30, 11:59 PM",
       "status": "Pending",
       "statusType": "pending"
@@ -80,7 +80,7 @@
     },
     {
       "id": "cse-310",
-      "code": "CSE-310",
+      "code": "CSE-311",
       "title": "Software Engineering",
       "credits": 3.0,
       "instructor": "Dr. Tariq Hasan",
@@ -91,7 +91,7 @@
     {
       "id": "cse-315",
       "code": "CSE-315",
-      "title": "Computer Architecture",
+      "title": "Computer Networks",
       "credits": 3.0,
       "instructor": "Prof. Dr. Milan Stanković",
       "schedule": "Mon, Thu (02:00 PM - 03:30 PM)",

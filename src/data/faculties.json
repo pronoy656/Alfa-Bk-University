@@ -10,7 +10,7 @@
       "hasMSc": true,
       "hasPhD": true
     },
-    "about": "The Faculty of Finance, Trade and Accounting is one of the founding faculties of Alfa BK University, established in 1993. It offers programs at Basic Higher Education, Master, and Doctoral levels in economics, finance, marketing, trade, and accounting. The faculty combines strong theoretical foundations with practical, industry-oriented education and active connections to the Serbian and regional financial sectors.",
+    "about": "The Faculty of Finance, Trade and Accounting is one of the founding faculties of Alfa BK University, established in 1993. It offers programs at Bachelor, Master, and PhD levels in economics, finance, marketing, trade, and accounting. The faculty combines strong theoretical foundations with practical, industry-oriented education and active connections to the Serbian and regional financial sectors.",
     "whyStudyHere": [
       "Experienced faculty with active backgrounds in banking, finance, and business consulting",
       "Modern curriculum aligned with EU standards and Serbian regulatory framework",
@@ -32,7 +32,7 @@
         "duration": "3 years • 180 ECTS",
         "badge": "BSc",
         "badgeStyle": "bg-blue-50 text-blue-700 border-blue-200",
-        "href": "/programs/economics-and-finance"
+        "href": "/programs/economics-finance"
       },
       {
         "id": "marketing-management-trade",
@@ -43,7 +43,7 @@
         "duration": "3 years • 180 ECTS",
         "badge": "BSc",
         "badgeStyle": "bg-purple-50 text-purple-700 border-purple-200",
-        "href": "/programs/marketing-management-and-trade"
+        "href": "/programs/marketing-management-trade"
       },
       {
         "id": "trade",
@@ -65,7 +65,7 @@
         "duration": "3 years • 180 ECTS",
         "badge": "BSc",
         "badgeStyle": "bg-pink-50 text-pink-700 border-pink-200",
-        "href": "/programs/accounting-and-auditing"
+        "href": "/programs/accounting-auditing"
       },
       {
         "id": "economics",
@@ -84,14 +84,14 @@
       "description": "Advanced study in financial analysis, investment, and corporate finance.",
       "duration": "2 years • 120 ECTS",
       "badge": "MSc",
-      "href": "/programs/master-finance"
+      "href": "/programs/finance-master"
     },
     "phdProgram": {
       "title": "Economy and Business",
       "description": "Doctoral research program in economics and business for academic and applied research careers.",
       "duration": "3 years • 180 ECTS",
       "badge": "PhD",
-      "href": "/programs/doctoral-economy-business"
+      "href": "/programs/economy-business-phd"
     },
     "color": "#998472"
   },
@@ -101,7 +101,7 @@
     "subtitle": "Anglistics at BSc and MSc level — preparing graduates for careers in linguistics, translation, teaching, and communication.",
     "bgImage": "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?auto=format&fit=crop&w=2000&q=80",
     "badges": {
-      "programCount": "2 programs",
+      "programCount": "3 programs",
       "hasBSc": true,
       "hasMSc": true,
       "hasPhD": false
@@ -358,7 +358,7 @@
     "subtitle": "Clinical, cognitive, developmental, and organizational psychology for the understanding of human behavior.",
     "bgImage": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=2000&q=80",
     "badges": {
-      "programCount": "3 programs",
+      "programCount": "4 programs",
       "hasBSc": true,
       "hasMSc": true,
       "hasPhD": true
@@ -407,7 +407,7 @@
       "href": "/programs/master-clinical-psychology"
     },
     "phdProgram": {
-      "title": "Doctoral Studies in Psychology",
+      "title": "Psychology",
       "description": "Doctoral dissertation research in neuropsychology, health psychology, and behavioral science.",
       "duration": "3 years • 180 ECTS",
       "badge": "PhD",

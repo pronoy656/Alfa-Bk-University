@@ -40,11 +40,11 @@ export default function ProgramsPage() {
 
   const getBadgeStyle = (level: string) => {
     switch (level) {
-      case "Basic Higher Education":
+      case "Bachelor":
         return "bg-blue-50 text-blue-700 border-blue-200/60";
-      case "Master Program":
+      case "Master":
         return "bg-purple-50 text-purple-700 border-purple-200/60";
-      case "Doctoral Studies":
+      case "PhD":
         return "bg-amber-50 text-amber-700 border-amber-200/60";
       default:
         return "bg-slate-50 text-slate-700 border-slate-200";
