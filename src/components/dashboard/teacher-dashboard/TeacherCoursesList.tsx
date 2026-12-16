@@ -5,6 +5,7 @@ import { Plus } from "lucide-react";
 import { TeacherCourse } from "@/components/dashboard/types";
 import { dashboardTeacherData } from "@/data";
 import UploadLectureModal from "./UploadLectureModal";
+import { courseByCode } from "./teacherData";
 
 interface TeacherCoursesListProps {
   onSelectCourse: (courseId: string) => void;
@@ -14,9 +15,7 @@ export default function TeacherCoursesList({
   onSelectCourse,
 }: TeacherCoursesListProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedCourseForLecture, setSelectedCourseForLecture] = useState(
-    "Database Management System (CSE-305)"
-  );
+  const [selectedCourseForLecture, setSelectedCourseForLecture] = useState("CSE-305");
   const courses = dashboardTeacherData.courses as TeacherCourse[];
 
   return (
@@ -28,13 +27,13 @@ export default function TeacherCoursesList({
             My Courses
           </h1>
           <p className="mt-1 text-xs sm:text-sm text-slate-500">
-            4 active courses this semester · Fall 2026 Semester
+            {courses.length} active courses this semester · Fall 2026 Semester
           </p>
         </div>
         <button
           type="button"
           onClick={() => {
-            setSelectedCourseForLecture("Database Management System (CSE-305)");
+            setSelectedCourseForLecture("CSE-305");
             setIsModalOpen(true);
           }}
           className="inline-flex items-center gap-1.5 rounded-xl bg-[#C69234] hover:bg-[#B87A1E] px-4 py-2.5 text-xs font-bold text-white shadow-2xs transition active:scale-95 cursor-pointer self-start sm:self-auto"
@@ -56,7 +55,7 @@ export default function TeacherCoursesList({
               {/* Top Row: Code Badge + Enrolled Count */}
               <div className="flex items-center justify-between gap-2">
                 <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
-                  {course.code} · {course.credits} Credits
+                  {course.code} · {course.credits} Credits · {courseByCode(course.code).section}
                 </span>
                 <span className="text-xs font-bold text-[#C69234]">
                   {course.enrolled} Students Enrolled
@@ -65,7 +64,7 @@ export default function TeacherCoursesList({
 
               {/* Course Title */}
               <h2 className="mt-4 text-lg font-bold text-slate-900 group-hover:text-blue-700 transition">
-                {course.title}
+                {courseByCode(course.code).title}
               </h2>
 
               {/* Progress Bar in Gold matching Figma */}
@@ -98,7 +97,7 @@ export default function TeacherCoursesList({
       <UploadLectureModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
-        defaultCourse={selectedCourseForLecture}
+        defaultCourseCode={selectedCourseForLecture}
       />
     </div>
   );

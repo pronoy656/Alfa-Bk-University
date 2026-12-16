@@ -7,6 +7,10 @@ import {
   TrendingUp,
   Calendar,
   Bell,
+  ClipboardCheck,
+  FolderOpen,
+  Mail,
+  Settings,
 } from "lucide-react";
 import { DashboardNavItem, DashboardUser } from "@/components/dashboard/types";
 
@@ -63,9 +67,34 @@ export const teacherNavItems: DashboardNavItem[] = [
     href: "/dashboard/teacher/routine",
   },
   {
+    id: "exam-duties",
+    label: "Exam Duties",
+    icon: ClipboardCheck,
+    href: "/dashboard/teacher/exam-duties",
+  },
+  {
     id: "announcements",
     label: "Announcements",
     icon: Bell,
     href: "/dashboard/teacher/announcements",
+  },
+  {
+    id: "documents",
+    label: "Documents",
+    icon: FolderOpen,
+    href: "/dashboard/teacher/documents",
+  },
+  {
+    id: "messages",
+    label: "Messages",
+    icon: Mail,
+    badge: "1",
+    href: "/dashboard/teacher/messages",
+  },
+  {
+    id: "settings",
+    label: "Settings",
+    icon: Settings,
+    href: "/dashboard/teacher/settings",
   },
 ];
