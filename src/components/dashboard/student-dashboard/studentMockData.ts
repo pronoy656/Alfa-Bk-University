@@ -201,6 +201,260 @@ export const catalogCourses: CatalogCourse[] = [
 
 export const enrolledCourses = catalogCourses.filter((c) => c.enrolled);
 
+// ── Course-aware detail content (Lectures / Materials / Announcements) ──
+// Keyed by catalog course id so every course detail page shows its own
+// lectures, materials and instructor announcements instead of one shared
+// mock. Topics follow each course description above.
+export interface CourseLecture { title: string; dur: string; date: string; watched: boolean }
+export interface CourseMaterial { name: string; size: string; type: string; date: string }
+export interface CourseAnnouncement { date: string; title: string; text: string }
+export interface CourseQuizQuestion {
+  id: number;
+  type: "MCQ" | "True/False" | "Short Answer";
+  question: string;
+  options?: string[];
+  correct?: number;
+  acceptedKeywords?: string[];
+}
+
+export interface CourseContent {
+  lectures: CourseLecture[];
+  quizTitle: string;
+  previousQuizTitle: string;
+  quizTopic: string;
+  quizQuestions: CourseQuizQuestion[];
+  materials: CourseMaterial[];
+  materialsNote: string;
+  announcements: CourseAnnouncement[];
+}
+
+interface CourseTopicSet {
+  lectures: string[];
+  textbook: string;
+  labFile?: { name: string; type: string };
+  quizTopic: string;
+  assignmentTopic: string;
+}
+
+const courseTopics: Record<string, CourseTopicSet> = {
+  "cse-305": {
+    lectures: ["Introduction to DBMS Architecture", "Relational Model & Keys", "Entity Relationship (ER) Diagrams", "Extended ER & Constraints", "Relational Algebra Operations", "Basic SQL & DDL Operations", "Complex Joins, Subqueries & Aggregates", "Views, Triggers and Stored Procedures", "Functional Dependencies & Closure", "First, Second and Third Normal Forms", "Boyce-Codd Normal Form (BCNF)", "BCNF vs 3NF Decomposition & Minimal Covers"],
+    textbook: "Silberschatz - Database System Concepts (7th Edition).pdf",
+    labFile: { name: "University DB Sample Schema Dump & Data Seeder.sql", type: "SQL Script" },
+    quizTopic: "Boyce-Codd Normal Form and minimal keys",
+    assignmentTopic: "Normalization",
+  },
+  "cse-311": {
+    lectures: ["Introduction to Software Engineering & SDLC Models", "Agile Methods: Scrum and Kanban in Practice", "Requirements Elicitation Techniques", "Writing Functional & Non-Functional Requirements", "Use Case Modeling and User Stories", "UML Class and Sequence Diagrams", "Software Architecture Styles & Patterns", "Design Patterns: Creational and Structural", "Design Patterns: Behavioral & Anti-Patterns", "Unit, Integration and System Testing", "Code Reviews, CI/CD and Release Management", "Software Project Estimation & Risk Management"],
+    textbook: "Sommerville - Software Engineering (10th Edition).pdf",
+    labFile: { name: "SRS Template & UML Diagram Examples.zip", type: "Template Pack" },
+    quizTopic: "requirements engineering and UML modeling",
+    assignmentTopic: "Software Requirements Specification (SRS)",
+  },
+  "cse-315": {
+    lectures: ["Introduction to Computer Networks & the Internet", "OSI vs TCP/IP Layered Models", "Physical Layer, Media and Encoding", "Data Link Layer & Error Detection", "Ethernet, Switching and VLANs", "IPv4 Addressing and Subnetting", "Routing Algorithms: Distance Vector & Link State", "TCP vs UDP and Reliable Data Transfer", "Congestion Control in TCP", "DNS, HTTP and Application Layer Protocols", "Network Security: TLS, Firewalls and VPNs", "Packet Analysis Lab with Wireshark"],
+    textbook: "Kurose & Ross - Computer Networking: A Top-Down Approach.pdf",
+    labFile: { name: "Wireshark Capture Files & Lab Worksheets.zip", type: "Lab Pack" },
+    quizTopic: "TCP congestion control and subnetting",
+    assignmentTopic: "Packet Trace Analysis",
+  },
+  "cse-320": {
+    lectures: ["How the Web Works: HTTP, Browsers and Servers", "Semantic HTML & Accessible Markup", "Modern CSS: Flexbox, Grid and Responsive Design", "JavaScript Essentials & DOM Manipulation", "TypeScript for Frontend Development", "React Components, Props and State", "Hooks, Forms and Data Fetching", "Next.js Routing, Layouts and Server Components", "REST API Design and Integration", "Authentication, Sessions and JWT", "Testing, Performance and SEO Basics", "Deployment, CI/CD and Monitoring"],
+    textbook: "MDN Web Docs - Frontend Developer Handbook.pdf",
+    labFile: { name: "Starter Project Template & API Collection.zip", type: "Starter Pack" },
+    quizTopic: "React hooks and REST API design",
+    assignmentTopic: "Full-Stack Web Application",
+  },
+  "cse-201": {
+    lectures: ["Introduction to Data Structures & Complexity Analysis", "Arrays, Strings and Dynamic Arrays", "Linked Lists: Singly, Doubly and Circular", "Stacks and Queues with Applications", "Recursion and Divide & Conquer", "Binary Trees and Tree Traversals", "Binary Search Trees & Balancing (AVL)", "Heaps and Priority Queues", "Hash Tables and Collision Handling", "Graphs: Representation, BFS and DFS", "Sorting Algorithms Compared", "Searching, Tries and Course Review"],
+    textbook: "Cormen et al. - Introduction to Algorithms (CLRS).pdf",
+    labFile: { name: "Data Structures Lab Problems & Test Cases.zip", type: "Lab Pack" },
+    quizTopic: "tree traversals and hashing",
+    assignmentTopic: "Graph Traversal Implementation",
+  },
+  "cse-401": {
+    lectures: ["Introduction to Artificial Intelligence & Agents", "Problem Solving as Search", "Uninformed Search: BFS, DFS and UCS", "Informed Search: Greedy and A*", "Adversarial Search & Game Trees", "Constraint Satisfaction Problems", "Logic and Knowledge Representation", "Probabilistic Reasoning & Bayes Nets", "Machine Learning Foundations", "Supervised Learning: Regression & Classification", "Neural Networks and Deep Learning Basics", "AI Ethics, Safety and Course Review"],
+    textbook: "Russell & Norvig - Artificial Intelligence: A Modern Approach.pdf",
+    labFile: { name: "Search Algorithm Notebooks & Datasets.zip", type: "Notebook Pack" },
+    quizTopic: "A* search and heuristic design",
+    assignmentTopic: "Search Agent Implementation",
+  },
+  "cse-410": {
+    lectures: ["Lab Setup: Python, NumPy and scikit-learn", "Data Cleaning & Exploratory Analysis", "Feature Engineering Workshop", "Training Classification Models", "Model Evaluation & Cross-Validation", "Neural Networks with PyTorch", "Model Deployment & APIs", "Final Project Showcase"],
+    textbook: "Géron - Hands-On Machine Learning with Scikit-Learn & TensorFlow.pdf",
+    labFile: { name: "ML Lab Datasets & Starter Notebooks.zip", type: "Dataset Pack" },
+    quizTopic: "model evaluation metrics",
+    assignmentTopic: "End-to-End ML Pipeline",
+  },
+  "eee-301": {
+    lectures: ["Discrete-Time Signals and Systems", "Sampling and Quantization", "Z-Transform and System Functions", "DFT and FFT Algorithms", "FIR Filter Design", "IIR Filter Design", "Spectral Analysis & Windowing", "DSP Applications & Course Review"],
+    textbook: "Proakis & Manolakis - Digital Signal Processing.pdf",
+    labFile: { name: "MATLAB DSP Lab Scripts.zip", type: "Lab Pack" },
+    quizTopic: "DFT properties and filter design",
+    assignmentTopic: "FIR Filter Design Report",
+  },
+  "eee-305": {
+    lectures: ["Microcontroller Architecture Overview", "GPIO, Timers and PWM", "Interrupts and Event Handling", "ADC, Sensors and Signal Conditioning", "Serial Protocols: UART, I2C and SPI", "Real-Time Scheduling Basics", "Low-Power Design & Debugging", "Embedded Project Showcase"],
+    textbook: "Mazidi - The AVR Microcontroller and Embedded Systems.pdf",
+    labFile: { name: "Embedded Lab Firmware Templates.zip", type: "Firmware Pack" },
+    quizTopic: "interrupts and serial protocols",
+    assignmentTopic: "Sensor Node Firmware",
+  },
+  "bba-302": {
+    lectures: ["Introduction to Marketing Management", "Market Segmentation & Targeting", "Consumer Behavior Analysis", "Branding and Positioning Strategy", "Product and Pricing Decisions", "Distribution Channels & Retail", "Digital Marketing & Social Media", "Marketing Plan Presentation"],
+    textbook: "Kotler & Keller - Marketing Management.pdf",
+    labFile: { name: "Marketing Plan Template & Case Studies.zip", type: "Case Pack" },
+    quizTopic: "segmentation and positioning",
+    assignmentTopic: "Brand Marketing Plan",
+  },
+  "bba-310": {
+    lectures: ["Principles of Business Communication", "Professional Email & Report Writing", "Presentation Skills Workshop", "Meetings, Negotiation & Persuasion", "Cross-Cultural Communication", "Business Proposals & Pitching", "Crisis Communication", "Final Presentation & Review"],
+    textbook: "Bovee & Thill - Business Communication Today.pdf",
+    labFile: { name: "Business Writing Templates & Rubrics.zip", type: "Template Pack" },
+    quizTopic: "professional writing conventions",
+    assignmentTopic: "Business Proposal Document",
+  },
+  "eng-201": {
+    lectures: ["Academic Essay Structure", "Thesis Statements & Argumentation", "Citation Styles: APA and MLA", "Research Methods & Source Evaluation", "Critical Reading Strategies", "Paragraph Coherence & Transitions", "Peer Review Workshop", "Final Essay & Course Review"],
+    textbook: "Bailey - Academic Writing: A Handbook for International Students.pdf",
+    labFile: { name: "Essay Templates & Citation Guide.zip", type: "Template Pack" },
+    quizTopic: "citation styles and paraphrasing",
+    assignmentTopic: "Research Essay",
+  },
+  "eng-305": {
+    lectures: ["Modernism: Context and Key Works", "Virginia Woolf and Stream of Consciousness", "T.S. Eliot and Modern Poetry", "Post-War British Fiction", "American Modern Classics", "Postcolonial Voices in English", "Contemporary Fiction & Autofiction", "Literary Analysis & Course Review"],
+    textbook: "The Norton Anthology of English Literature (Vol. F).pdf",
+    labFile: { name: "Reading List & Seminar Questions.zip", type: "Reading Pack" },
+    quizTopic: "modernist narrative techniques",
+    assignmentTopic: "Comparative Literary Analysis",
+  },
+  "law-301": {
+    lectures: ["Constitutional Principles & Sources", "Fundamental Rights and Freedoms", "Separation of Powers", "Judicial Review in Practice", "Federalism and Local Government", "Emergency Powers & Limitations", "Landmark Constitutional Cases", "Moot Court Exercise & Review"],
+    textbook: "Barnett - Constitutional & Administrative Law.pdf",
+    labFile: { name: "Landmark Case Briefs Collection.zip", type: "Case Pack" },
+    quizTopic: "fundamental rights and judicial review",
+    assignmentTopic: "Constitutional Case Brief",
+  },
+  "law-315": {
+    lectures: ["Introduction to Cyber Law", "Data Protection & Privacy Regulation", "E-Commerce and Electronic Contracts", "Intellectual Property in Digital Media", "Cybercrime and Digital Evidence", "Platform Liability & Content Regulation", "AI Governance and Emerging Regulation", "Case Study Presentations & Review"],
+    textbook: "Murray - Information Technology Law.pdf",
+    labFile: { name: "Cyber Law Case Studies & Statutes.zip", type: "Case Pack" },
+    quizTopic: "data protection principles",
+    assignmentTopic: "Data Protection Compliance Audit",
+  },
+};
+
+
+const courseQuizQuestions: Record<string, CourseQuizQuestion[]> = {
+  "cse-311": [
+    { id: 1, type: "MCQ", question: "Which SDLC model is best when requirements are expected to change frequently?", options: ["Waterfall", "Agile / Scrum", "V-Model", "Big Bang"], correct: 1 },
+    { id: 2, type: "MCQ", question: "A non-functional requirement describes:", options: ["A specific user action", "Quality attributes like performance and security", "The database schema", "The project budget only"], correct: 1 },
+    { id: 3, type: "True/False", question: "In a UML sequence diagram, time flows from top to bottom.", options: ["True", "False"], correct: 0 },
+    { id: 4, type: "MCQ", question: "Which design pattern ensures a class has only one instance?", options: ["Factory", "Observer", "Singleton", "Adapter"], correct: 2 },
+    { id: 5, type: "MCQ", question: "Unit testing primarily verifies:", options: ["The whole system end-to-end", "Individual functions/classes in isolation", "User acceptance", "Deployment scripts"], correct: 1 },
+    { id: 6, type: "Short Answer", question: "Name the Agile ceremony held daily for team synchronization (two words).", acceptedKeywords: ["daily standup", "standup", "daily scrum"] },
+  ],
+  "cse-315": [
+    { id: 1, type: "MCQ", question: "Which layer of the TCP/IP model is responsible for routing packets between networks?", options: ["Link", "Internet", "Transport", "Application"], correct: 1 },
+    { id: 2, type: "MCQ", question: "How many usable host addresses are in a /26 subnet?", options: ["30", "62", "126", "254"], correct: 1 },
+    { id: 3, type: "True/False", question: "UDP guarantees reliable, ordered delivery of packets.", options: ["True", "False"], correct: 1 },
+    { id: 4, type: "MCQ", question: "TCP congestion control reduces the sending rate when it detects:", options: ["Packet loss", "A larger window", "DNS resolution", "A new connection"], correct: 0 },
+    { id: 5, type: "MCQ", question: "Which protocol resolves domain names to IP addresses?", options: ["DHCP", "FTP", "DNS", "SMTP"], correct: 2 },
+    { id: 6, type: "Short Answer", question: "Name the tool used in the lab to capture and analyze packets (one word).", acceptedKeywords: ["wireshark"] },
+  ],
+  "cse-320": [
+    { id: 1, type: "MCQ", question: "Which HTTP method is typically used to create a new resource via a REST API?", options: ["GET", "POST", "DELETE", "HEAD"], correct: 1 },
+    { id: 2, type: "MCQ", question: "In React, which hook is used for side effects like data fetching?", options: ["useState", "useMemo", "useEffect", "useRef"], correct: 2 },
+    { id: 3, type: "True/False", question: "Semantic HTML improves accessibility for screen readers.", options: ["True", "False"], correct: 0 },
+    { id: 4, type: "MCQ", question: "JWT is commonly used for:", options: ["Styling components", "Stateless authentication tokens", "Database indexing", "Image compression"], correct: 1 },
+    { id: 5, type: "MCQ", question: "Which CSS layout system is designed for two-dimensional layouts?", options: ["Flexbox", "Float", "Grid", "Table"], correct: 2 },
+    { id: 6, type: "Short Answer", question: "Name the React framework used in this course for server components and routing (one word).", acceptedKeywords: ["next.js", "nextjs", "next"] },
+  ],
+  "cse-201": [
+    { id: 1, type: "MCQ", question: "What is the average time complexity of searching in a balanced binary search tree?", options: ["O(1)", "O(log n)", "O(n)", "O(n log n)"], correct: 1 },
+    { id: 2, type: "MCQ", question: "Which data structure follows LIFO order?", options: ["Queue", "Stack", "Heap", "Graph"], correct: 1 },
+    { id: 3, type: "True/False", question: "A hash table can guarantee O(1) worst-case lookup for every key.", options: ["True", "False"], correct: 1 },
+    { id: 4, type: "MCQ", question: "BFS on a graph is typically implemented using a:", options: ["Stack", "Queue", "Priority queue", "Linked list only"], correct: 1 },
+    { id: 5, type: "MCQ", question: "Which sorting algorithm has O(n log n) average complexity and sorts in place?", options: ["Bubble sort", "Insertion sort", "Quick sort", "Selection sort"], correct: 2 },
+    { id: 6, type: "Short Answer", question: "Name the tree traversal that visits left subtree, root, then right subtree (one word).", acceptedKeywords: ["inorder", "in-order"] },
+  ],
+  "cse-401": [
+    { id: 1, type: "MCQ", question: "A* search is optimal when its heuristic is:", options: ["Overestimating", "Admissible", "Random", "Zero for all nodes only"], correct: 1 },
+    { id: 2, type: "MCQ", question: "Which search strategy expands the shallowest node first?", options: ["DFS", "BFS", "Greedy best-first", "Hill climbing"], correct: 1 },
+    { id: 3, type: "True/False", question: "An agent that maps percept histories to actions is called an agent function.", options: ["True", "False"], correct: 0 },
+    { id: 4, type: "MCQ", question: "In minimax, the opponent is assumed to:", options: ["Play randomly", "Minimize your utility", "Maximize your utility", "Skip turns"], correct: 1 },
+    { id: 5, type: "MCQ", question: "Which of these is a supervised learning task?", options: ["Clustering", "Classification", "Dimensionality reduction", "Association rules"], correct: 1 },
+    { id: 6, type: "Short Answer", question: "Name the algorithm that prunes branches in game-tree search (two words).", acceptedKeywords: ["alpha-beta", "alpha beta"] },
+  ],
+};
+
+const lectureDates = ["Sep 05", "Sep 09", "Sep 12", "Sep 16", "Sep 20", "Sep 25", "Sep 30", "Oct 03", "Oct 07", "Oct 10", "Oct 14", "Oct 17"];
+const lectureDurations = ["45 mins", "42 mins", "50 mins", "40 mins", "48 mins", "45 mins", "52 mins", "46 mins", "44 mins", "55 mins", "47 mins", "48 mins"];
+
+export function getCourseContent(course: CatalogCourse): CourseContent {
+  const topics = courseTopics[course.id] ?? {
+    lectures: [
+      `Introduction to ${course.title}`,
+      `Core Concepts of ${course.title}`,
+      `Methods and Techniques in ${course.title}`,
+      `Applied Topics in ${course.title}`,
+      `Case Studies in ${course.title}`,
+      `${course.title} Project Workshop`,
+      `Advanced Topics in ${course.title}`,
+      `${course.title} Course Review`,
+    ],
+    textbook: `${course.code} Course Textbook.pdf`,
+    quizTopic: `core concepts of ${course.title}`,
+    assignmentTopic: `${course.title} Coursework`,
+  };
+
+  const lectures = topics.lectures.map((title, i) => ({
+    title: `Lecture ${String(i + 1).padStart(2, "0")}: ${title}`,
+    dur: lectureDurations[i % lectureDurations.length],
+    date: lectureDates[i % lectureDates.length],
+    watched: i < topics.lectures.length - 1,
+  }));
+
+  const materials: CourseMaterial[] = [
+    { name: topics.textbook, size: "32.4 MB", type: "Textbook PDF", date: "Sep 01" },
+    { name: `Module 01: ${topics.lectures[0]} Slides Deck.pptx`, size: "8.6 MB", type: "Slides PPTX", date: "Sep 10" },
+    ...(topics.labFile
+      ? [{ name: topics.labFile.name, size: "1.2 MB", type: topics.labFile.type, date: "Sep 22" }]
+      : []),
+    { name: `Module 02: ${topics.lectures[Math.min(5, topics.lectures.length - 1)]} Cheatsheet.pdf`, size: "4.1 MB", type: "PDF Notes", date: "Sep 28" },
+    { name: `${course.code} ${topics.quizTopic.replace(/^\w/, (c) => c.toUpperCase())} Practice Guide.pdf`, size: "5.8 MB", type: "PDF Notes", date: "Oct 12" },
+  ];
+
+  const announcements: CourseAnnouncement[] = [
+    {
+      date: "Oct 17, 2026",
+      title: `${topics.assignmentTopic} Submission Deadline Extended`,
+      text: `Due to maintenance on the central laboratory server, the submission deadline for the ${topics.assignmentTopic} coursework in ${course.code} ${course.title} is extended to Sunday, October 25th at 11:59 PM.`,
+    },
+    {
+      date: "Oct 10, 2026",
+      title: "Quiz Syllabus and Practice Problems Available",
+      text: `The next ${course.code} quiz will be conducted online next week covering ${topics.quizTopic}. Practice slides have been uploaded under the Materials tab.`,
+    },
+    {
+      date: "Sep 22, 2026",
+      title: "Mid-Term Examination Hall Allotment",
+      text: `The ${course.code} mid-term examination will be held in ${course.room}. Please ensure you carry your university photo ID card and physical stationery.`,
+    },
+  ];
+
+  return {
+    lectures,
+    quizTitle: `Quiz 02: ${topics.quizTopic.replace(/^\w/, (c) => c.toUpperCase())}`,
+    previousQuizTitle: `Quiz 01: ${topics.lectures[0]} & Foundations`,
+    quizTopic: topics.quizTopic,
+    quizQuestions: courseQuizQuestions[course.id] ?? [],
+    materials,
+    materialsNote: `Download syllabus notes, slide decks, and ${course.code} course resources`,
+    announcements,
+  };
+}
+
 export type SubmissionType = "File Upload" | "Text Entry" | "Both";
 
 export interface StudentAssignment {

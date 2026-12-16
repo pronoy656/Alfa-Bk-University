@@ -31,6 +31,7 @@ import {
 } from "lucide-react";
 import {
   catalogCourses,
+  getCourseContent,
   studentAssignments,
   GRADE_SCHEME,
   type StudentAssignment,
@@ -86,6 +87,11 @@ export default function StudentCourseDetailView({ courseId, initialTab }: Studen
     ],
   };
 
+  // Course-aware Lectures / Materials / Announcements for this course
+  const courseContent = getCourseContent(catalogCourse);
+  const currentLecture = courseContent.lectures[courseContent.lectures.length - 1];
+  const watchedLectures = courseContent.lectures.filter((l) => l.watched).length;
+
   // 1. ASSIGNMENTS STATE & MODALS (shared mock, same titles as teacher side)
   const [assignments, setAssignments] = useState<StudentAssignment[]>(
     studentAssignments.filter((a) => a.courseCode === courseData.code)
@@ -131,7 +137,7 @@ export default function StudentCourseDetailView({ courseId, initialTab }: Studen
     acceptedKeywords?: string[];
   }
 
-  const quizQuestions: QuizQuestion[] = [
+  const dbmsQuizQuestions: QuizQuestion[] = [
     { id: 1, type: "MCQ", question: "Which normal form deals with removing transitive functional dependencies?",
       options: ["First Normal Form (1NF)", "Second Normal Form (2NF)", "Third Normal Form (3NF)", "Boyce-Codd Normal Form (BCNF)"], correct: 2 },
     { id: 2, type: "MCQ", question: "In relational algebra, which operator is represented by the Greek letter Sigma (σ)?",
@@ -153,6 +159,9 @@ export default function StudentCourseDetailView({ courseId, initialTab }: Studen
     { id: 10, type: "MCQ", question: "Which join operation returns all matched tuples plus unmatched tuples from both tables?",
       options: ["Left Outer Join", "Right Outer Join", "Full Outer Join", "Natural Inner Join"], correct: 2 },
   ];
+
+  const quizQuestions: QuizQuestion[] =
+    courseContent.quizQuestions.length > 0 ? courseContent.quizQuestions : dbmsQuizQuestions;
 
   const isAnswerCorrect = (q: QuizQuestion, idx: number) => {
     if (q.type === "Short Answer") {
@@ -368,7 +377,7 @@ export default function StudentCourseDetailView({ courseId, initialTab }: Studen
               />
             </div>
             <span className="text-[11px] text-slate-400 block pt-1">
-              12 of 18 Lectures Completed
+              {watchedLectures} of {courseContent.lectures.length} Lectures Completed
             </span>
           </div>
         </div>
@@ -502,10 +511,10 @@ export default function StudentCourseDetailView({ courseId, initialTab }: Studen
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-4 border-b border-white/10">
               <div>
                 <span className="text-[11px] font-bold text-[#D5A754] uppercase tracking-wider">
-                  NOW STREAMING · SESSION 12
+                  NOW STREAMING · SESSION {courseContent.lectures.length}
                 </span>
                 <h3 className="text-lg sm:text-xl font-bold text-white mt-1">
-                  Lecture 12: BCNF vs 3NF Decomposition & Minimal Covers
+                  {currentLecture.title}
                 </h3>
               </div>
               <button
@@ -521,8 +530,8 @@ export default function StudentCourseDetailView({ courseId, initialTab }: Studen
             <div className="my-6 aspect-video max-h-[380px] w-full bg-slate-900 rounded-2xl flex items-center justify-center relative border border-white/10 overflow-hidden">
               <PlayCircle className="w-16 h-16 text-[#C69234] hover:scale-110 transition cursor-pointer" />
               <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-slate-300 bg-black/60 backdrop-blur-xs p-3 rounded-xl">
-                <span>00:00 / 48:20</span>
-                <span>Instructor: Dr. Rahman · 1080p HD</span>
+                <span>00:00 / {currentLecture.dur.replace(' mins', ':00')}</span>
+                <span>Instructor: {courseData.instructor} · 1080p HD</span>
               </div>
             </div>
           </div>
@@ -531,20 +540,7 @@ export default function StudentCourseDetailView({ courseId, initialTab }: Studen
           <div className="rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-8 shadow-2xs space-y-4">
             <h3 className="text-base font-bold text-slate-900">Recorded Lecture Library</h3>
             <div className="space-y-3">
-              {[
-                { title: "Lecture 01: Introduction to DBMS Architecture", dur: "45 mins", date: "Sep 05", watched: true },
-                { title: "Lecture 02: Relational Model & Keys", dur: "42 mins", date: "Sep 09", watched: true },
-                { title: "Lecture 03: Entity Relationship (ER) Diagrams", dur: "50 mins", date: "Sep 12", watched: true },
-                { title: "Lecture 04: Extended ER & Constraints", dur: "40 mins", date: "Sep 16", watched: true },
-                { title: "Lecture 05: Relational Algebra Operations", dur: "48 mins", date: "Sep 20", watched: true },
-                { title: "Lecture 06: Basic SQL & DDL Operations", dur: "45 mins", date: "Sep 25", watched: true },
-                { title: "Lecture 07: Complex Joins, Subqueries & Aggregates", dur: "52 mins", date: "Sep 30", watched: true },
-                { title: "Lecture 08: Views, Triggers and Stored Procedures", dur: "46 mins", date: "Oct 03", watched: true },
-                { title: "Lecture 09: Functional Dependencies & Closure", dur: "44 mins", date: "Oct 07", watched: true },
-                { title: "Lecture 10: First, Second and Third Normal Forms", dur: "55 mins", date: "Oct 10", watched: true },
-                { title: "Lecture 11: Boyce-Codd Normal Form (BCNF)", dur: "47 mins", date: "Oct 14", watched: true },
-                { title: "Lecture 12: BCNF vs 3NF Decomposition & Minimal Covers", dur: "48 mins", date: "Oct 17", watched: false },
-              ].map((lec, idx) => (
+              {courseContent.lectures.map((lec, idx) => (
                 <div
                   key={idx}
                   className="p-4 rounded-2xl border border-slate-100 bg-slate-50/50 hover:bg-slate-50 flex items-center justify-between gap-4 transition"
@@ -572,7 +568,7 @@ export default function StudentCourseDetailView({ courseId, initialTab }: Studen
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-base font-bold text-slate-900">Reference Materials & Lecture Notes</h3>
-              <p className="text-xs text-slate-500">Download syllabus notes, slides decks, and SQL templates</p>
+              <p className="text-xs text-slate-500">{courseContent.materialsNote}</p>
             </div>
             <button
               type="button"
@@ -584,13 +580,7 @@ export default function StudentCourseDetailView({ courseId, initialTab }: Studen
           </div>
 
           <div className="space-y-3 pt-2">
-            {[
-              { name: "Silberschatz - Database System Concepts (7th Edition).pdf", size: "32.4 MB", type: "Textbook PDF", date: "Sep 01" },
-              { name: "Module 01: Relational Model Foundations Slides Deck.pptx", size: "8.6 MB", type: "Slides PPTX", date: "Sep 10" },
-              { name: "University DB Sample Schema Dump & Data Seeder.sql", size: "1.2 MB", type: "SQL Script", date: "Sep 22" },
-              { name: "Module 02: Advanced SQL Query Patterns Cheatsheet.pdf", size: "4.1 MB", type: "PDF Notes", date: "Sep 28" },
-              { name: "Module 03: Normalization Step-by-Step Proof Guide.pdf", size: "5.8 MB", type: "PDF Notes", date: "Oct 12" },
-            ].map((mat, i) => (
+            {courseContent.materials.map((mat, i) => (
               <div
                 key={i}
                 className="p-4 rounded-2xl border border-slate-100 bg-slate-50/50 hover:bg-slate-100/70 flex items-center justify-between gap-4 transition"
@@ -741,11 +731,11 @@ export default function StudentCourseDetailView({ courseId, initialTab }: Studen
                       <span className="text-xs font-bold text-[#C69234]">10 Marks</span>
                     </div>
                     <h4 className="text-base font-bold text-slate-900 mt-3">
-                      Quiz 02: Normalization, BCNF & 3NF Synthesis
+                      {courseContent.quizTitle}
                     </h4>
                     <p className="text-xs text-slate-500 mt-1">
                       {quizQuestions.length} questions (MCQ, True/False and Short Answer) covering
-                      functional dependencies, candidate keys, and decomposition algorithms.
+                      {courseContent.quizTopic}.
                     </p>
                     <div className="grid grid-cols-2 gap-2 text-xs text-slate-600 pt-3 mt-3 border-t border-slate-100">
                       <div className="flex items-center gap-1.5">
@@ -782,7 +772,7 @@ export default function StudentCourseDetailView({ courseId, initialTab }: Studen
                       <span className="text-xs font-bold text-emerald-600">Score: 9 / 10</span>
                     </div>
                     <h4 className="text-base font-bold text-slate-900 mt-3">
-                      Quiz 01: Relational Algebra & SQL Foundations
+                      {courseContent.previousQuizTitle}
                     </h4>
                     <p className="text-xs text-slate-500 mt-1">
                       Completed on Sep 22, 2026 in 11 minutes. This score is part of the Quiz
@@ -811,7 +801,7 @@ export default function StudentCourseDetailView({ courseId, initialTab }: Studen
                   Before you start
                 </span>
                 <h3 className="text-lg font-bold text-slate-900 mt-1">
-                  Quiz 02: Normalization, BCNF & 3NF Synthesis
+                  {courseContent.quizTitle}
                 </h3>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
@@ -1149,23 +1139,7 @@ export default function StudentCourseDetailView({ courseId, initialTab }: Studen
           </div>
 
           <div className="space-y-4 pt-2">
-            {[
-              {
-                date: "Oct 17, 2026",
-                title: "Assignment 04 Submission Deadline Extended",
-                text: "Due to server maintenance on the central laboratory server, the submission deadline for Assignment 04 (Normalization) is extended to Sunday, October 25th at 11:59 PM.",
-              },
-              {
-                date: "Oct 10, 2026",
-                title: "Quiz 02 Syllabus and Practice Problems Available",
-                text: "Quiz 02 will be conducted online next week covering Boyce-Codd Normal Form and minimal keys. Practice slides have been uploaded under the Materials tab.",
-              },
-              {
-                date: "Sep 22, 2026",
-                title: "Mid-Term Examination Hall Allotment",
-                text: "The mid-term examination will be held in Room 302. Please ensure you carry your university photo ID card and physical stationery.",
-              },
-            ].map((ann, i) => (
+            {courseContent.announcements.map((ann, i) => (
               <div key={i} className="p-5 rounded-2xl border border-slate-100 bg-slate-50/50 space-y-1.5">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-bold text-[#C69234] flex items-center gap-1.5">
