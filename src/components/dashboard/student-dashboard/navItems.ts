@@ -9,6 +9,9 @@ import {
   Bell,
   Mail,
   Settings,
+  LibraryBig,
+  FolderOpen,
+  CalendarDays,
 } from "lucide-react";
 import { DashboardNavItem, DashboardUser } from "@/components/dashboard/types";
 
@@ -33,6 +36,12 @@ export const studentNavItems: DashboardNavItem[] = [
     label: "My Courses",
     icon: BookOpen,
     href: "/dashboard/student/courses",
+  },
+  {
+    id: "catalog",
+    label: "Course Catalog",
+    icon: LibraryBig,
+    href: "/dashboard/student/catalog",
   },
   {
     id: "assignments",
@@ -78,6 +87,18 @@ export const studentNavItems: DashboardNavItem[] = [
     icon: Mail,
     badge: "1",
     href: "/dashboard/student/messages",
+  },
+  {
+    id: "documents",
+    label: "Documents",
+    icon: FolderOpen,
+    href: "/dashboard/student/documents",
+  },
+  {
+    id: "academic-calendar",
+    label: "Academic Calendar",
+    icon: CalendarDays,
+    href: "/dashboard/student/academic-calendar",
   },
   {
     id: "settings",

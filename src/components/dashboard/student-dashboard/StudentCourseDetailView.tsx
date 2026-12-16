@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -27,238 +27,193 @@ import {
   ShieldCheck,
   Check,
   Timer,
+  MapPin,
 } from "lucide-react";
 import {
-  DashboardModal,
-  DashboardButton,
-  DashboardBadge,
-} from "@/components/shared";
+  catalogCourses,
+  studentAssignments,
+  GRADE_SCHEME,
+  type StudentAssignment,
+} from "./studentMockData";
+import {
+  AssignmentDetailModal,
+  AssignmentSubmitModal,
+  AssignmentFeedbackModal,
+} from "./AssignmentModals";
 
 interface StudentCourseDetailViewProps {
   courseId: string;
+  initialTab?: string;
 }
 
-export default function StudentCourseDetailView({ courseId }: StudentCourseDetailViewProps) {
-  const [activeTab, setActiveTab] = useState<
-    | "Overview"
-    | "Lectures"
-    | "Materials"
-    | "Assignments"
-    | "Quizzes"
-    | "Exams"
-    | "Discussion"
-    | "Announcements"
-  >("Overview");
+type CourseTab =
+  | "Overview" | "Lectures" | "Materials" | "Assignments"
+  | "Quizzes" | "Exams" | "Discussion" | "Announcements";
 
-  // Course Details
+export default function StudentCourseDetailView({ courseId, initialTab }: StudentCourseDetailViewProps) {
+  const validTabs: CourseTab[] = [
+    "Overview", "Lectures", "Materials", "Assignments",
+    "Quizzes", "Exams", "Discussion", "Announcements",
+  ];
+  const [activeTab, setActiveTab] = useState<CourseTab>(
+    validTabs.includes(initialTab as CourseTab) ? (initialTab as CourseTab) : "Overview"
+  );
+
+  // Course Details (canonical catalog record for this course id)
+  const catalogCourse =
+    catalogCourses.find((c) => c.id === courseId.toLowerCase()) ?? catalogCourses[0];
   const courseData = {
-    id: courseId,
-    code: "CSE-305",
-    title: "Database Management System",
-    credits: 3.0,
-    instructor: "Dr. Rahman",
-    instructorRole: "Associate Professor, Dept. of CSE",
-    instructorEmail: "rahman@alfa.edu.rs",
-    officeHours: "Sun & Tue 11:00 AM - 01:00 PM (Room 412)",
-    schedule: "Sun & Tue · 09:00 AM - 10:30 AM · Room 302",
-    progress: 62,
-    enrolledCount: 45,
-    description:
-      "Comprehensive study of relational database models, entity-relationship diagrams, SQL query optimization, transaction processing, indexing architectures, normalization algorithms, and ACID guarantees in distributed systems.",
+    id: catalogCourse.id,
+    code: catalogCourse.code,
+    title: catalogCourse.title,
+    department: catalogCourse.department,
+    credits: catalogCourse.credits,
+    semester: catalogCourse.semester,
+    section: catalogCourse.section,
+    room: catalogCourse.room,
+    status: catalogCourse.status,
+    instructor: catalogCourse.instructor,
+    instructorRole: `Faculty, Dept. of ${catalogCourse.department}`,
+    instructorEmail: `${catalogCourse.instructor.replace(/^(Dr\.|Prof\. Dr\.|Doc\. Dr\.|Ms\.|Engr\.|Adv\.)\s*/, "").split(" ").pop()?.toLowerCase()}@alfa.edu.rs`,
+    officeHours: catalogCourse.officeHours ?? "Sun & Tue 11:00 AM - 01:00 PM (Faculty Office)",
+    schedule: `${catalogCourse.schedule} · ${catalogCourse.room}`,
+    progress: catalogCourse.progress ?? 0,
+    description: catalogCourse.description,
+    learningOutcomes: catalogCourse.learningOutcomes ?? [
+      "Understand the core concepts and methods of this course.",
+      "Apply course techniques to practical problems and projects.",
+      "Evaluate solutions critically and communicate findings clearly.",
+    ],
   };
 
-  // 1. ASSIGNMENTS STATE & MODAL
-  const [assignments, setAssignments] = useState([
-    {
-      id: "asg-4",
-      title: "Assignment 04: Normalization and BCNF Decomposition",
-      deadline: "Oct 25, 2026, 11:59 PM",
-      dueDaysLeft: "3 Days Remaining",
-      totalMarks: 20,
-      status: "pending" as "pending" | "submitted" | "graded",
-      grade: null as string | null,
-      allowedFormats: ".PDF, .ZIP",
-      instructions:
-        "Complete the 5 normalization problems attached. You must demonstrate step-by-step minimal key generation and BCNF decomposition without loss of dependency.",
-    },
-    {
-      id: "asg-3",
-      title: "Assignment 03: Relational Algebra & Complex SQL Queries",
-      deadline: "Oct 12, 2026, 11:59 PM",
-      dueDaysLeft: "Completed",
-      totalMarks: 20,
-      status: "graded" as "pending" | "submitted" | "graded",
-      grade: "19 / 20 (Grade: A+)",
-      allowedFormats: ".SQL, .PDF",
-      instructions: "Implement schema and write queries utilizing grouping, CTEs, and correlated subqueries.",
-    },
-    {
-      id: "asg-2",
-      title: "Assignment 02: ER Modeling & Relational Schema Mapping",
-      deadline: "Sep 28, 2026, 11:59 PM",
-      dueDaysLeft: "Completed",
-      totalMarks: 15,
-      status: "graded" as "pending" | "submitted" | "graded",
-      grade: "15 / 15 (Grade: A+)",
-      allowedFormats: ".PDF",
-      instructions: "Map university library management system into 3NF relational schemas.",
-    },
-  ]);
+  // 1. ASSIGNMENTS STATE & MODALS (shared mock, same titles as teacher side)
+  const [assignments, setAssignments] = useState<StudentAssignment[]>(
+    studentAssignments.filter((a) => a.courseCode === courseData.code)
+  );
+  const [detailAssignment, setDetailAssignment] = useState<StudentAssignment | null>(null);
+  const [submitModalAssignment, setSubmitModalAssignment] = useState<StudentAssignment | null>(null);
+  const [feedbackAssignment, setFeedbackAssignment] = useState<StudentAssignment | null>(null);
+  const [assignmentNotice, setAssignmentNotice] = useState<string | null>(null);
 
-  const [submitModalAssignment, setSubmitModalAssignment] = useState<typeof assignments[0] | null>(null);
-  const [submissionFile, setSubmissionFile] = useState<string | null>(null);
-  const [submissionComments, setSubmissionComments] = useState("");
-  const [isSubmittingTask, setIsSubmittingTask] = useState(false);
-
-  const handleSubmitAssignment = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!submitModalAssignment) return;
-    setIsSubmittingTask(true);
-
-    setTimeout(() => {
-      setAssignments((prev) =>
-        prev.map((a) =>
-          a.id === submitModalAssignment.id
-            ? { ...a, status: "submitted", dueDaysLeft: "Submitted on time" }
-            : a
-        )
-      );
-      setIsSubmittingTask(false);
-      setSubmitModalAssignment(null);
-      setSubmissionFile(null);
-      setSubmissionComments("");
-    }, 800);
+  const handleSubmittedAssignment = (
+    a: StudentAssignment, file: string | null, text: string, comments: string
+  ) => {
+    setAssignments((prev) =>
+      prev.map((x) =>
+        x.id === a.id
+          ? { ...x, status: "submitted" as const, statusLabel: "Submitted · Evaluation Pending",
+              submittedFile: file ?? x.submittedFile, submittedText: text || x.submittedText,
+              studentComments: comments }
+          : x
+      )
+    );
+    setSubmitModalAssignment(null);
+    setDetailAssignment(null);
+    setAssignmentNotice(`"${a.title}" submitted successfully.`);
   };
 
-  // 2. QUIZ ENGINE STATE (10 Questions with Timer)
-  const [quizMode, setQuizMode] = useState(false);
+  // 2. QUIZ ENGINE STATE (instructions -> answering -> result)
+  type QuizStage = "list" | "instructions" | "answering" | "result";
+  const [quizStage, setQuizStage] = useState<QuizStage>("list");
   const [currentQuizId, setCurrentQuizId] = useState<string | null>(null);
   const [quizTimerSeconds, setQuizTimerSeconds] = useState(15 * 60); // 15 mins
   const [currentQuestionIdx, setCurrentQuestionIdx] = useState(0);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, number>>({});
-  const [quizSubmitted, setQuizSubmitted] = useState(false);
-  const [quizScore, setQuizScore] = useState(0);
+  const [shortAnswers, setShortAnswers] = useState<Record<number, string>>({});
+  const [quizScore, setQuizScore] = useState<number | null>(null);
 
-  const quizQuestions = [
-    {
-      id: 1,
-      question: "Which normal form deals with removing transitive functional dependencies?",
-      options: [
-        "First Normal Form (1NF)",
-        "Second Normal Form (2NF)",
-        "Third Normal Form (3NF)",
-        "Boyce-Codd Normal Form (BCNF)",
-      ],
-      correct: 2,
-    },
-    {
-      id: 2,
-      question: "In relational algebra, which operator is represented by the Greek letter Sigma (σ)?",
-      options: ["Projection", "Selection", "Cartesian Product", "Join"],
-      correct: 1,
-    },
-    {
-      id: 3,
-      question: "What does the 'I' stand for in ACID properties of transaction management?",
-      options: ["Integrity", "Isolation", "Index", "Iteration"],
-      correct: 1,
-    },
-    {
-      id: 4,
-      question: "Which of the following index types is most efficient for range queries (e.g. BETWEEN 20 AND 50)?",
-      options: ["Hash Index", "B+ Tree Index", "Bitmap Index", "Dense Cluster Index"],
-      correct: 1,
-    },
-    {
-      id: 5,
-      question: "A relation is in BCNF if for every functional dependency X -> Y, X is a:",
-      options: ["Foreign Key", "Candidate Key / Super Key", "Composite Attribute", "Primary Key only"],
-      correct: 1,
-    },
-    {
-      id: 6,
-      question: "Which SQL clause is used to filter records after aggregate grouping with GROUP BY?",
-      options: ["WHERE", "ORDER BY", "HAVING", "LIMIT"],
-      correct: 2,
-    },
-    {
-      id: 7,
-      question: "What is the primary drawback of using BCNF decomposition over 3NF synthesis?",
-      options: [
-        "It might not preserve all functional dependencies",
-        "It generates duplicate records",
-        "It is always a lossy join decomposition",
-        "It requires hash indexing",
-      ],
-      correct: 0,
-    },
-    {
-      id: 8,
-      question: "In two-phase locking protocol (2PL), once a transaction releases a lock, it can:",
-      options: [
-        "Acquire new shared locks only",
-        "Acquire exclusive locks only",
-        "Not acquire any further locks",
-        "Restart immediately",
-      ],
-      correct: 2,
-    },
-    {
-      id: 9,
-      question: "Which recovery log technique forces all dirty buffer pages to disk periodically?",
-      options: ["WAL Protocol", "Checkpointing", "Shadow Paging", "Undo-Redo Phase"],
-      correct: 1,
-    },
-    {
-      id: 10,
-      question: "Which join operation returns all matched tuples plus unmatched tuples from both tables?",
-      options: ["Left Outer Join", "Right Outer Join", "Full Outer Join", "Natural Inner Join"],
-      correct: 2,
-    },
+  interface QuizQuestion {
+    id: number;
+    type: "MCQ" | "True/False" | "Short Answer";
+    question: string;
+    options?: string[];
+    correct?: number;
+    acceptedKeywords?: string[];
+  }
+
+  const quizQuestions: QuizQuestion[] = [
+    { id: 1, type: "MCQ", question: "Which normal form deals with removing transitive functional dependencies?",
+      options: ["First Normal Form (1NF)", "Second Normal Form (2NF)", "Third Normal Form (3NF)", "Boyce-Codd Normal Form (BCNF)"], correct: 2 },
+    { id: 2, type: "MCQ", question: "In relational algebra, which operator is represented by the Greek letter Sigma (σ)?",
+      options: ["Projection", "Selection", "Cartesian Product", "Join"], correct: 1 },
+    { id: 3, type: "True/False", question: "In ACID properties, 'I' stands for Isolation, meaning concurrent transactions must not interfere with each other.",
+      options: ["True", "False"], correct: 0 },
+    { id: 4, type: "MCQ", question: "Which of the following index types is most efficient for range queries (e.g. BETWEEN 20 AND 50)?",
+      options: ["Hash Index", "B+ Tree Index", "Bitmap Index", "Dense Cluster Index"], correct: 1 },
+    { id: 5, type: "MCQ", question: "A relation is in BCNF if for every functional dependency X -> Y, X is a:",
+      options: ["Foreign Key", "Candidate Key / Super Key", "Composite Attribute", "Primary Key only"], correct: 1 },
+    { id: 6, type: "MCQ", question: "Which SQL clause is used to filter records after aggregate grouping with GROUP BY?",
+      options: ["WHERE", "ORDER BY", "HAVING", "LIMIT"], correct: 2 },
+    { id: 7, type: "True/False", question: "BCNF decomposition always preserves all functional dependencies of the original relation.",
+      options: ["True", "False"], correct: 1 },
+    { id: 8, type: "MCQ", question: "In two-phase locking protocol (2PL), once a transaction releases a lock, it can:",
+      options: ["Acquire new shared locks only", "Acquire exclusive locks only", "Not acquire any further locks", "Restart immediately"], correct: 2 },
+    { id: 9, type: "Short Answer", question: "Name the recovery technique that periodically forces all dirty buffer pages to disk (one or two words).",
+      acceptedKeywords: ["checkpoint"] },
+    { id: 10, type: "MCQ", question: "Which join operation returns all matched tuples plus unmatched tuples from both tables?",
+      options: ["Left Outer Join", "Right Outer Join", "Full Outer Join", "Natural Inner Join"], correct: 2 },
   ];
 
-  // Timer Effect
-  useEffect(() => {
-    let interval: NodeJS.Timeout;
-    if (quizMode && !quizSubmitted && quizTimerSeconds > 0) {
-      interval = setInterval(() => {
-        setQuizTimerSeconds((prev) => {
-          if (prev <= 1) {
-            handleAutoSubmitQuiz();
-            return 0;
-          }
-          return prev - 1;
-        });
-      }, 1000);
+  const isAnswerCorrect = (q: QuizQuestion, idx: number) => {
+    if (q.type === "Short Answer") {
+      const text = (shortAnswers[idx] || "").toLowerCase();
+      return (q.acceptedKeywords ?? []).some((k) => text.includes(k));
     }
-    return () => clearInterval(interval);
-  }, [quizMode, quizSubmitted, quizTimerSeconds]);
+    return selectedAnswers[idx] === q.correct;
+  };
 
-  const handleStartQuiz = (qId: string) => {
+  // Refs mirror the latest answers so the timer can auto-submit with fresh values.
+  const answersRef = useRef({ selected: selectedAnswers, short: shortAnswers });
+  useEffect(() => {
+    answersRef.current = { selected: selectedAnswers, short: shortAnswers };
+  }, [selectedAnswers, shortAnswers]);
+
+  const handleSubmitQuiz = () => {
+    const { selected, short } = answersRef.current;
+    const score = quizQuestions.filter((q, idx) =>
+      q.type === "Short Answer"
+        ? (q.acceptedKeywords ?? []).some((k) => (short[idx] || "").toLowerCase().includes(k))
+        : selected[idx] === q.correct
+    ).length;
+    setQuizScore(score);
+    setQuizStage("result");
+  };
+  const submitQuizRef = useRef(handleSubmitQuiz);
+  useEffect(() => {
+    submitQuizRef.current = handleSubmitQuiz;
+  });
+
+  // Timer Effect (only while answering); auto-submits at zero.
+  useEffect(() => {
+    if (quizStage !== "answering") return;
+    let remaining = 15 * 60;
+    const interval = setInterval(() => {
+      remaining -= 1;
+      setQuizTimerSeconds(Math.max(0, remaining));
+      if (remaining <= 0) {
+        clearInterval(interval);
+        submitQuizRef.current();
+      }
+    }, 1000);
+    return () => clearInterval(interval);
+  }, [quizStage]);
+
+  const handleOpenQuizInstructions = (qId: string) => {
     setCurrentQuizId(qId);
-    setQuizMode(true);
+    setQuizStage("instructions");
+  };
+
+  const handleStartQuiz = () => {
+    setQuizStage("answering");
     setQuizTimerSeconds(15 * 60);
     setCurrentQuestionIdx(0);
     setSelectedAnswers({});
-    setQuizSubmitted(false);
+    setShortAnswers({});
+    setQuizScore(null);
   };
 
   const handleSelectOption = (optionIdx: number) => {
-    setSelectedAnswers((prev) => ({
-      ...prev,
-      [currentQuestionIdx]: optionIdx,
-    }));
-  };
-
-  const handleAutoSubmitQuiz = () => {
-    let score = 0;
-    quizQuestions.forEach((q, idx) => {
-      if (selectedAnswers[idx] === q.correct) {
-        score += 1;
-      }
-    });
-    setQuizScore(score);
-    setQuizSubmitted(true);
+    setSelectedAnswers((prev) => ({ ...prev, [currentQuestionIdx]: optionIdx }));
   };
 
   const formatTimer = (totalSec: number) => {
@@ -371,6 +326,9 @@ export default function StudentCourseDetailView({ courseId }: StudentCourseDetai
               <span className="text-slate-300 font-medium">
                 {courseData.schedule}
               </span>
+              <span className="px-2.5 py-1 rounded-full bg-white/10 text-slate-200 font-semibold text-[11px]">
+                {courseData.department} · {courseData.section} · {courseData.semester} · {courseData.status}
+              </span>
             </div>
 
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mt-1">
@@ -389,6 +347,10 @@ export default function StudentCourseDetailView({ courseId }: StudentCourseDetai
               <span className="flex items-center gap-1.5">
                 <Clock className="w-4 h-4 text-[#C69234]" />
                 Office Hours: {courseData.officeHours}
+              </span>
+              <span className="flex items-center gap-1.5">
+                <MapPin className="w-4 h-4 text-[#C69234]" />
+                {courseData.room}
               </span>
             </div>
           </div>
@@ -423,7 +385,7 @@ export default function StudentCourseDetailView({ courseId }: StudentCourseDetai
                 type="button"
                 onClick={() => {
                   setActiveTab(tab);
-                  setQuizMode(false);
+                  setQuizStage("list");
                 }}
                 className={`py-2.5 px-3 rounded-xl whitespace-nowrap transition cursor-pointer ${
                   isActive
@@ -461,43 +423,41 @@ export default function StudentCourseDetailView({ courseId }: StudentCourseDetai
                   Course Learning Outcomes & Objectives
                 </h3>
                 <div className="space-y-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span>Design normalized relational databases meeting 3NF and BCNF requirements.</span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span>Formulate optimized complex SQL queries and analyze explain execution plans.</span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span>Understand transaction concurrency isolation levels, deadlock handling, and recovery logs.</span>
-                  </div>
+                  {courseData.learningOutcomes.map((outcome) => (
+                    <div key={outcome} className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <span>{outcome}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
 
-              {/* Course Grading Weightage */}
+              {/* Course Grading Breakdown (canonical scheme) */}
               <div className="rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-8 shadow-2xs space-y-4">
-                <h3 className="text-base font-bold text-slate-900">
-                  Grading Criteria & Weightage Breakdown
-                </h3>
+                <div>
+                  <h3 className="text-base font-bold text-slate-900">Grading Breakdown</h3>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    Assignment 10 + Quiz 10 + Midterm 30 + Final 50 = 100 marks
+                  </p>
+                </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
-                  <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100">
-                    <span className="text-xs text-slate-500 font-medium">Assignments</span>
-                    <p className="text-xl font-bold text-slate-900 mt-1">20%</p>
-                  </div>
-                  <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100">
-                    <span className="text-xs text-slate-500 font-medium">Quizzes</span>
-                    <p className="text-xl font-bold text-slate-900 mt-1">15%</p>
-                  </div>
-                  <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100">
-                    <span className="text-xs text-slate-500 font-medium">Mid-Term Exam</span>
-                    <p className="text-xl font-bold text-slate-900 mt-1">25%</p>
-                  </div>
-                  <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100">
-                    <span className="text-xs text-slate-500 font-medium">Final Exam</span>
-                    <p className="text-xl font-bold text-[#C69234] mt-1">40%</p>
-                  </div>
+                  {GRADE_SCHEME.map(({ component, marks }) => (
+                    <div key={component} className="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                      <span className="text-xs text-slate-500 font-medium">{component}</span>
+                      <p className="text-xl font-bold text-slate-900 mt-1">{marks} <span className="text-xs font-semibold text-slate-400">marks</span></p>
+                    </div>
+                  ))}
+                </div>
+                <div className="rounded-2xl border border-slate-100 bg-slate-50/60 p-4 space-y-1.5 text-xs text-slate-600">
+                  <p className="font-bold text-slate-900">Your scores so far</p>
+                  <p>Assignment: graded coursework is shown in the Assignments tab (feedback includes your score out of 10).</p>
+                  <p>
+                    Quiz: Quiz 01 — 9 / 10
+                    {quizScore !== null
+                      ? ` · Quiz 02 — ${quizScore} / ${quizQuestions.length}`
+                      : " · Quiz 02 — not attempted yet (Quizzes tab)"}
+                  </p>
+                  <p>Midterm: 26 / 30 · Final: scheduled, see Exams tab.</p>
                 </div>
               </div>
             </div>
@@ -526,7 +486,7 @@ export default function StudentCourseDetailView({ courseId }: StudentCourseDetai
                   className="w-full mt-2 inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#0B1E36] hover:bg-[#162D4E] text-white text-xs font-bold transition"
                 >
                   <MessageSquare className="w-3.5 h-3.5" />
-                  <span>Send Message to Dr. Rahman</span>
+                  <span>Send Message to {courseData.instructor}</span>
                 </Link>
               </div>
             </div>
@@ -658,250 +618,183 @@ export default function StudentCourseDetailView({ courseId }: StudentCourseDetai
         </div>
       )}
 
-      {/* ==================== TAB 4: ASSIGNMENTS (With Submit Modal) ==================== */}
+      {/* ==================== TAB 4: ASSIGNMENTS ==================== */}
       {activeTab === "Assignments" && (
         <div className="space-y-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <h3 className="text-base font-bold text-slate-900">Coursework Assignments</h3>
-              <p className="text-xs text-slate-500">Track deadlines, submit deliverables, and review evaluations</p>
-            </div>
+          <div>
+            <h3 className="text-base font-bold text-slate-900">Coursework Assignments</h3>
+            <p className="text-xs text-slate-500">
+              Track deadlines, submit deliverables, and review evaluations · Assignment component
+              is worth 10 of 100 course marks
+            </p>
           </div>
+
+          {assignmentNotice && (
+            <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-center gap-3">
+              <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+              <p className="text-xs font-semibold">{assignmentNotice}</p>
+            </div>
+          )}
 
           <div className="space-y-4">
             {assignments.map((asg) => (
-              <div
-                key={asg.id}
-                className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs hover:border-slate-300 transition flex flex-col md:flex-row md:items-center justify-between gap-5"
-              >
+              <div key={asg.id}
+                className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs hover:border-slate-300 transition flex flex-col md:flex-row md:items-center justify-between gap-5">
                 <div className="space-y-2 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-bold text-[#C69234]">
-                      {asg.totalMarks} Points
-                    </span>
+                    <span className="text-xs font-bold text-[#C69234]">{asg.totalMarks} Marks</span>
                     <span className="text-slate-300">·</span>
-                    <span className="text-xs text-slate-400">
-                      Formats: {asg.allowedFormats}
+                    <span className="text-xs text-slate-400">{asg.submissionType}</span>
+                    <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${
+                      asg.status === "graded"
+                        ? "bg-emerald-50 text-emerald-800 border-emerald-200"
+                        : asg.status === "submitted"
+                        ? "bg-blue-50 text-blue-800 border-blue-200"
+                        : "bg-amber-50 text-amber-800 border-amber-200"
+                    }`}>
+                      {asg.statusLabel}
                     </span>
-                    {asg.status === "pending" && (
-                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
-                        {asg.dueDaysLeft}
-                      </span>
-                    )}
-                    {asg.status === "submitted" && (
-                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-800 border border-blue-200">
-                        Submitted · Evaluation Pending
-                      </span>
-                    )}
-                    {asg.status === "graded" && (
-                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
-                        Graded: {asg.grade}
-                      </span>
-                    )}
                   </div>
-
-                  <h4 className="text-base font-bold text-slate-900 leading-snug">
-                    {asg.title}
-                  </h4>
-
-                  <p className="text-xs text-slate-500 leading-relaxed">
-                    {asg.instructions}
-                  </p>
-
+                  <button type="button" onClick={() => setDetailAssignment(asg)} className="text-left cursor-pointer">
+                    <h4 className="text-base font-bold text-slate-900 leading-snug hover:text-[#C69234] transition">
+                      {asg.title}
+                    </h4>
+                  </button>
+                  <p className="text-xs text-slate-500 leading-relaxed line-clamp-2">{asg.instructions}</p>
                   <div className="text-xs text-slate-400 flex items-center gap-1.5 pt-1">
                     <Clock className="w-3.5 h-3.5 text-slate-400" />
-                    <span>Deadline: <strong className="text-slate-700">{asg.deadline}</strong></span>
+                    <span>Deadline: <strong className="text-slate-700">{asg.dueDate}, {asg.dueTime}</strong></span>
                   </div>
                 </div>
-
                 <div className="flex items-center gap-3 shrink-0">
+                  <button type="button" onClick={() => setDetailAssignment(asg)}
+                    className="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold transition cursor-pointer">
+                    Details
+                  </button>
                   {asg.status === "pending" ? (
-                    <button
-                      type="button"
-                      onClick={() => setSubmitModalAssignment(asg)}
-                      className="px-5 py-2.5 rounded-xl bg-[#C69234] hover:bg-[#B87A1E] text-white text-xs font-bold shadow-xs transition active:scale-95 cursor-pointer flex items-center gap-1.5"
-                    >
+                    <button type="button" onClick={() => setSubmitModalAssignment(asg)}
+                      className="px-5 py-2.5 rounded-xl bg-[#C69234] hover:bg-[#B87A1E] text-white text-xs font-bold shadow-xs transition active:scale-95 cursor-pointer flex items-center gap-1.5">
                       <Upload className="w-3.5 h-3.5" />
                       <span>Submit Assignment</span>
                     </button>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => alert(`Reviewing your submission file for ${asg.title}`)}
-                      className="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold transition cursor-pointer"
-                    >
-                      View Submission
+                  ) : asg.status === "graded" ? (
+                    <button type="button" onClick={() => setFeedbackAssignment(asg)}
+                      className="px-4 py-2.5 rounded-xl bg-[#0B1E36] hover:bg-[#162D4E] text-white text-xs font-bold transition cursor-pointer">
+                      View Feedback
                     </button>
-                  )}
+                  ) : null}
                 </div>
               </div>
             ))}
+            {assignments.length === 0 && (
+              <div className="rounded-2xl border border-slate-200/80 bg-white p-10 text-center text-xs text-slate-400">
+                No assignments have been published for {courseData.code} yet. See all your
+                coursework on the <Link href="/dashboard/student/assignments" className="font-bold text-[#C69234] hover:underline">Assignments page</Link>.
+              </div>
+            )}
           </div>
 
-          {/* SUBMIT ASSIGNMENT MODAL (Powered by Reusable DashboardModal) */}
-          <DashboardModal
-            isOpen={!!submitModalAssignment}
-            onClose={() => setSubmitModalAssignment(null)}
-            badge="Assignment Submission"
-            badgeColor="gold"
-            title={submitModalAssignment?.title || ""}
-            subtitle={`Deadline: ${submitModalAssignment?.deadline || ""}`}
-            maxWidth="lg"
-            footerActions={
-              <>
-                <DashboardButton
-                  type="button"
-                  variant="secondary"
-                  size="sm"
-                  onClick={() => setSubmitModalAssignment(null)}
-                >
-                  Cancel
-                </DashboardButton>
-                <DashboardButton
-                  type="submit"
-                  form="submit-assignment-form"
-                  variant="gold"
-                  size="sm"
-                  loading={isSubmittingTask}
-                >
-                  Confirm & Submit Deliverable
-                </DashboardButton>
-              </>
-            }
-          >
-            {submitModalAssignment && (
-              <form
-                id="submit-assignment-form"
-                onSubmit={handleSubmitAssignment}
-                className="space-y-4"
-              >
-                {/* File Upload Dropzone */}
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                    Upload Solution File (.pdf or .zip) <span className="text-red-500">*</span>
-                  </label>
-                  <div
-                    onClick={() => setSubmissionFile("Normalization_Solution_Shahriar_Kabir.pdf")}
-                    className="border-2 border-dashed border-slate-200 hover:border-[#C69234] rounded-2xl p-6 text-center cursor-pointer bg-slate-50/60 transition"
-                  >
-                    <Upload className="w-8 h-8 text-slate-400 mx-auto mb-2" />
-                    {submissionFile ? (
-                      <div className="text-xs font-bold text-emerald-600 flex items-center justify-center gap-1.5">
-                        <CheckCircle2 className="w-4 h-4" />
-                        <span>{submissionFile} (Ready to upload)</span>
-                      </div>
-                    ) : (
-                      <>
-                        <p className="text-xs font-semibold text-slate-700">
-                          Click to attach solution PDF or drag file here
-                        </p>
-                        <p className="text-[10px] text-slate-400 mt-1">
-                          Accepted: {submitModalAssignment.allowedFormats} (Max 25MB)
-                        </p>
-                      </>
-                    )}
-                  </div>
-                </div>
-
-                {/* Comments for Instructor */}
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                    Student Notes / Comments (Optional)
-                  </label>
-                  <textarea
-                    rows={2}
-                    value={submissionComments}
-                    onChange={(e) => setSubmissionComments(e.target.value)}
-                    placeholder="Add any notes about your solution steps or problem assumptions..."
-                    className="w-full rounded-xl border border-slate-200 bg-white p-3 text-xs text-slate-800 focus:outline-hidden focus:border-[#C69234] resize-none"
-                  />
-                </div>
-              </form>
-            )}
-          </DashboardModal>
+          {detailAssignment && (
+            <AssignmentDetailModal
+              assignment={detailAssignment}
+              onClose={() => setDetailAssignment(null)}
+              onSubmit={(a) => setSubmitModalAssignment(a)}
+              onFeedback={(a) => { setDetailAssignment(null); setFeedbackAssignment(a); }}
+            />
+          )}
+          {submitModalAssignment && (
+            <AssignmentSubmitModal
+              assignment={submitModalAssignment}
+              onClose={() => setSubmitModalAssignment(null)}
+              onSubmitted={handleSubmittedAssignment}
+            />
+          )}
+          {feedbackAssignment && (
+            <AssignmentFeedbackModal
+              assignment={feedbackAssignment}
+              onClose={() => setFeedbackAssignment(null)}
+            />
+          )}
         </div>
       )}
 
-      {/* ==================== TAB 5: QUIZZES (With 15-Min Timer & 10 Questions Engine) ==================== */}
+      {/* ==================== TAB 5: QUIZZES ==================== */}
       {activeTab === "Quizzes" && (
         <div className="space-y-6">
-          {!quizMode ? (
-            /* Quiz Cards List */
+          {quizStage === "list" && (
             <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h3 className="text-base font-bold text-slate-900">Course Quizzes & Online Tests</h3>
-                  <p className="text-xs text-slate-500">Timed assessments with automated grading</p>
-                </div>
+              <div>
+                <h3 className="text-base font-bold text-slate-900">Course Quizzes & Online Tests</h3>
+                <p className="text-xs text-slate-500">
+                  Timed assessments · Quiz component is worth 10 of 100 course marks
+                  (Assignment 10 + Quiz 10 + Midterm 30 + Final 50)
+                </p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                {/* Quiz 02: Active Quiz */}
                 <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs space-y-4 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <span className="rounded-full bg-amber-50 text-amber-800 border border-amber-200 px-3 py-0.5 text-xs font-bold">
                         Available Now · 1 Attempt
                       </span>
-                      <span className="text-xs font-bold text-[#C69234]">15 Points</span>
+                      <span className="text-xs font-bold text-[#C69234]">10 Marks</span>
                     </div>
-
                     <h4 className="text-base font-bold text-slate-900 mt-3">
                       Quiz 02: Normalization, BCNF & 3NF Synthesis
                     </h4>
-
                     <p className="text-xs text-slate-500 mt-1">
-                      10 Multiple Choice Questions covering functional dependencies, candidate keys, and decomposition algorithms.
+                      {quizQuestions.length} questions (MCQ, True/False and Short Answer) covering
+                      functional dependencies, candidate keys, and decomposition algorithms.
                     </p>
-
                     <div className="grid grid-cols-2 gap-2 text-xs text-slate-600 pt-3 mt-3 border-t border-slate-100">
                       <div className="flex items-center gap-1.5">
                         <Timer className="w-3.5 h-3.5 text-slate-400" />
-                        <span>Timer: <strong>15 Minutes</strong></span>
+                        <span>Duration: <strong>15 Minutes</strong></span>
                       </div>
                       <div className="flex items-center gap-1.5">
                         <HelpCircle className="w-3.5 h-3.5 text-slate-400" />
-                        <span>Total: <strong>10 Questions</strong></span>
+                        <span>Total: <strong>{quizQuestions.length} Questions</strong></span>
                       </div>
                     </div>
+                    {quizScore !== null && (
+                      <p className="text-xs font-bold text-emerald-600 pt-3">
+                        Your score: {quizScore} / {quizQuestions.length} — counted in the Quiz component (10 marks) of your course grade.
+                      </p>
+                    )}
                   </div>
-
                   <button
                     type="button"
-                    onClick={() => handleStartQuiz("q-2")}
+                    onClick={() => handleOpenQuizInstructions("q-2")}
                     className="w-full py-3 rounded-xl bg-[#C69234] hover:bg-[#B87A1E] text-white text-xs font-bold transition active:scale-95 cursor-pointer shadow-xs flex items-center justify-center gap-2 mt-2"
                   >
-                    <span>Start Quiz (15 Mins)</span>
+                    <span>{quizScore !== null ? "Review Instructions & Retake" : "View Instructions & Start"}</span>
                     <ArrowLeft className="w-3.5 h-3.5 rotate-180" />
                   </button>
                 </div>
 
-                {/* Quiz 01: Completed */}
                 <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs space-y-4 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <span className="rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-0.5 text-xs font-bold">
                         Completed & Graded
                       </span>
-                      <span className="text-xs font-bold text-emerald-600">Score: 14 / 15 (93%)</span>
+                      <span className="text-xs font-bold text-emerald-600">Score: 9 / 10</span>
                     </div>
-
                     <h4 className="text-base font-bold text-slate-900 mt-3">
                       Quiz 01: Relational Algebra & SQL Foundations
                     </h4>
-
                     <p className="text-xs text-slate-500 mt-1">
-                      Completed on Sep 22, 2026. Review questions and explanations below.
+                      Completed on Sep 22, 2026 in 11 minutes. This score is part of the Quiz
+                      component (10 marks) shown in your course grade breakdown.
                     </p>
-
                     <div className="text-xs text-slate-400 pt-3 mt-3 border-t border-slate-100">
-                      <span>Submitted in 11 minutes · Correct: 14/15</span>
+                      <span>Submitted in 11 minutes · Correct: 9/10</span>
                     </div>
                   </div>
-
                   <button
                     type="button"
-                    onClick={() => alert("Viewing Quiz 01 results and solution review...")}
+                    onClick={() => { setCurrentQuizId("q-1"); setQuizStage("result"); }}
                     className="w-full py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold transition cursor-pointer"
                   >
                     View Score Details & Review
@@ -909,113 +802,126 @@ export default function StudentCourseDetailView({ courseId }: StudentCourseDetai
                 </div>
               </div>
             </div>
-          ) : (
-            /* Interactive Quiz Engine Screen */
-            <div className="rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-8 shadow-2xs space-y-6">
-              {quizSubmitted ? (
-                /* Result Screen */
-                <div className="py-12 text-center space-y-4 animate-in zoom-in-95 duration-200">
-                  <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-xs">
-                    <Award className="w-9 h-9" />
+          )}
+
+          {quizStage === "instructions" && (
+            <div className="rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-8 shadow-2xs space-y-5 max-w-2xl">
+              <div>
+                <span className="text-[10px] font-bold tracking-widest text-[#C69234] uppercase">
+                  Before you start
+                </span>
+                <h3 className="text-lg font-bold text-slate-900 mt-1">
+                  Quiz 02: Normalization, BCNF & 3NF Synthesis
+                </h3>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                {[
+                  ["Duration", "15 minutes"],
+                  ["Total Marks", "10"],
+                  ["Questions", String(quizQuestions.length)],
+                  ["Attempts", "1"],
+                ].map(([label, value]) => (
+                  <div key={label} className="p-3 rounded-2xl bg-slate-50 border border-slate-100">
+                    <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide">{label}</span>
+                    <span className="block text-sm font-black text-slate-900 mt-1">{value}</span>
                   </div>
-                  <h3 className="text-2xl font-bold text-slate-900">
-                    Quiz Submitted Successfully!
-                  </h3>
-                  <p className="text-sm text-slate-500 max-w-md mx-auto">
-                    You scored <strong className="text-emerald-600 font-extrabold text-base">{quizScore} out of 10 ({quizScore * 10}%)</strong>.
-                  </p>
-                  <div className="pt-4 flex items-center justify-center gap-3">
-                    <button
-                      type="button"
-                      onClick={() => setQuizMode(false)}
-                      className="px-5 py-2.5 rounded-xl bg-[#0B1E36] text-white text-xs font-bold hover:bg-[#162D4E] transition"
-                    >
-                      Return to Quizzes List
+                ))}
+              </div>
+              <div className="space-y-2 text-sm text-slate-600 leading-relaxed">
+                <p className="font-bold text-slate-900 text-xs uppercase tracking-wide">Instructions</p>
+                <p>• Format: Multiple Choice, True/False and Short Answer questions. Each question carries 1 mark.</p>
+                <p>• The timer starts when you press Start Quiz and the quiz auto-submits when time runs out.</p>
+                <p>• You can move between questions using the number bar and change answers before submitting.</p>
+                <p>• Short Answer responses are checked against the expected answer; your instructor may review them.</p>
+                <p>• This quiz counts toward the Quiz component (10 of 100 course marks).</p>
+              </div>
+              <div className="flex items-center justify-end gap-3 pt-2 border-t border-slate-100">
+                <button type="button" onClick={() => setQuizStage("list")}
+                  className="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 text-xs font-bold hover:bg-slate-50 cursor-pointer">
+                  Back to Quizzes
+                </button>
+                <button type="button" onClick={handleStartQuiz}
+                  className="px-6 py-2.5 rounded-xl bg-[#C69234] hover:bg-[#B87A1E] text-white text-xs font-bold cursor-pointer">
+                  Start Quiz (15 Mins)
+                </button>
+              </div>
+            </div>
+          )}
+
+          {quizStage === "answering" && (
+            <div className="rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-8 shadow-2xs space-y-6">
+              <div className="space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-[#0B1E36] text-white">
+                  <div>
+                    <span className="text-[10px] font-bold text-[#D5A754] uppercase tracking-wider">QUIZ 02 IN PROGRESS</span>
+                    <h4 className="text-sm font-bold text-white">
+                      Question {currentQuestionIdx + 1} of {quizQuestions.length}
+                    </h4>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 text-white font-mono font-bold text-sm">
+                      <Timer className="w-4 h-4 text-[#D5A754]" />
+                      <span>{formatTimer(quizTimerSeconds)}</span>
+                    </div>
+                    <button type="button" onClick={handleSubmitQuiz}
+                      className="px-4 py-1.5 rounded-xl bg-[#C69234] hover:bg-[#B87A1E] text-white text-xs font-bold transition cursor-pointer">
+                      Finish Quiz
                     </button>
                   </div>
                 </div>
-              ) : (
-                /* Active Question & Timer Screen */
-                <div className="space-y-6">
-                  {/* Top Bar with Live Timer */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-[#0B1E36] text-white">
-                    <div>
-                      <span className="text-[10px] font-bold text-[#D5A754] uppercase tracking-wider">
-                        QUIZ 02 IN PROGRESS
-                      </span>
-                      <h4 className="text-sm font-bold text-white">
-                        Question {currentQuestionIdx + 1} of {quizQuestions.length}
-                      </h4>
-                    </div>
 
-                    <div className="flex items-center gap-3">
-                      <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 text-white font-mono font-bold text-sm">
-                        <Timer className="w-4 h-4 text-[#D5A754]" />
-                        <span>{formatTimer(quizTimerSeconds)}</span>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={handleAutoSubmitQuiz}
-                        className="px-4 py-1.5 rounded-xl bg-[#C69234] hover:bg-[#B87A1E] text-white text-xs font-bold transition cursor-pointer"
-                      >
-                        Finish Quiz
+                <div className="flex flex-wrap items-center gap-2">
+                  {quizQuestions.map((q, idx) => {
+                    const isAnswered = q.type === "Short Answer"
+                      ? Boolean(shortAnswers[idx]?.trim())
+                      : selectedAnswers[idx] !== undefined;
+                    const isCurrent = idx === currentQuestionIdx;
+                    return (
+                      <button key={idx} type="button" onClick={() => setCurrentQuestionIdx(idx)}
+                        className={`w-9 h-9 rounded-xl text-xs font-bold transition cursor-pointer ${
+                          isCurrent
+                            ? "bg-[#0B1E36] text-white shadow-2xs ring-2 ring-[#C69234]"
+                            : isAnswered
+                            ? "bg-emerald-100 text-emerald-800 border border-emerald-300"
+                            : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                        }`}>
+                        {idx + 1}
                       </button>
-                    </div>
-                  </div>
+                    );
+                  })}
+                </div>
 
-                  {/* 10-Question Pagination Jump Bar */}
-                  <div className="flex flex-wrap items-center gap-2">
-                    {quizQuestions.map((_, idx) => {
-                      const isAnswered = selectedAnswers[idx] !== undefined;
-                      const isCurrent = idx === currentQuestionIdx;
-                      return (
-                        <button
-                          key={idx}
-                          type="button"
-                          onClick={() => setCurrentQuestionIdx(idx)}
-                          className={`w-9 h-9 rounded-xl text-xs font-bold transition cursor-pointer ${
-                            isCurrent
-                              ? "bg-[#0B1E36] text-white shadow-2xs ring-2 ring-[#C69234]"
-                              : isAnswered
-                              ? "bg-emerald-100 text-emerald-800 border border-emerald-300"
-                              : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                          }`}
-                        >
-                          {idx + 1}
-                        </button>
-                      );
-                    })}
-                  </div>
+                <div className="space-y-4 pt-2">
+                  <span className="inline-block rounded-full bg-blue-50 text-blue-700 border border-blue-200 px-2.5 py-0.5 text-[11px] font-bold">
+                    {quizQuestions[currentQuestionIdx].type} · 1 mark
+                  </span>
+                  <h3 className="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+                    Q{currentQuestionIdx + 1}. {quizQuestions[currentQuestionIdx].question}
+                  </h3>
 
-                  {/* Current Question Body */}
-                  <div className="space-y-4 pt-2">
-                    <h3 className="text-base sm:text-lg font-bold text-slate-900 leading-snug">
-                      Q{currentQuestionIdx + 1}. {quizQuestions[currentQuestionIdx].question}
-                    </h3>
-
-                    {/* Options (Radio selection) */}
+                  {quizQuestions[currentQuestionIdx].type === "Short Answer" ? (
+                    <input
+                      type="text"
+                      value={shortAnswers[currentQuestionIdx] ?? ""}
+                      onChange={(e) => setShortAnswers((prev) => ({ ...prev, [currentQuestionIdx]: e.target.value }))}
+                      placeholder="Type your answer here…"
+                      className="w-full rounded-xl border border-slate-200 bg-white p-3.5 text-sm text-slate-800 focus:outline-hidden focus:border-[#C69234]"
+                    />
+                  ) : (
                     <div className="space-y-2.5">
-                      {quizQuestions[currentQuestionIdx].options.map((opt, oIdx) => {
+                      {quizQuestions[currentQuestionIdx].options?.map((opt, oIdx) => {
                         const isSelected = selectedAnswers[currentQuestionIdx] === oIdx;
                         return (
-                          <button
-                            key={oIdx}
-                            type="button"
-                            onClick={() => handleSelectOption(oIdx)}
+                          <button key={oIdx} type="button" onClick={() => handleSelectOption(oIdx)}
                             className={`w-full p-4 rounded-2xl border text-left text-xs sm:text-sm font-medium transition cursor-pointer flex items-center justify-between ${
                               isSelected
                                 ? "border-[#C69234] bg-amber-50/50 text-slate-900 shadow-2xs font-bold"
                                 : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
-                            }`}
-                          >
+                            }`}>
                             <div className="flex items-center gap-3">
-                              <span
-                                className={`w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 ${
-                                  isSelected
-                                    ? "bg-[#C69234] text-white"
-                                    : "bg-slate-100 text-slate-500"
-                                }`}
-                              >
+                              <span className={`w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 ${
+                                isSelected ? "bg-[#C69234] text-white" : "bg-slate-100 text-slate-500"
+                              }`}>
                                 {String.fromCharCode(65 + oIdx)}
                               </span>
                               <span>{opt}</span>
@@ -1025,41 +931,88 @@ export default function StudentCourseDetailView({ courseId }: StudentCourseDetai
                         );
                       })}
                     </div>
-                  </div>
+                  )}
+                </div>
 
-                  {/* Navigation Buttons */}
-                  <div className="flex items-center justify-between pt-4 border-t border-slate-100">
-                    <button
-                      type="button"
-                      disabled={currentQuestionIdx === 0}
-                      onClick={() => setCurrentQuestionIdx((p) => p - 1)}
-                      className="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-40 cursor-pointer flex items-center gap-1.5"
-                    >
-                      <ChevronLeft className="w-4 h-4" />
-                      <span>Previous</span>
+                <div className="flex items-center justify-between pt-4 border-t border-slate-100">
+                  <button type="button" disabled={currentQuestionIdx === 0}
+                    onClick={() => setCurrentQuestionIdx((p) => p - 1)}
+                    className="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-40 cursor-pointer flex items-center gap-1.5">
+                    <ChevronLeft className="w-4 h-4" /><span>Previous</span>
+                  </button>
+                  {currentQuestionIdx === quizQuestions.length - 1 ? (
+                    <button type="button" onClick={handleSubmitQuiz}
+                      className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition cursor-pointer">
+                      Submit Final Answers
                     </button>
+                  ) : (
+                    <button type="button" onClick={() => setCurrentQuestionIdx((p) => p + 1)}
+                      className="px-5 py-2 rounded-xl bg-[#0B1E36] hover:bg-[#162D4E] text-white text-xs font-bold transition cursor-pointer flex items-center gap-1.5">
+                      <span>Next Question</span><ChevronRight className="w-4 h-4" />
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
 
-                    {currentQuestionIdx === quizQuestions.length - 1 ? (
-                      <button
-                        type="button"
-                        onClick={handleAutoSubmitQuiz}
-                        className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition cursor-pointer"
-                      >
-                        Submit Final Answers
-                      </button>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => setCurrentQuestionIdx((p) => p + 1)}
-                        className="px-5 py-2 rounded-xl bg-[#0B1E36] hover:bg-[#162D4E] text-white text-xs font-bold transition cursor-pointer flex items-center gap-1.5"
-                      >
-                        <span>Next Question</span>
-                        <ChevronRight className="w-4 h-4" />
-                      </button>
-                    )}
-                  </div>
+          {quizStage === "result" && (
+            <div className="rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-8 shadow-2xs space-y-6">
+              <div className="text-center space-y-3">
+                <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-xs">
+                  <Award className="w-9 h-9" />
+                </div>
+                <h3 className="text-2xl font-bold text-slate-900">
+                  {currentQuizId === "q-1" ? "Quiz 01 Result" : "Quiz Submitted Successfully!"}
+                </h3>
+                <p className="text-sm text-slate-500 max-w-md mx-auto">
+                  You scored{" "}
+                  <strong className="text-emerald-600 font-extrabold text-base">
+                    {currentQuizId === "q-1" ? "9 out of 10 (90%)" : `${quizScore ?? 0} out of ${quizQuestions.length} (${(quizScore ?? 0) * 10}%)`}
+                  </strong>
+                  . This counts toward the Quiz component (10 marks) in your course grade breakdown
+                  on the Overview tab.
+                </p>
+              </div>
+
+              {currentQuizId !== "q-1" && (
+                <div className="space-y-2.5">
+                  <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wide">Answer Review</h4>
+                  {quizQuestions.map((q, idx) => {
+                    const correct = isAnswerCorrect(q, idx);
+                    const yourAnswer = q.type === "Short Answer"
+                      ? (shortAnswers[idx] || "—")
+                      : q.options?.[selectedAnswers[idx]] ?? "Not answered";
+                    const expected = q.type === "Short Answer"
+                      ? "Checkpointing"
+                      : q.options?.[q.correct ?? 0];
+                    return (
+                      <div key={q.id} className={`p-4 rounded-2xl border text-xs space-y-1 ${
+                        correct ? "border-emerald-200 bg-emerald-50/50" : "border-red-200 bg-red-50/50"
+                      }`}>
+                        <p className="font-bold text-slate-900">
+                          Q{idx + 1} ({q.type}) — {correct ? "Correct ✓" : "Incorrect ✗"}
+                        </p>
+                        <p className="text-slate-600">{q.question}</p>
+                        <p className="text-slate-500">Your answer: <strong className="text-slate-800">{yourAnswer}</strong>
+                          {!correct && <> · Correct answer: <strong className="text-emerald-700">{expected}</strong></>}
+                        </p>
+                      </div>
+                    );
+                  })}
                 </div>
               )}
+
+              <div className="flex items-center justify-center gap-3 pt-2">
+                <button type="button" onClick={() => setQuizStage("list")}
+                  className="px-5 py-2.5 rounded-xl bg-[#0B1E36] text-white text-xs font-bold hover:bg-[#162D4E] transition cursor-pointer">
+                  Return to Quizzes List
+                </button>
+                <button type="button" onClick={() => setActiveTab("Overview")}
+                  className="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-50 transition cursor-pointer">
+                  View Grade Breakdown
+                </button>
+              </div>
             </div>
           )}
         </div>
@@ -1083,8 +1036,8 @@ export default function StudentCourseDetailView({ courseId }: StudentCourseDetai
               <div className="text-xs text-slate-600 space-y-1">
                 <p><strong>Date & Time:</strong> Sep 24, 2026 · 10:00 AM - 11:30 AM</p>
                 <p><strong>Venue:</strong> Room 302 (Engineering Building)</p>
-                <p><strong>Weightage:</strong> 25% of total course marks</p>
-                <p><strong>Score:</strong> 23 / 25 (Grade: A)</p>
+                <p><strong>Weightage:</strong> 30 of 100 course marks</p>
+                <p><strong>Score:</strong> 26 / 30 (Grade: A)</p>
               </div>
             </div>
 
@@ -1097,9 +1050,13 @@ export default function StudentCourseDetailView({ courseId }: StudentCourseDetai
               <div className="text-xs text-slate-700 space-y-1">
                 <p><strong>Scheduled Date:</strong> Nov 18, 2026 · 09:30 AM - 12:30 PM</p>
                 <p><strong>Venue:</strong> Central Auditorium (Desk Hall A)</p>
-                <p><strong>Weightage:</strong> 40% of total grade</p>
+                <p><strong>Weightage:</strong> 50 of 100 course marks</p>
                 <p><strong>Syllabus:</strong> Comprehensive (Modules 1 through 5)</p>
               </div>
+              <p className="text-xs text-slate-700">
+                <strong>Quiz component (10 marks):</strong> Quiz 01 — 9 / 10
+                {quizScore !== null ? ` · Quiz 02 — ${quizScore} / ${quizQuestions.length}` : " · Quiz 02 pending"}
+              </p>
               <button
                 type="button"
                 onClick={() => alert("Downloading past 3 years Final Exam Question Papers PDF...")}
@@ -1188,7 +1145,7 @@ export default function StudentCourseDetailView({ courseId }: StudentCourseDetai
         <div className="rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-8 shadow-2xs space-y-4">
           <div>
             <h3 className="text-base font-bold text-slate-900">Instructor Announcements</h3>
-            <p className="text-xs text-slate-500">Official course memos published by Dr. Rahman</p>
+            <p className="text-xs text-slate-500">Official course memos published by {courseData.instructor}</p>
           </div>
 
           <div className="space-y-4 pt-2">

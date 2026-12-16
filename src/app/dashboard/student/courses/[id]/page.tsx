@@ -2,9 +2,12 @@ import StudentCourseDetailView from "@/components/dashboard/student-dashboard/St
 
 export default async function StudentCourseDetailPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ tab?: string }>;
 }) {
   const { id } = await params;
-  return <StudentCourseDetailView courseId={id} />;
+  const { tab } = await searchParams;
+  return <StudentCourseDetailView courseId={id} initialTab={tab} />;
 }

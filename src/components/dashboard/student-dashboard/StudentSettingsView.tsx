@@ -33,18 +33,22 @@ export default function StudentSettingsView() {
     permanentAddress: "Belgrade, Serbia",
     birthDate: "2003-03-14",
     bloodGroup: "B+",
+    gender: "Male",
+    feeStatus: "Paid (Fall 2026)",
     // Academic fields
     cgpa: "3.71",
     completedCredits: "118 / 140",
     batch: "Batch 2024 (28th Intake)",
     program: "BSc in Computer Science & Engineering",
-    department: "Department of Computer Science & Engineering",
+    department: "CSE — Department of Computer Science & Engineering",
     faculty: "Faculty of Information Technologies",
     semester: "8th Semester (Final Year)",
     // Guardian
     guardianName: "Mr. Kabir Ahmed",
     guardianRelation: "Father",
     guardianPhone: "+381 64 987 6543",
+    emergencyContactName: "Mrs. Nasrin Kabir",
+    emergencyContactPhone: "+381 64 555 0192",
   });
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -135,6 +139,9 @@ export default function StudentSettingsView() {
           <span className="rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1.5 text-xs font-bold">
             Academic Status: Active Regular
           </span>
+          <span className="rounded-xl bg-blue-50 text-blue-700 border border-blue-200 px-3 py-1.5 text-xs font-bold">
+            Fee Status: {profile.feeStatus}
+          </span>
         </div>
       </div>
 
@@ -209,6 +216,26 @@ export default function StudentSettingsView() {
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-100 text-slate-600 cursor-not-allowed"
               />
             </div>
+
+            <div className="space-y-1">
+              <label className="text-slate-500 font-medium block">Student ID</label>
+              <input
+                type="text"
+                disabled
+                value={profile.id}
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-100 text-slate-600 cursor-not-allowed"
+              />
+            </div>
+
+            <div className="space-y-1">
+              <label className="text-slate-500 font-medium block">Fee Status</label>
+              <input
+                type="text"
+                disabled
+                value={profile.feeStatus}
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-100 text-emerald-700 font-semibold cursor-not-allowed"
+              />
+            </div>
           </div>
         </div>
 
@@ -266,13 +293,63 @@ export default function StudentSettingsView() {
               />
             </div>
 
-            <div className="space-y-1 sm:col-span-2">
+            <div className="space-y-1">
+              <label className="text-slate-700 font-semibold block">Date of Birth</label>
+              <input
+                type="date"
+                disabled={!isEditing}
+                value={profile.birthDate}
+                onChange={(e) => setProfile({ ...profile, birthDate: e.target.value })}
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 disabled:bg-slate-50 focus:border-[#C69234] focus:outline-hidden"
+              />
+            </div>
+
+            <div className="space-y-1">
+              <label className="text-slate-700 font-semibold block">Gender</label>
+              <select
+                disabled={!isEditing}
+                value={profile.gender}
+                onChange={(e) => setProfile({ ...profile, gender: e.target.value })}
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 disabled:bg-slate-50 focus:border-[#C69234] focus:outline-hidden"
+              >
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div className="space-y-1">
+              <label className="text-slate-700 font-semibold block">Blood Group</label>
+              <select
+                disabled={!isEditing}
+                value={profile.bloodGroup}
+                onChange={(e) => setProfile({ ...profile, bloodGroup: e.target.value })}
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 disabled:bg-slate-50 focus:border-[#C69234] focus:outline-hidden"
+              >
+                {["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"].map((g) => (
+                  <option key={g}>{g}</option>
+                ))}
+              </select>
+            </div>
+
+            <div className="space-y-1">
               <label className="text-slate-700 font-semibold block">Current Residential Address</label>
               <input
                 type="text"
                 disabled={!isEditing}
                 value={profile.currentAddress}
                 onChange={(e) => setProfile({ ...profile, currentAddress: e.target.value })}
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 disabled:bg-slate-50 focus:border-[#C69234] focus:outline-hidden"
+              />
+            </div>
+
+            <div className="space-y-1 sm:col-span-2">
+              <label className="text-slate-700 font-semibold block">Permanent Address</label>
+              <input
+                type="text"
+                disabled={!isEditing}
+                value={profile.permanentAddress}
+                onChange={(e) => setProfile({ ...profile, permanentAddress: e.target.value })}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 disabled:bg-slate-50 focus:border-[#C69234] focus:outline-hidden"
               />
             </div>
@@ -312,12 +389,34 @@ export default function StudentSettingsView() {
             </div>
 
             <div className="space-y-1">
-              <label className="text-slate-700 font-semibold block">Emergency Phone</label>
+              <label className="text-slate-700 font-semibold block">Guardian Phone</label>
               <input
                 type="tel"
                 disabled={!isEditing}
                 value={profile.guardianPhone}
                 onChange={(e) => setProfile({ ...profile, guardianPhone: e.target.value })}
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 disabled:bg-slate-50 focus:border-[#C69234] focus:outline-hidden"
+              />
+            </div>
+
+            <div className="space-y-1">
+              <label className="text-slate-700 font-semibold block">Emergency Contact Name</label>
+              <input
+                type="text"
+                disabled={!isEditing}
+                value={profile.emergencyContactName}
+                onChange={(e) => setProfile({ ...profile, emergencyContactName: e.target.value })}
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 disabled:bg-slate-50 focus:border-[#C69234] focus:outline-hidden"
+              />
+            </div>
+
+            <div className="space-y-1">
+              <label className="text-slate-700 font-semibold block">Emergency Contact Phone</label>
+              <input
+                type="tel"
+                disabled={!isEditing}
+                value={profile.emergencyContactPhone}
+                onChange={(e) => setProfile({ ...profile, emergencyContactPhone: e.target.value })}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 disabled:bg-slate-50 focus:border-[#C69234] focus:outline-hidden"
               />
             </div>

@@ -13,15 +13,25 @@ import {
   AssignmentItem,
 } from "@/components/dashboard";
 import { ArrowRight, BookOpen } from "lucide-react";
-import { dashboardStudentData } from "@/data";
+
 
 export default function StudentOverviewView() {
-  const { academicStats, todayClasses, upcomingAssignments } =
-    dashboardStudentData as {
-      academicStats: DashboardStat[];
-      todayClasses: ClassScheduleItem[];
-      upcomingAssignments: AssignmentItem[];
-    };
+  const academicStats: DashboardStat[] = [
+    { label: "Current GPA", value: "3.82", subtext: "This semester" },
+    { label: "CGPA", value: "3.71", subtext: "Cumulative standing" },
+    { label: "Total Credits", value: "118 / 140", subtext: "84% completed" },
+    { label: "Attendance", value: "86%", subtext: "Overall eligible" },
+  ];
+  const todayClasses: ClassScheduleItem[] = [
+    { title: "Database Management Systems", instructor: "Dr. Rahman", room: "Room 302", time: "09:00 AM", code: "CSE-305" },
+    { title: "Software Engineering", instructor: "Dr. Hasan Mahmud", room: "Room 204", time: "11:00 AM", code: "CSE-311" },
+    { title: "Artificial Intelligence", instructor: "Prof. Dr. Milan Stanković", room: "Room 312", time: "02:00 PM", code: "CSE-401" },
+  ];
+  const upcomingAssignments: AssignmentItem[] = [
+    { title: "Assignment 04: Normalization and Functional Dependencies", course: "Database Management Systems (CSE-305)", due: "Due Oct 25, 11:59 PM", status: "3 Days Left", statusType: "urgent" },
+    { title: "UML Architecture & Class Diagrams Specification", course: "Software Engineering (CSE-311)", due: "Due Oct 30, 11:59 PM", status: "Pending", statusType: "pending" },
+    { title: "Responsive Landing Page Reflection & Code Review", course: "Web Development (CSE-320)", due: "Due Oct 28, 11:59 PM", status: "Submitted", statusType: "completed" },
+  ];
 
   return (
     <div className="w-full space-y-6">

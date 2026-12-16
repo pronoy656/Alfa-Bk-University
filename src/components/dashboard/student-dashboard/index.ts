@@ -5,3 +5,6 @@ export { default as StudentSettingsView } from "./StudentSettingsView";
 export { default as StudentOverviewView } from "./StudentOverviewView";
 export { default as StudentCourseDetailView } from "./StudentCourseDetailView";
 export * from "./navItems";
+export { default as CourseCatalogView } from "./CourseCatalogView";
+export { default as DocumentsView } from "./DocumentsView";
+export { default as AcademicCalendarView } from "./AcademicCalendarView";
