@@ -17,13 +17,15 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { DashboardModal, DashboardButton } from "@/components/shared";
+import { GRADING_SCHEME_TEXT } from "./canonical";
 
 export interface StudentGradeEntry {
   studentId: string;
   studentName: string;
+  assignment: number;
+  quiz: number;
   midterm: number;
   final: number;
-  quizzes: number;
   total: number;
   grade: string;
   gpa: number;
@@ -37,7 +39,7 @@ export interface ResultSubmission {
   semester: string;
   studentsCount: number;
   submittedDate: string;
-  status: "Pending Approval" | "Published" | "Returned";
+  status: "Pending Approval" | "Published" | "Changes Requested";
   averageScore: number;
   highestScore: string;
   lowestScore: string;
@@ -50,7 +52,7 @@ export interface ResultSubmission {
 const mockSubmissions: ResultSubmission[] = [
   {
     id: "sub-1",
-    courseTitle: "Database Management",
+    courseTitle: "Database Management Systems",
     courseCode: "CSE-305",
     instructor: "Dr. Mohammad Rahman",
     semester: "Fall 2026",
@@ -62,11 +64,11 @@ const mockSubmissions: ResultSubmission[] = [
     lowestScore: "45.0 (ID: 8872)",
     passRate: "95.2% (40/42)",
     sampleGrades: [
-      { studentId: "9021", studentName: "Siddiqur Rahman", midterm: 29, final: 49, quizzes: 20, total: 98, grade: "A+", gpa: 4.0 },
-      { studentId: "9025", studentName: "Nusrat Jahan", midterm: 27, final: 44, quizzes: 18, total: 89, grade: "A", gpa: 3.75 },
-      { studentId: "8990", studentName: "Tariq Aziz", midterm: 24, final: 39, quizzes: 17, total: 80, grade: "B+", gpa: 3.25 },
-      { studentId: "9104", studentName: "Anika Tabassum", midterm: 22, final: 36, quizzes: 15, total: 73, grade: "B", gpa: 3.0 },
-      { studentId: "8872", studentName: "Kamran Hossain", midterm: 12, final: 23, quizzes: 10, total: 45, grade: "D", gpa: 2.0 },
+      { studentId: "9021", studentName: "Siddiqur Rahman", assignment: 10, quiz: 10, midterm: 29, final: 49, total: 98, grade: "A+", gpa: 4.0 },
+      { studentId: "9025", studentName: "Nusrat Jahan", assignment: 9, quiz: 9, midterm: 27, final: 44, total: 89, grade: "A+", gpa: 4.0 },
+      { studentId: "8990", studentName: "Tariq Aziz", assignment: 8.5, quiz: 8.5, midterm: 24, final: 39, total: 80, grade: "A+", gpa: 4.0 },
+      { studentId: "9104", studentName: "Anika Tabassum", assignment: 7.5, quiz: 7.5, midterm: 22, final: 36, total: 73, grade: "A-", gpa: 3.5 },
+      { studentId: "8872", studentName: "Kamran Hossain", assignment: 5, quiz: 5, midterm: 12, final: 23, total: 45, grade: "C", gpa: 2.25 },
     ],
   },
   {
@@ -83,15 +85,15 @@ const mockSubmissions: ResultSubmission[] = [
     lowestScore: "52.0 (ID: 8794)",
     passRate: "97.4% (37/38)",
     sampleGrades: [
-      { studentId: "9140", studentName: "Mehedi Hasan", midterm: 28, final: 48.5, quizzes: 20, total: 96.5, grade: "A+", gpa: 4.0 },
-      { studentId: "9152", studentName: "Fariha Sultana", midterm: 26, final: 45, quizzes: 19, total: 90, grade: "A", gpa: 3.75 },
-      { studentId: "9088", studentName: "Rafiul Alam", midterm: 23, final: 40, quizzes: 18, total: 81, grade: "B+", gpa: 3.25 },
-      { studentId: "8794", studentName: "Sayed Mahmud", midterm: 15, final: 25, quizzes: 12, total: 52, grade: "C", gpa: 2.25 },
+      { studentId: "9140", studentName: "Mehedi Hasan", assignment: 10, quiz: 10, midterm: 28, final: 48.5, total: 96.5, grade: "A+", gpa: 4.0 },
+      { studentId: "9152", studentName: "Fariha Sultana", assignment: 9.5, quiz: 9.5, midterm: 26, final: 45, total: 90, grade: "A+", gpa: 4.0 },
+      { studentId: "9088", studentName: "Rafiul Alam", assignment: 9, quiz: 9, midterm: 23, final: 40, total: 81, grade: "A+", gpa: 4.0 },
+      { studentId: "8794", studentName: "Sayed Mahmud", assignment: 6, quiz: 6, midterm: 15, final: 25, total: 52, grade: "C+", gpa: 2.5 },
     ],
   },
   {
     id: "sub-3",
-    courseTitle: "Computer Architecture",
+    courseTitle: "Computer Networks",
     courseCode: "CSE-315",
     instructor: "Ms. Sultana Ahmed",
     semester: "Fall 2026",
@@ -103,9 +105,9 @@ const mockSubmissions: ResultSubmission[] = [
     lowestScore: "48.0 (ID: 8911)",
     passRate: "92.7% (38/41)",
     sampleGrades: [
-      { studentId: "9032", studentName: "Mahfuzur Rahman", midterm: 28, final: 47, quizzes: 20, total: 95, grade: "A+", gpa: 4.0 },
-      { studentId: "9045", studentName: "Sadia Chowdhury", midterm: 25, final: 43, quizzes: 17, total: 85, grade: "A", gpa: 3.75 },
-      { studentId: "8911", studentName: "Al-Amin Sheikh", midterm: 14, final: 24, quizzes: 10, total: 48, grade: "D", gpa: 2.0 },
+      { studentId: "9032", studentName: "Mahfuzur Rahman", assignment: 10, quiz: 10, midterm: 28, final: 47, total: 95, grade: "A+", gpa: 4.0 },
+      { studentId: "9045", studentName: "Sadia Chowdhury", assignment: 8.5, quiz: 8.5, midterm: 25, final: 43, total: 85, grade: "A+", gpa: 4.0 },
+      { studentId: "8911", studentName: "Al-Amin Sheikh", assignment: 5, quiz: 5, midterm: 14, final: 24, total: 48, grade: "C", gpa: 2.25 },
     ],
   },
   {
@@ -122,9 +124,9 @@ const mockSubmissions: ResultSubmission[] = [
     lowestScore: "42.0 (ID: 8945)",
     passRate: "91.4% (32/35)",
     sampleGrades: [
-      { studentId: "8810", studentName: "Rakib Hassan", midterm: 29, final: 48, quizzes: 20, total: 97, grade: "A+", gpa: 4.0 },
-      { studentId: "8825", studentName: "Tanvir Ahmed", midterm: 23, final: 38, quizzes: 16, total: 77, grade: "B+", gpa: 3.25 },
-      { studentId: "8945", studentName: "Shahriar Kabir", midterm: 11, final: 21, quizzes: 10, total: 42, grade: "F", gpa: 0.0 },
+      { studentId: "8810", studentName: "Rakib Hassan", assignment: 10, quiz: 10, midterm: 29, final: 48, total: 97, grade: "A+", gpa: 4.0 },
+      { studentId: "8825", studentName: "Tanvir Ahmed", assignment: 8, quiz: 8, midterm: 23, final: 38, total: 77, grade: "A", gpa: 3.75 },
+      { studentId: "8945", studentName: "Shahriar Kabir", assignment: 5, quiz: 5, midterm: 11, final: 21, total: 42, grade: "D", gpa: 2.0 },
     ],
   },
   {
@@ -141,15 +143,15 @@ const mockSubmissions: ResultSubmission[] = [
     lowestScore: "58.0 (ID: 9114)",
     passRate: "98.2% (54/55)",
     sampleGrades: [
-      { studentId: "9201", studentName: "Tasnim Ferdous", midterm: 30, final: 49, quizzes: 20, total: 99, grade: "A+", gpa: 4.0 },
-      { studentId: "9205", studentName: "Arifur Rahman", midterm: 27, final: 46, quizzes: 19, total: 92, grade: "A", gpa: 3.75 },
-      { studentId: "9114", studentName: "Nahian Chowdhury", midterm: 18, final: 28, quizzes: 12, total: 58, grade: "C+", gpa: 2.5 },
+      { studentId: "9201", studentName: "Tasnim Ferdous", assignment: 10, quiz: 10, midterm: 30, final: 49, total: 99, grade: "A+", gpa: 4.0 },
+      { studentId: "9205", studentName: "Arifur Rahman", assignment: 9.5, quiz: 9.5, midterm: 27, final: 46, total: 92, grade: "A+", gpa: 4.0 },
+      { studentId: "9114", studentName: "Nahian Chowdhury", assignment: 6, quiz: 6, midterm: 18, final: 28, total: 58, grade: "B-", gpa: 2.75 },
     ],
   },
   {
     id: "sub-6",
-    courseTitle: "Data Structures & Algorithms",
-    courseCode: "CSE-207",
+    courseTitle: "Data Structures",
+    courseCode: "CSE-201",
     instructor: "Prof. Dr. Milan Stanković",
     semester: "Spring 2026",
     studentsCount: 46,
@@ -164,8 +166,8 @@ const mockSubmissions: ResultSubmission[] = [
   },
   {
     id: "sub-7",
-    courseTitle: "Digital Logic Design",
-    courseCode: "CSE-209",
+    courseTitle: "Web Development",
+    courseCode: "CSE-320",
     instructor: "Dr. Tariqul Islam",
     semester: "Spring 2026",
     studentsCount: 39,
@@ -180,14 +182,14 @@ const mockSubmissions: ResultSubmission[] = [
   },
   {
     id: "sub-8",
-    courseTitle: "Differential Equations",
-    courseCode: "MAT-201",
+    courseTitle: "Artificial Intelligence",
+    courseCode: "CSE-401",
     instructor: "Prof. Dr. M. A. Rashid",
     semester: "Fall 2026",
     studentsCount: 40,
     submittedDate: "Nov 10, 2026",
-    status: "Returned",
-    returnNote: "Grading curve discrepancy: Continuous assessment weight did not reflect approved 40% syllabus policy.",
+    status: "Changes Requested",
+    returnNote: "Please re-check the Assignment/Quiz split against the approved scheme (Assignment 10 + Quiz 10 + Midterm 30 + Final 50 = 100) and resubmit.",
     averageScore: 68.0,
     highestScore: "91.0 (ID: 9005)",
     lowestScore: "38.0 (ID: 8970)",
@@ -198,7 +200,7 @@ const mockSubmissions: ResultSubmission[] = [
 
 export default function AdminResultsView() {
   const [submissions, setSubmissions] = useState<ResultSubmission[]>(mockSubmissions);
-  const [activeTab, setActiveTab] = useState<"Pending Approval" | "Published" | "Returned">(
+  const [activeTab, setActiveTab] = useState<"Pending Approval" | "Published" | "Changes Requested">(
     "Pending Approval"
   );
 
@@ -218,7 +220,7 @@ export default function AdminResultsView() {
 
   const pendingCount = submissions.filter((s) => s.status === "Pending Approval").length;
   const publishedCount = submissions.filter((s) => s.status === "Published").length;
-  const returnedCount = submissions.filter((s) => s.status === "Returned").length;
+  const returnedCount = submissions.filter((s) => s.status === "Changes Requested").length;
 
   // Selected item for bottom performance insights card
   const selectedForInsights =
@@ -252,12 +254,12 @@ export default function AdminResultsView() {
     setSubmissions(
       submissions.map((s) =>
         s.id === returnSubmission.id
-          ? { ...s, status: "Returned", returnNote: returnNoteInput }
+          ? { ...s, status: "Changes Requested", returnNote: returnNoteInput }
           : s
       )
     );
     showToast(
-      `Result sheet for ${returnSubmission.courseCode} returned to ${returnSubmission.instructor}.`
+      `Changes requested for ${returnSubmission.courseCode} — sent to ${returnSubmission.instructor}.`
     );
     setReturnSubmission(null);
     if (reviewSubmission?.id === returnSubmission.id) {
@@ -313,14 +315,14 @@ export default function AdminResultsView() {
 
         <button
           type="button"
-          onClick={() => setActiveTab("Returned")}
+          onClick={() => setActiveTab("Changes Requested")}
           className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
-            activeTab === "Returned"
+            activeTab === "Changes Requested"
               ? "bg-[#0B1E36] text-white shadow-xs"
               : "bg-white text-slate-600 hover:bg-slate-100 border border-slate-200/80"
           }`}
         >
-          Returned {returnedCount > 0 && `(${returnedCount})`}
+          Changes Requested {returnedCount > 0 && `(${returnedCount})`}
         </button>
       </div>
 
@@ -389,7 +391,7 @@ export default function AdminResultsView() {
                             onClick={() => handleOpenReturnModal(item)}
                             className="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/90 text-xs font-semibold shadow-2xs transition cursor-pointer"
                           >
-                            Return
+                            Request Changes
                           </button>
                         </div>
                       ) : item.status === "Published" ? (
@@ -411,7 +413,7 @@ export default function AdminResultsView() {
                         <div className="inline-flex items-center gap-2">
                           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200/60 font-bold text-xs">
                             <RotateCcw className="w-3.5 h-3.5 text-amber-600" />
-                            Returned for Revision
+                            Changes Requested
                           </span>
                           <button
                             type="button"
@@ -535,7 +537,7 @@ export default function AdminResultsView() {
             {/* Return Note if present */}
             {reviewSubmission.returnNote && (
               <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200/80 text-amber-900 text-xs">
-                <span className="font-bold block mb-1">Previous Return Note:</span>
+                <span className="font-bold block mb-1">Changes Requested Comment:</span>
                 <p>{reviewSubmission.returnNote}</p>
               </div>
             )}
@@ -545,16 +547,22 @@ export default function AdminResultsView() {
               <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
                 Sample Student Grade Roster ({reviewSubmission.studentsCount} Candidates)
               </h4>
+              <p className="text-[11px] font-semibold text-slate-500 mb-2">
+                Grading scheme: {GRADING_SCHEME_TEXT} · A+ 80+ (4.00), A 75+ (3.75),
+                A- 70+ (3.50), B+ 65+ (3.25), B 60+ (3.00), B- 55+ (2.75), C+ 50+
+                (2.50), C 45+ (2.25), D 40+ (2.00), F below 40
+              </p>
               <div className="rounded-xl border border-slate-200 overflow-hidden">
                 <table className="w-full text-left text-xs">
                   <thead className="bg-slate-50 text-[11px] font-bold text-slate-600 border-b border-slate-100">
                     <tr>
                       <th className="py-2.5 px-3">Student ID</th>
                       <th className="py-2.5 px-3">Name</th>
-                      <th className="py-2.5 px-3">Midterm (30)</th>
-                      <th className="py-2.5 px-3">Final (50)</th>
-                      <th className="py-2.5 px-3">Quizzes (20)</th>
-                      <th className="py-2.5 px-3">Total (100)</th>
+                      <th className="py-2.5 px-3">Assignment /10</th>
+                      <th className="py-2.5 px-3">Quiz /10</th>
+                      <th className="py-2.5 px-3">Midterm /30</th>
+                      <th className="py-2.5 px-3">Final /50</th>
+                      <th className="py-2.5 px-3">Total /100</th>
                       <th className="py-2.5 px-3">Grade</th>
                       <th className="py-2.5 px-3 text-right">GPA</th>
                     </tr>
@@ -565,9 +573,10 @@ export default function AdminResultsView() {
                         <tr key={g.studentId} className="hover:bg-slate-50/50">
                           <td className="py-2.5 px-3 font-bold text-slate-900">{g.studentId}</td>
                           <td className="py-2.5 px-3">{g.studentName}</td>
+                          <td className="py-2.5 px-3">{g.assignment}</td>
+                          <td className="py-2.5 px-3">{g.quiz}</td>
                           <td className="py-2.5 px-3">{g.midterm}</td>
                           <td className="py-2.5 px-3">{g.final}</td>
-                          <td className="py-2.5 px-3">{g.quizzes}</td>
                           <td className="py-2.5 px-3 font-bold text-slate-900">{g.total}</td>
                           <td className="py-2.5 px-3">
                             <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-[#9E7321] border border-amber-200">
@@ -579,7 +588,7 @@ export default function AdminResultsView() {
                       ))
                     ) : (
                       <tr>
-                        <td colSpan={8} className="py-6 text-center text-slate-400 italic">
+                        <td colSpan={9} className="py-6 text-center text-slate-400 italic">
                           Official ledger marks endorsed and archived.
                         </td>
                       </tr>
@@ -606,7 +615,7 @@ export default function AdminResultsView() {
                       onClick={() => handleOpenReturnModal(reviewSubmission)}
                       className="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-semibold cursor-pointer"
                     >
-                      Return to Professor
+                      Request Changes
                     </button>
                     <button
                       type="button"
@@ -627,7 +636,7 @@ export default function AdminResultsView() {
       <DashboardModal
         isOpen={!!returnSubmission}
         onClose={() => setReturnSubmission(null)}
-        title="Return Grade Sheet for Moderation"
+        title="Request Changes to Grade Sheet"
         subtitle={returnSubmission ? `${returnSubmission.courseTitle} (${returnSubmission.courseCode})` : undefined}
         maxWidth="max-w-lg"
       >
@@ -636,20 +645,20 @@ export default function AdminResultsView() {
             <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-start gap-3">
               <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
               <div>
-                Returning this grade sheet will unlock the marks entry portal for{" "}
-                <strong className="font-bold">{returnSubmission.instructor}</strong>. Please state the feedback or required correction.
+                Requesting changes will set this submission to Changes Requested and unlock the marks entry portal for{" "}
+                <strong className="font-bold">{returnSubmission.instructor}</strong>. Please add a comment explaining the required correction.
               </div>
             </div>
 
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                Feedback & Notes to Professor *
+                Comment for the Teacher *
               </label>
               <textarea
                 rows={4}
                 value={returnNoteInput}
                 onChange={(e) => setReturnNoteInput(e.target.value)}
-                placeholder="State the reason (e.g. grading curve adjustments, missing marks, moderation policy)..."
+                placeholder="State what needs to change (e.g. re-check Assignment/Quiz marks, missing marks, moderation)..."
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium focus:outline-hidden focus:border-[#C69234]"
               />
             </div>
@@ -666,7 +675,7 @@ export default function AdminResultsView() {
                 onClick={handleConfirmReturn}
                 className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer"
               >
-                Confirm Return
+                Send Changes Request
               </button>
             </div>
           </div>

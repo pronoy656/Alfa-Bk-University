@@ -16,6 +16,7 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import { DashboardModal, DashboardButton } from "@/components/shared";
+import { DEPARTMENTS } from "./canonical";
 
 export interface DepartmentRecord {
   code: string;
@@ -37,8 +38,8 @@ const initialDepartments: DepartmentRecord[] = [
     name: "Computer Science & Engineering",
     head: "Prof. Dr. Milan Stanković",
     faculty: "Science & Engineering",
-    programsCount: 3,
-    programsList: ["BSc in Computer Science", "MSc in Data Science", "PhD in Computing"],
+    programsCount: 2,
+    programsList: ["B.Sc. CSE", "M.Sc. CSE"],
     teachersCount: 18,
     studentsCount: 280,
     status: "Active",
@@ -50,8 +51,8 @@ const initialDepartments: DepartmentRecord[] = [
     name: "Electrical & Electronic Engineering",
     head: "Dr. Tariqul Islam",
     faculty: "Science & Engineering",
-    programsCount: 2,
-    programsList: ["BSc in Electrical Engineering", "MSc in Power Systems"],
+    programsCount: 1,
+    programsList: ["B.Sc. EEE"],
     teachersCount: 12,
     studentsCount: 140,
     status: "Active",
@@ -63,8 +64,8 @@ const initialDepartments: DepartmentRecord[] = [
     name: "Business Administration",
     head: "Prof. Dr. Israt Jahan",
     faculty: "Business Administration",
-    programsCount: 3,
-    programsList: ["BBA General", "MBA Professional", "Executive MBA"],
+    programsCount: 2,
+    programsList: ["BBA", "MBA"],
     teachersCount: 14,
     studentsCount: 210,
     status: "Active",
@@ -73,11 +74,11 @@ const initialDepartments: DepartmentRecord[] = [
   },
   {
     code: "ENG",
-    name: "English Language & Literature",
-    head: "Dr. Nabila Yasmin",
+    name: "English",
+    head: "Dr. Tanvir Anjum",
     faculty: "Arts & Social Sciences",
-    programsCount: 2,
-    programsList: ["BA in English Literature", "MA in Applied Linguistics"],
+    programsCount: 1,
+    programsList: ["BA English"],
     teachersCount: 9,
     studentsCount: 160,
     status: "Active",
@@ -85,56 +86,17 @@ const initialDepartments: DepartmentRecord[] = [
     email: "english@alfa.edu.rs",
   },
   {
-    code: "ECO",
-    name: "Economics & Public Policy",
-    head: "Dr. Hasan Mahmud",
-    faculty: "Arts & Social Sciences",
-    programsCount: 2,
-    programsList: ["BSS in Economics", "MSS in Development Policy"],
-    teachersCount: 8,
-    studentsCount: 130,
-    status: "Active",
-    office: "Room 205, Social Sciences Block",
-    email: "economics@alfa.edu.rs",
-  },
-  {
     code: "LAW",
     name: "Law & Legal Studies",
     head: "Dr. Syeda Sultana",
     faculty: "Law & Legal Studies",
     programsCount: 2,
-    programsList: ["Bachelor of Laws (LL.B)", "Master of Laws (LL.M)"],
+    programsList: ["LL.B", "LL.M"],
     teachersCount: 7,
     studentsCount: 55,
     status: "Active",
     office: "Moot Court Chambers Room 102",
     email: "law@alfa.edu.rs",
-  },
-  {
-    code: "CE",
-    name: "Civil Engineering & Architecture",
-    head: "Prof. Dr. M. A. Rashid",
-    faculty: "Science & Engineering",
-    programsCount: 2,
-    programsList: ["BSc in Civil Engineering", "MSc in Structural Design"],
-    teachersCount: 8,
-    studentsCount: 65,
-    status: "Active",
-    office: "Structures Lab Room 104",
-    email: "civil@alfa.edu.rs",
-  },
-  {
-    code: "MNS",
-    name: "Mathematics & Natural Sciences",
-    head: "Doc. Dr. Jelena Novak",
-    faculty: "Science & Engineering",
-    programsCount: 1,
-    programsList: ["BSc in Applied Mathematics"],
-    teachersCount: 6,
-    studentsCount: 35,
-    status: "Active",
-    office: "Room 408, Science Complex",
-    email: "mns@alfa.edu.rs",
   },
 ];
 
@@ -154,7 +116,7 @@ export default function AdminDepartmentsView() {
 
   // Form Data
   const [formData, setFormData] = useState<Partial<DepartmentRecord>>({
-    code: "",
+    code: "CSE",
     name: "",
     head: "",
     faculty: "Science & Engineering",
@@ -280,7 +242,7 @@ export default function AdminDepartmentsView() {
             type="button"
             onClick={() => {
               setFormData({
-                code: "",
+                code: "CSE",
                 name: "",
                 head: "",
                 faculty: "Science & Engineering",
@@ -338,7 +300,7 @@ export default function AdminDepartmentsView() {
               <option value="Any Head">Any Head (HOD)</option>
               <option value="Milan Stanković">Prof. Dr. Milan Stanković</option>
               <option value="Israt Jahan">Prof. Dr. Israt Jahan</option>
-              <option value="Nabila Yasmin">Dr. Nabila Yasmin</option>
+              <option value="Tanvir Anjum">Dr. Tanvir Anjum</option>
               <option value="Syeda Sultana">Dr. Syeda Sultana</option>
               <option value="Tariqul Islam">Dr. Tariqul Islam</option>
             </select>
@@ -575,6 +537,12 @@ export default function AdminDepartmentsView() {
                 </span>
               </div>
               <div>
+                <span className="text-slate-400 block">Status</span>
+                <span className="font-semibold text-slate-800">
+                  {viewDept.status}
+                </span>
+              </div>
+              <div>
                 <span className="text-slate-400 block">Contact Email</span>
                 <span className="font-semibold text-slate-800">
                   {viewDept.email}
@@ -665,16 +633,20 @@ export default function AdminDepartmentsView() {
               <label className="block text-xs font-bold text-slate-700 mb-1">
                 Department Code *
               </label>
-              <input
-                type="text"
+              <select
                 required
-                placeholder="e.g. ISS"
-                value={formData.code || ""}
+                value={formData.code || "CSE"}
                 onChange={(e) =>
                   setFormData({ ...formData, code: e.target.value })
                 }
-                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs text-slate-800 focus:outline-hidden focus:border-[#C69234]"
-              />
+                className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-xs text-slate-800 focus:outline-hidden focus:border-[#C69234] bg-white"
+              >
+                {DEPARTMENTS.map((d) => (
+                  <option key={d} value={d}>
+                    {d}
+                  </option>
+                ))}
+              </select>
             </div>
 
             <div>
@@ -739,6 +711,25 @@ export default function AdminDepartmentsView() {
                 }
                 className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs text-slate-800 focus:outline-hidden focus:border-[#C69234]"
               />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                Status
+              </label>
+              <select
+                value={formData.status || "Active"}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    status: e.target.value as "Active" | "Inactive",
+                  })
+                }
+                className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-xs text-slate-800 focus:outline-hidden focus:border-[#C69234] bg-white"
+              >
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+              </select>
             </div>
           </div>
         </form>

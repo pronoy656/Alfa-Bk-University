@@ -41,6 +41,7 @@ export interface SemesterRecord {
   status: "Ongoing" | "Upcoming" | "Completed";
   examStart?: string;
   examEnd?: string;
+  notes?: string;
   milestones?: SemesterMilestone[];
   isCurrent?: boolean;
 }
@@ -61,6 +62,7 @@ const initialSemesters: SemesterRecord[] = [
     isCurrent: true,
     examStart: "Dec 18, 2026",
     examEnd: "Jan 05, 2027",
+    notes: "Current term. Admit cards issued one week before final exams.",
     milestones: [
       { event: "Orientation & Induction", date: "Sep 01, 2026", type: "academic" },
       { event: "Classes Commencement", date: "Sep 03, 2026", type: "academic" },
@@ -86,6 +88,7 @@ const initialSemesters: SemesterRecord[] = [
     isCurrent: false,
     examStart: "May 25, 2027",
     examEnd: "Jun 12, 2027",
+    notes: "Registration opens Jan 10, 2027. New students report for orientation on Jan 30.",
     milestones: [
       { event: "Course Registration Window", date: "Jan 10 - Jan 25, 2027", type: "deadline" },
       { event: "First Day of Lectures", date: "Feb 01, 2027", type: "academic" },
@@ -108,6 +111,7 @@ const initialSemesters: SemesterRecord[] = [
     isCurrent: false,
     examStart: "Aug 15, 2027",
     examEnd: "Aug 22, 2027",
+    notes: "Intensive summer session; maximum 2 courses per student.",
     milestones: [
       { event: "Summer Registration", date: "Jun 20 - Jun 28, 2027", type: "deadline" },
       { event: "Intensive Classes Begin", date: "Jul 01, 2027", type: "academic" },
@@ -129,6 +133,7 @@ const initialSemesters: SemesterRecord[] = [
     isCurrent: false,
     examStart: "May 20, 2026",
     examEnd: "Jun 10, 2026",
+    notes: "Completed term; grades archived.",
     milestones: [
       { event: "Term Completed & Grades Archived", date: "Jun 25, 2026", type: "deadline" },
     ],
@@ -148,6 +153,7 @@ const initialSemesters: SemesterRecord[] = [
     isCurrent: false,
     examStart: "Dec 15, 2025",
     examEnd: "Jan 04, 2026",
+    notes: "Completed term; grades archived.",
     milestones: [
       { event: "Term Completed & Grades Archived", date: "Jan 20, 2026", type: "deadline" },
     ],
@@ -167,6 +173,7 @@ const initialSemesters: SemesterRecord[] = [
     isCurrent: false,
     examStart: "Aug 16, 2026",
     examEnd: "Aug 22, 2026",
+    notes: "Completed summer session; grades archived.",
     milestones: [
       { event: "Summer Term Closed", date: "Aug 28, 2026", type: "deadline" },
     ],
@@ -202,6 +209,7 @@ export default function AdminSemestersView() {
     status: "Upcoming",
     examStart: "Dec 18, 2027",
     examEnd: "Jan 05, 2028",
+    notes: "",
   });
 
   const [notification, setNotification] = useState<string | null>(null);
@@ -253,6 +261,7 @@ export default function AdminSemestersView() {
       status: "Upcoming",
       examStart: "Dec 18, 2027",
       examEnd: "Jan 05, 2028",
+      notes: "",
     });
     setIsAddModalOpen(true);
   };
@@ -277,6 +286,7 @@ export default function AdminSemestersView() {
       status: (formData.status as SemesterRecord["status"]) || "Upcoming",
       examStart: formData.examStart || "Dec 18, 2027",
       examEnd: formData.examEnd || "Jan 05, 2028",
+      notes: formData.notes || "",
       milestones: [
         { event: "Orientation & Classes Begin", date: formData.startDate || "", type: "academic" },
         { event: "Final Examinations", date: `${formData.examStart} - ${formData.examEnd}`, type: "exam" },
@@ -503,6 +513,8 @@ export default function AdminSemestersView() {
                 <th className="py-3 px-2 sm:px-2.5 lg:px-3">Academic Year</th>
                 <th className="py-3 px-2 sm:px-2.5 lg:px-3">Term Duration</th>
                 <th className="py-3 px-2 sm:px-2.5 lg:px-3">Registration Window</th>
+                <th className="py-3 px-2 sm:px-2.5 lg:px-3">Exam Start Date</th>
+                <th className="py-3 px-2 sm:px-2.5 lg:px-3">Notes</th>
                 <th className="py-3 px-2 sm:px-2.5 lg:px-3">Courses</th>
                 <th className="py-3 px-2 sm:px-2.5 lg:px-3">Enrolled</th>
                 <th className="py-3 px-2 sm:px-2.5 lg:px-3">Status</th>
@@ -550,6 +562,17 @@ export default function AdminSemestersView() {
                     <td className="py-3 px-2 sm:px-2.5 lg:px-3 text-slate-600 whitespace-nowrap text-[11px]">
                       <div className="font-semibold text-slate-800">{s.regStart}</div>
                       <div className="text-slate-400 font-medium">to {s.regEnd}</div>
+                    </td>
+
+                    {/* Exam Period */}
+                    <td className="py-3 px-2 sm:px-2.5 lg:px-3 text-slate-600 whitespace-nowrap text-[11px]">
+                      <div className="font-semibold text-slate-800">{s.examStart || "TBA"}</div>
+                      <div className="text-slate-400 font-medium">to {s.examEnd || "TBA"}</div>
+                    </td>
+
+                    {/* Notes */}
+                    <td className="py-3 px-2 sm:px-2.5 lg:px-3 text-slate-500 text-[11px] min-w-[160px]">
+                      {s.notes || "—"}
                     </td>
 
                     {/* Courses Count */}
@@ -614,7 +637,7 @@ export default function AdminSemestersView() {
               ) : (
                 <tr>
                   <td
-                    colSpan={9}
+                    colSpan={11}
                     className="py-12 text-center text-slate-400 text-xs"
                   >
                     No semesters match the current filter selection.
@@ -875,6 +898,37 @@ export default function AdminSemestersView() {
             </div>
           </div>
 
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                Exam End Date
+              </label>
+              <input
+                type="text"
+                placeholder="e.g. Jan 05, 2028"
+                value={formData.examEnd || ""}
+                onChange={(e) =>
+                  setFormData({ ...formData, examEnd: e.target.value })
+                }
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-hidden focus:border-[#C69234]"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                Notes
+              </label>
+              <input
+                type="text"
+                placeholder="e.g. Admit cards issued one week before exams"
+                value={formData.notes || ""}
+                onChange={(e) =>
+                  setFormData({ ...formData, notes: e.target.value })
+                }
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-hidden focus:border-[#C69234]"
+              />
+            </div>
+          </div>
+
           <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
             <DashboardButton
               variant="outline"
@@ -934,6 +988,33 @@ export default function AdminSemestersView() {
                 </span>
               </div>
             </div>
+
+            {/* Deadlines & Notes */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              {[
+                ["Classes Start", viewSemester.startDate],
+                ["Classes End", viewSemester.endDate],
+                ["Registration Opens", viewSemester.regStart],
+                ["Registration Deadline", viewSemester.regEnd],
+                ["Exam Start Date", viewSemester.examStart || "TBA"],
+                ["Exam End Date", viewSemester.examEnd || "TBA"],
+              ].map(([label, value]) => (
+                <div key={label} className="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                  <span className="text-[11px] font-semibold text-slate-400 block mb-1">
+                    {label}
+                  </span>
+                  <span className="text-xs font-bold text-slate-800">{value}</span>
+                </div>
+              ))}
+            </div>
+            {viewSemester.notes && (
+              <div className="p-3.5 rounded-xl border border-amber-200/70 bg-amber-50/60">
+                <span className="text-[11px] font-bold text-amber-700 uppercase tracking-wider block mb-1">
+                  Notes
+                </span>
+                <p className="text-xs text-amber-900 leading-relaxed">{viewSemester.notes}</p>
+              </div>
+            )}
 
             {/* Timeline Milestones */}
             <div>
@@ -1117,6 +1198,49 @@ export default function AdminSemestersView() {
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-hidden focus:border-[#C69234]"
                 />
               </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                  Exam Start Date
+                </label>
+                <input
+                  type="text"
+                  value={formData.examStart || ""}
+                  onChange={(e) =>
+                    setFormData({ ...formData, examStart: e.target.value })
+                  }
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-hidden focus:border-[#C69234]"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                  Exam End Date
+                </label>
+                <input
+                  type="text"
+                  value={formData.examEnd || ""}
+                  onChange={(e) =>
+                    setFormData({ ...formData, examEnd: e.target.value })
+                  }
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-hidden focus:border-[#C69234]"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                Notes
+              </label>
+              <textarea
+                rows={2}
+                value={formData.notes || ""}
+                onChange={(e) =>
+                  setFormData({ ...formData, notes: e.target.value })
+                }
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-hidden focus:border-[#C69234] resize-none"
+              />
             </div>
 
             <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">

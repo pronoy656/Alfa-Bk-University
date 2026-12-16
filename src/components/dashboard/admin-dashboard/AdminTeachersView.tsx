@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { DashboardModal, DashboardButton } from "@/components/shared";
 import { dashboardAdminData } from "@/data";
+import { CANONICAL_COURSES } from "./canonical";
 
 export interface TeacherRecord {
   id: string;
@@ -26,17 +27,33 @@ export interface TeacherRecord {
   phone?: string;
   office?: string;
   coursesCount?: number;
+  employmentType?: string;
+  assignedCourses?: string[];
 }
 
 export default function AdminTeachersView() {
-  const [teachers, setTeachers] = useState<TeacherRecord[]>(
-    dashboardAdminData.teachers as TeacherRecord[]
-  );
+  const [teachers, setTeachers] = useState<TeacherRecord[]>(() => {
+    const employment = [
+      "Full-Time", "Full-Time", "Full-Time", "Full-Time", "Adjunct",
+      "Full-Time", "Full-Time", "Adjunct", "Visiting", "Full-Time",
+    ];
+    const courses: string[][] = [
+      ["CSE-305", "CSE-320"], ["CSE-201", "CSE-401"], ["CSE-315"],
+      ["CSE-311"], ["CSE-320"], [], [], [], [], [],
+    ];
+    return (dashboardAdminData.teachers as TeacherRecord[]).map((t, i) => ({
+      ...t,
+      designation: t.designation === "Professor & Dean" ? "Dean" : t.designation,
+      employmentType: employment[i] || "Full-Time",
+      assignedCourses: courses[i] || [],
+    }));
+  });
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedDept, setSelectedDept] = useState("All Departments");
   const [selectedDesignation, setSelectedDesignation] = useState("All Designations");
   const [selectedFaculty, setSelectedFaculty] = useState("All Faculties");
   const [selectedStatus, setSelectedStatus] = useState("All");
+  const [selectedEmployment, setSelectedEmployment] = useState("All");
   const [currentPage, setCurrentPage] = useState(1);
 
   // Modals
@@ -58,6 +75,8 @@ export default function AdminTeachersView() {
     phone: "",
     office: "Room 402, Science Complex",
     coursesCount: 2,
+    employmentType: "Full-Time",
+    assignedCourses: [],
   });
 
   const [notification, setNotification] = useState<string | null>(null);
@@ -95,12 +114,17 @@ export default function AdminTeachersView() {
           ? tch.status === "On Leave"
           : true;
 
+      const matchesEmployment =
+        selectedEmployment === "All" ||
+        tch.employmentType === selectedEmployment;
+
       return (
         matchesSearch &&
         matchesDept &&
         matchesDesignation &&
         matchesFaculty &&
-        matchesStatus
+        matchesStatus &&
+        matchesEmployment
       );
     });
   }, [
@@ -110,6 +134,7 @@ export default function AdminTeachersView() {
     selectedDesignation,
     selectedFaculty,
     selectedStatus,
+    selectedEmployment,
   ]);
 
   const handleAddTeacherSubmit = (e: React.FormEvent) => {
@@ -131,7 +156,9 @@ export default function AdminTeachersView() {
       email: formData.email || `${newId.toLowerCase()}@alfa.edu.rs`,
       phone: formData.phone || "+381 64 000 0000",
       office: formData.office || "Faculty Chambers",
-      coursesCount: formData.coursesCount || 2,
+      coursesCount: (formData.assignedCourses || []).length || formData.coursesCount || 0,
+      employmentType: formData.employmentType || "Full-Time",
+      assignedCourses: formData.assignedCourses || [],
     };
 
     setTeachers([newTeacher, ...teachers]);
@@ -144,7 +171,14 @@ export default function AdminTeachersView() {
     if (!editTeacher) return;
 
     setTeachers((prev) =>
-      prev.map((t) => (t.id === editTeacher.id ? (formData as TeacherRecord) : t))
+      prev.map((t) =>
+        t.id === editTeacher.id
+          ? {
+              ...(formData as TeacherRecord),
+              coursesCount: (formData.assignedCourses || []).length,
+            }
+          : t
+      )
     );
     setEditTeacher(null);
     showToast(`Faculty record for ${formData.name} updated!`);
@@ -207,6 +241,8 @@ export default function AdminTeachersView() {
                 phone: "",
                 office: "Room 402, Science Complex",
                 coursesCount: 2,
+                employmentType: "Full-Time",
+                assignedCourses: [],
               });
               setIsAddModalOpen(true);
             }}
@@ -254,6 +290,8 @@ export default function AdminTeachersView() {
               className="w-full appearance-none rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 pr-8 text-xs font-semibold text-slate-700 shadow-2xs focus:outline-hidden focus:border-[#C69234] cursor-pointer"
             >
               <option value="All Designations">All Designations</option>
+              <option value="Professor & Chair">Professor &amp; Chair</option>
+              <option value="Dean">Dean</option>
               <option value="Professor">Professor</option>
               <option value="Associate Professor">Associate Professor</option>
               <option value="Assistant Professor">Assistant Professor</option>
@@ -292,7 +330,8 @@ export default function AdminTeachersView() {
           </span>
           <div className="relative">
             <select
-              defaultValue="All"
+              value={selectedEmployment}
+              onChange={(e) => setSelectedEmployment(e.target.value)}
               className="w-full appearance-none rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 pr-8 text-xs font-semibold text-slate-700 shadow-2xs focus:outline-hidden focus:border-[#C69234] cursor-pointer"
             >
               <option value="All">All Types</option>
@@ -333,9 +372,11 @@ export default function AdminTeachersView() {
               <tr className="bg-slate-50/80 border-b border-slate-100 text-[11px] font-bold text-slate-600 uppercase tracking-wider">
                 <th className="py-3.5 px-4 sm:px-6">Teacher ID</th>
                 <th className="py-3.5 px-4 sm:px-6">Name</th>
+                <th className="py-3.5 px-4 sm:px-6">Email</th>
                 <th className="py-3.5 px-4 sm:px-6">Department</th>
                 <th className="py-3.5 px-4 sm:px-6">Designation</th>
                 <th className="py-3.5 px-4 sm:px-6">Faculty</th>
+                <th className="py-3.5 px-4 sm:px-6">Employment Type</th>
                 <th className="py-3.5 px-4 sm:px-6">Experience</th>
                 <th className="py-3.5 px-4 sm:px-6">Status</th>
                 <th className="py-3.5 px-4 sm:px-6 text-right">Actions</th>
@@ -354,6 +395,9 @@ export default function AdminTeachersView() {
                     <td className="py-4 px-4 sm:px-6 font-semibold text-slate-900 whitespace-nowrap">
                       {tch.name}
                     </td>
+                    <td className="py-4 px-4 sm:px-6 text-slate-600 whitespace-nowrap">
+                      {tch.email}
+                    </td>
                     <td className="py-4 px-4 sm:px-6 text-slate-600">
                       {tch.department}
                     </td>
@@ -362,6 +406,9 @@ export default function AdminTeachersView() {
                     </td>
                     <td className="py-4 px-4 sm:px-6 text-slate-600 whitespace-nowrap">
                       {tch.faculty}
+                    </td>
+                    <td className="py-4 px-4 sm:px-6 text-slate-600 whitespace-nowrap">
+                      {tch.employmentType || "Full-Time"}
                     </td>
                     <td className="py-4 px-4 sm:px-6 text-slate-600 whitespace-nowrap">
                       {tch.experience}
@@ -415,7 +462,7 @@ export default function AdminTeachersView() {
               ) : (
                 <tr>
                   <td
-                    colSpan={8}
+                    colSpan={10}
                     className="py-12 text-center text-slate-400 text-xs"
                   >
                     No teachers match the current filter criteria.
@@ -535,9 +582,17 @@ export default function AdminTeachersView() {
                 </span>
               </div>
               <div>
+                <span className="text-slate-400 block">Employment Type</span>
+                <span className="font-semibold text-slate-800">
+                  {viewTeacher.employmentType || "Full-Time"}
+                </span>
+              </div>
+              <div className="col-span-2">
                 <span className="text-slate-400 block">Assigned Courses</span>
                 <span className="font-semibold text-slate-800">
-                  {viewTeacher.coursesCount} Courses This Term
+                  {(viewTeacher.assignedCourses || []).length > 0
+                    ? (viewTeacher.assignedCourses || []).join(", ")
+                    : `${viewTeacher.coursesCount} Courses This Term`}
                 </span>
               </div>
               <div>
@@ -676,6 +731,8 @@ export default function AdminTeachersView() {
                 }
                 className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-xs text-slate-800 focus:outline-hidden focus:border-[#C69234] bg-white"
               >
+                <option value="Professor & Chair">Professor &amp; Chair</option>
+                <option value="Dean">Dean</option>
                 <option value="Professor">Professor</option>
                 <option value="Associate Professor">Associate Professor</option>
                 <option value="Assistant Professor">Assistant Professor</option>
@@ -750,6 +807,70 @@ export default function AdminTeachersView() {
                 <option value="On Leave">On Leave</option>
                 <option value="Inactive">Inactive</option>
               </select>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                Employment Type
+              </label>
+              <select
+                value={formData.employmentType || "Full-Time"}
+                onChange={(e) =>
+                  setFormData({ ...formData, employmentType: e.target.value })
+                }
+                className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-xs text-slate-800 focus:outline-hidden focus:border-[#C69234] bg-white"
+              >
+                <option value="Full-Time">Full-Time Permanent</option>
+                <option value="Adjunct">Adjunct Faculty</option>
+                <option value="Visiting">Visiting Scholar</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                Phone
+              </label>
+              <input
+                type="tel"
+                placeholder="+381 64 000 0000"
+                value={formData.phone || ""}
+                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs text-slate-800 focus:outline-hidden focus:border-[#C69234]"
+              />
+            </div>
+
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                Assigned Courses
+              </label>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                {CANONICAL_COURSES.map((course) => {
+                  const checked = (formData.assignedCourses || []).includes(course.code);
+                  return (
+                    <label
+                      key={course.code}
+                      className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 cursor-pointer hover:bg-slate-50"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            assignedCourses: e.target.checked
+                              ? [...(formData.assignedCourses || []), course.code]
+                              : (formData.assignedCourses || []).filter(
+                                  (c) => c !== course.code
+                                ),
+                          })
+                        }
+                        className="accent-[#C69234]"
+                      />
+                      {course.code}
+                    </label>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </form>

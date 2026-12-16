@@ -19,11 +19,12 @@ import {
   Sparkles,
 } from "lucide-react";
 import { DashboardModal, DashboardButton } from "@/components/shared";
+import { DEPARTMENTS } from "./canonical";
 
 export interface ProgramRecord {
   code: string;
   name: string;
-  degreeLevel: "Bachelors" | "Masters" | "Doctorate";
+  degreeLevel: "Bachelor" | "Master" | "PhD" | "Diploma";
   department: string;
   totalCredits: number;
   durationSemesters: number;
@@ -33,158 +34,147 @@ export interface ProgramRecord {
   description?: string;
   coordinator?: string;
   minCgpa?: number;
+  faculty?: string;
+  curriculum?: string;
+  lecturers?: string;
 }
 
 const initialPrograms: ProgramRecord[] = [
   {
     code: "BSC-CSE",
-    name: "BSc in Computer Science & Engineering",
-    degreeLevel: "Bachelors",
+    name: "B.Sc. CSE",
+    degreeLevel: "Bachelor",
     department: "CSE",
+    faculty: "Faculty of Science & Engineering",
     totalCredits: 140,
     durationSemesters: 8,
     enrolled: 420,
     status: "Active",
     tracks: ["Software Engineering", "Artificial Intelligence", "Cybersecurity"],
     coordinator: "Prof. Dr. Milan Stanković",
-    description:
-      "Comprehensive four-year curriculum designed to provide rigorous training in software architecture, algorithms, and applied machine learning.",
+    description: "Four-year curriculum in software architecture, algorithms, and applied machine learning.",
+    curriculum: "Semester 1-2: Programming, Discrete Math. Semester 3-4: CSE-201 Data Structures, OOP. Semester 5-6: CSE-305 Database Management Systems, CSE-311 Software Engineering, CSE-315 Computer Networks, CSE-320 Web Development. Semester 7-8: CSE-401 Artificial Intelligence, Thesis.",
+    lecturers: "Prof. Dr. Milan Stanković, Dr. Mohammad Rahman, Kamrul Hasan, Ms. Sultana Ahmed",
     minCgpa: 2.5,
   },
   {
-    code: "MSC-CSE",
-    name: "MSc in Computer Science",
-    degreeLevel: "Masters",
-    department: "CSE",
-    totalCredits: 60,
-    durationSemesters: 4,
-    enrolled: 68,
+    code: "BSC-EEE",
+    name: "B.Sc. EEE",
+    degreeLevel: "Bachelor",
+    department: "EEE",
+    faculty: "Faculty of Science & Engineering",
+    totalCredits: 144,
+    durationSemesters: 8,
+    enrolled: 195,
     status: "Active",
-    tracks: ["Intelligent Systems", "Cloud Computing & Distributed Systems"],
-    coordinator: "Dr. Mohammad Rahman",
-    description:
-      "Advanced graduate program focusing on research methodologies, deep neural networks, and scalable distributed enterprise applications.",
-    minCgpa: 3.0,
-  },
-  {
-    code: "MBA-REG",
-    name: "Master of Business Administration (Regular)",
-    degreeLevel: "Masters",
-    department: "BBA",
-    totalCredits: 60,
-    durationSemesters: 4,
-    enrolled: 180,
-    status: "Active",
-    tracks: ["Marketing Strategy", "Corporate Finance", "Human Resource Leadership"],
-    coordinator: "Mr. Abu Noman",
-    description:
-      "Executive and graduate management track developing strategic problem solving, market analytics, and corporate decision making.",
-    minCgpa: 2.75,
+    tracks: ["Power Systems", "Telecommunications", "Embedded Systems"],
+    coordinator: "Dr. Tariqul Islam",
+    description: "Engineering track focusing on electric circuits, control systems, and microchip architecture.",
+    curriculum: "Semester 1-4: Circuits, Electronics, Signals. Semester 5-8: Power Systems, Control, Embedded Systems, Thesis.",
+    lecturers: "Mr. Tariqul Islam, Dr. Hasan Mahmud",
+    minCgpa: 2.5,
   },
   {
     code: "BBA-GEN",
-    name: "Bachelor of Business Administration",
-    degreeLevel: "Bachelors",
+    name: "BBA",
+    degreeLevel: "Bachelor",
     department: "BBA",
+    faculty: "Faculty of Business Administration",
     totalCredits: 130,
     durationSemesters: 8,
     enrolled: 310,
     status: "Active",
     tracks: ["Strategic Management", "Digital Marketing", "Supply Chain"],
-    coordinator: "Sultana Ahmed",
-    description:
-      "Undergraduate curriculum emphasizing foundational business administration, accounting principles, and entrepreneurship.",
-    minCgpa: 2.5,
-  },
-  {
-    code: "BSC-EEE",
-    name: "BSc in Electrical & Electronic Engineering",
-    degreeLevel: "Bachelors",
-    department: "EEE",
-    totalCredits: 144,
-    durationSemesters: 8,
-    enrolled: 195,
-    status: "Active",
-    tracks: ["Power Systems & Energy", "Telecommunications", "Embedded Systems"],
-    coordinator: "Dr. Tariqul Islam",
-    description:
-      "Engineering accreditation track focusing on electric circuits, control systems, and microchip architecture.",
-    minCgpa: 2.5,
-  },
-  {
-    code: "BSC-CE",
-    name: "BSc in Civil Engineering",
-    degreeLevel: "Bachelors",
-    department: "CE",
-    totalCredits: 142,
-    durationSemesters: 8,
-    enrolled: 160,
-    status: "Active",
-    tracks: ["Structural Engineering", "Geotechnical & Surveying", "Environmental Engineering"],
-    coordinator: "Prof. Dr. M. A. Rashid",
-    description:
-      "Rigorous curriculum spanning structural mechanics, concrete structures, transportation planning, and hydrology.",
+    coordinator: "Prof. Dr. Israt Jahan",
+    description: "Undergraduate curriculum in business administration, accounting, and entrepreneurship.",
+    curriculum: "Semester 1-4: Accounting, Marketing, Finance foundations. Semester 5-8: Strategic Management, HRM, Internship.",
+    lecturers: "Prof. Dr. Israt Jahan, Dr. Nusrat Jahan",
     minCgpa: 2.5,
   },
   {
     code: "BA-ENG",
-    name: "BA in English Literature & Linguistics",
-    degreeLevel: "Bachelors",
+    name: "BA English",
+    degreeLevel: "Bachelor",
     department: "ENG",
+    faculty: "Faculty of Arts & Social Sciences",
     totalCredits: 124,
     durationSemesters: 8,
     enrolled: 110,
     status: "Active",
     tracks: ["Applied Linguistics", "World English Literature", "Critical Literary Theory"],
-    coordinator: "Farhana Yasmin",
-    description:
-      "Interdisciplinary studies covering classical literature, modern literary critique, phonetics, and academic writing.",
+    coordinator: "Dr. Tanvir Anjum",
+    description: "Studies in classical literature, modern literary critique, phonetics, and academic writing.",
+    curriculum: "Semester 1-4: Language skills, British & American literature. Semester 5-8: Linguistics, Literary theory, Thesis.",
+    lecturers: "Dr. Tanvir Anjum, Farhana Yasmin",
     minCgpa: 2.25,
   },
   {
-    code: "MSC-DS",
-    name: "MSc in Data Science & Big Data",
-    degreeLevel: "Masters",
-    department: "CSE",
-    totalCredits: 60,
-    durationSemesters: 4,
-    enrolled: 0,
-    status: "Upcoming",
-    tracks: ["Big Data Analytics", "Deep Learning", "Statistical Modeling"],
-    coordinator: "Dr. Tanvir Anjum",
-    description:
-      "New graduate curriculum launching in Spring 2027 focusing on modern data engineering pipelines and statistical AI.",
-    minCgpa: 3.0,
-  },
-  {
-    code: "LL.B-HONS",
-    name: "Bachelor of Laws (LL.B Hons)",
-    degreeLevel: "Bachelors",
+    code: "LLB",
+    name: "LL.B",
+    degreeLevel: "Bachelor",
     department: "LAW",
+    faculty: "Faculty of Law & Legal Studies",
     totalCredits: 136,
     durationSemesters: 8,
     enrolled: 95,
     status: "Active",
-    tracks: ["Corporate Jurisprudence", "Criminal Law", "Constitutional Law"],
-    coordinator: "Barrister Rafiqul Haque",
-    description:
-      "Four-year law curriculum preparing future advocates in procedural law, legal ethics, international arbitration, and jurisprudence.",
+    tracks: ["Corporate Law", "Criminal Law", "Constitutional Law"],
+    coordinator: "Dr. Syeda Sultana",
+    description: "Four-year law curriculum in procedural law, legal ethics, and jurisprudence.",
+    curriculum: "Semester 1-4: Jurisprudence, Constitutional Law, Contract Law. Semester 5-8: Criminal Law, Corporate Law, Moot Court.",
+    lecturers: "Dr. Syeda Sultana",
     minCgpa: 2.75,
   },
   {
-    code: "BSS-ECO",
-    name: "BSS in Economics & Public Policy",
-    degreeLevel: "Bachelors",
-    department: "ECO",
-    totalCredits: 128,
-    durationSemesters: 8,
-    enrolled: 45,
-    status: "Archived",
-    tracks: ["Econometrics", "Macroeconomic Policy"],
-    coordinator: "Dr. Selim Jahan",
-    description:
-      "Prior curriculum for applied economics, development policies, and quantitative statistical research.",
-    minCgpa: 2.5,
+    code: "MSC-CSE",
+    name: "M.Sc. CSE",
+    degreeLevel: "Master",
+    department: "CSE",
+    faculty: "Faculty of Science & Engineering",
+    totalCredits: 60,
+    durationSemesters: 4,
+    enrolled: 68,
+    status: "Active",
+    tracks: ["Intelligent Systems", "Cloud Computing"],
+    coordinator: "Dr. Mohammad Rahman",
+    description: "Graduate program in research methodology, deep learning, and distributed systems.",
+    curriculum: "Semester 1-2: Advanced Algorithms, Machine Learning. Semester 3-4: Research thesis and electives.",
+    lecturers: "Dr. Mohammad Rahman, Prof. Dr. Milan Stanković",
+    minCgpa: 3.0,
+  },
+  {
+    code: "MBA-REG",
+    name: "MBA",
+    degreeLevel: "Master",
+    department: "BBA",
+    faculty: "Faculty of Business Administration",
+    totalCredits: 60,
+    durationSemesters: 4,
+    enrolled: 180,
+    status: "Active",
+    tracks: ["Marketing Strategy", "Corporate Finance", "Human Resource Leadership"],
+    coordinator: "Prof. Dr. Israt Jahan",
+    description: "Graduate management track in strategic problem solving and corporate decision making.",
+    curriculum: "Semester 1-2: Managerial Accounting, Marketing Management. Semester 3-4: Strategy, Finance, Capstone project.",
+    lecturers: "Prof. Dr. Israt Jahan, Dr. Nusrat Jahan",
+    minCgpa: 2.75,
+  },
+  {
+    code: "LLM",
+    name: "LL.M",
+    degreeLevel: "Master",
+    department: "LAW",
+    faculty: "Faculty of Law & Legal Studies",
+    totalCredits: 36,
+    durationSemesters: 3,
+    enrolled: 24,
+    status: "Upcoming",
+    tracks: ["International Law", "Human Rights Law"],
+    coordinator: "Dr. Syeda Sultana",
+    description: "Graduate law program in international law, human rights, and legal research.",
+    curriculum: "Semester 1-2: International Law, Human Rights. Semester 3: Dissertation.",
+    lecturers: "Dr. Syeda Sultana",
+    minCgpa: 3.0,
   },
 ];
 
@@ -206,7 +196,7 @@ export default function AdminProgramsView() {
   const [formData, setFormData] = useState<Partial<ProgramRecord>>({
     code: "",
     name: "",
-    degreeLevel: "Bachelors",
+    degreeLevel: "Bachelor",
     department: "CSE",
     totalCredits: 140,
     durationSemesters: 8,
@@ -215,6 +205,9 @@ export default function AdminProgramsView() {
     tracks: ["Software Engineering"],
     coordinator: "Prof. Dr. Milan Stanković",
     description: "",
+    faculty: "Faculty of Science & Engineering",
+    curriculum: "",
+    lecturers: "",
   });
 
   const [tracksInput, setTracksInput] = useState("");
@@ -252,7 +245,7 @@ export default function AdminProgramsView() {
     setFormData({
       code: "",
       name: "",
-      degreeLevel: "Bachelors",
+      degreeLevel: "Bachelor",
       department: "CSE",
       totalCredits: 140,
       durationSemesters: 8,
@@ -261,6 +254,9 @@ export default function AdminProgramsView() {
       tracks: ["Software Engineering"],
       coordinator: "Prof. Dr. Milan Stanković",
       description: "",
+      faculty: "Faculty of Science & Engineering",
+      curriculum: "",
+      lecturers: "",
     });
     setTracksInput("Software Engineering, Artificial Intelligence");
     setIsAddModalOpen(true);
@@ -279,7 +275,7 @@ export default function AdminProgramsView() {
     const newRecord: ProgramRecord = {
       code: formData.code.toUpperCase(),
       name: formData.name,
-      degreeLevel: (formData.degreeLevel as ProgramRecord["degreeLevel"]) || "Bachelors",
+      degreeLevel: (formData.degreeLevel as ProgramRecord["degreeLevel"]) || "Bachelor",
       department: formData.department || "CSE",
       totalCredits: Number(formData.totalCredits) || 140,
       durationSemesters: Number(formData.durationSemesters) || 8,
@@ -288,6 +284,9 @@ export default function AdminProgramsView() {
       tracks: newTracks.length > 0 ? newTracks : ["General Track"],
       coordinator: formData.coordinator || "Department Chair",
       description: formData.description || "Curriculum track registered in university portal.",
+      faculty: formData.faculty || "Faculty of Science & Engineering",
+      curriculum: formData.curriculum || "",
+      lecturers: formData.lecturers || "",
     };
 
     setPrograms([newRecord, ...programs]);
@@ -390,13 +389,11 @@ export default function AdminProgramsView() {
               className="w-full appearance-none rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 pr-8 text-xs font-semibold text-slate-700 shadow-2xs focus:outline-hidden focus:border-[#C69234] cursor-pointer"
             >
               <option value="All Departments">All Departments</option>
-              <option value="CSE">CSE (Computer Science)</option>
-              <option value="BBA">BBA (Business Admin)</option>
-              <option value="EEE">EEE (Electrical Eng)</option>
-              <option value="CE">CE (Civil Eng)</option>
-              <option value="ENG">ENG (English & Arts)</option>
-              <option value="LAW">LAW (School of Law)</option>
-              <option value="ECO">ECO (Economics)</option>
+              {DEPARTMENTS.map((d) => (
+                <option key={d} value={d}>
+                  {d}
+                </option>
+              ))}
             </select>
             <ChevronDown className="w-3.5 h-3.5 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>
@@ -414,9 +411,11 @@ export default function AdminProgramsView() {
               className="w-full appearance-none rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 pr-8 text-xs font-semibold text-slate-700 shadow-2xs focus:outline-hidden focus:border-[#C69234] cursor-pointer"
             >
               <option value="All Levels">All Levels</option>
-              <option value="Bachelors">Bachelors (Undergraduate)</option>
-              <option value="Masters">Masters (Graduate)</option>
-              <option value="Doctorate">Doctorate (PhD)</option>
+              <option value="Bachelor">Bachelor</option>
+              <option value="Master">Master</option>
+              <option value="PhD">PhD</option>
+                <option value="Diploma">Diploma</option>
+              <option value="Diploma">Diploma</option>
             </select>
             <ChevronDown className="w-3.5 h-3.5 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>
@@ -658,7 +657,7 @@ export default function AdminProgramsView() {
                 Degree Level *
               </label>
               <select
-                value={formData.degreeLevel || "Bachelors"}
+                value={formData.degreeLevel || "Bachelor"}
                 onChange={(e) =>
                   setFormData({
                     ...formData,
@@ -667,9 +666,9 @@ export default function AdminProgramsView() {
                 }
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-hidden focus:border-[#C69234]"
               >
-                <option value="Bachelors">Bachelors (Undergraduate)</option>
-                <option value="Masters">Masters (Graduate)</option>
-                <option value="Doctorate">Doctorate (PhD)</option>
+                <option value="Bachelor">Bachelor</option>
+                <option value="Master">Master</option>
+                <option value="PhD">PhD</option>
               </select>
             </div>
           </div>
@@ -680,7 +679,7 @@ export default function AdminProgramsView() {
             </label>
             <input
               type="text"
-              placeholder="e.g. BSc in Computer Science & Engineering"
+              placeholder="e.g. B.Sc. CSE"
               value={formData.name || ""}
               onChange={(e) =>
                 setFormData({ ...formData, name: e.target.value })
@@ -701,13 +700,11 @@ export default function AdminProgramsView() {
                 }
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-hidden focus:border-[#C69234]"
               >
-                <option value="CSE">CSE</option>
-                <option value="BBA">BBA</option>
-                <option value="EEE">EEE</option>
-                <option value="CE">CE</option>
-                <option value="ENG">ENG</option>
-                <option value="LAW">LAW</option>
-                <option value="ECO">ECO</option>
+                {DEPARTMENTS.map((d) => (
+                  <option key={d} value={d}>
+                    {d}
+                  </option>
+                ))}
               </select>
             </div>
 
@@ -812,6 +809,49 @@ export default function AdminProgramsView() {
             />
           </div>
 
+
+          <div>
+            <label className="block text-xs font-bold text-slate-700 mb-1.5">
+              Faculty
+            </label>
+            <select
+              value={formData.faculty || "Faculty of Science & Engineering"}
+              onChange={(e) => setFormData({ ...formData, faculty: e.target.value })}
+              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-hidden focus:border-[#C69234]"
+            >
+                  <option value="Faculty of Science & Engineering">Faculty of Science & Engineering</option>
+                  <option value="Faculty of Business Administration">Faculty of Business Administration</option>
+                  <option value="Faculty of Arts & Social Sciences">Faculty of Arts & Social Sciences</option>
+                  <option value="Faculty of Law & Legal Studies">Faculty of Law & Legal Studies</option>
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold text-slate-700 mb-1.5">
+              Curriculum
+            </label>
+            <textarea
+              rows={3}
+              placeholder="Semester-wise course outline..."
+              value={formData.curriculum || ""}
+              onChange={(e) => setFormData({ ...formData, curriculum: e.target.value })}
+              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium focus:outline-hidden focus:border-[#C69234] resize-none"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold text-slate-700 mb-1.5">
+              Lecturers
+            </label>
+            <textarea
+              rows={2}
+              placeholder="e.g. Dr. Mohammad Rahman, Kamrul Hasan"
+              value={formData.lecturers || ""}
+              onChange={(e) => setFormData({ ...formData, lecturers: e.target.value })}
+              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium focus:outline-hidden focus:border-[#C69234] resize-none"
+            />
+          </div>
+
           <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
             <DashboardButton
               variant="outline"
@@ -911,6 +951,44 @@ export default function AdminProgramsView() {
               </div>
             </div>
 
+            {/* Faculty / Department / Status */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                <span className="text-slate-400 block text-[11px] mb-1">Faculty</span>
+                <span className="font-bold text-slate-800">
+                  {viewProgram.faculty || "—"}
+                </span>
+              </div>
+              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                <span className="text-slate-400 block text-[11px] mb-1">Department</span>
+                <span className="font-bold text-slate-800">{viewProgram.department}</span>
+              </div>
+              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                <span className="text-slate-400 block text-[11px] mb-1">Status</span>
+                <span className="font-bold text-slate-800">{viewProgram.status}</span>
+              </div>
+            </div>
+
+            {/* Curriculum */}
+            <div>
+              <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                Curriculum
+              </h4>
+              <p className="text-xs text-slate-600 leading-relaxed bg-slate-50/70 p-3.5 rounded-xl border border-slate-100">
+                {viewProgram.curriculum || "Curriculum outline to be published."}
+              </p>
+            </div>
+
+            {/* Lecturers */}
+            <div>
+              <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                Lecturers
+              </h4>
+              <p className="text-xs text-slate-600 leading-relaxed bg-slate-50/70 p-3.5 rounded-xl border border-slate-100">
+                {viewProgram.lecturers || "Lecturers to be announced."}
+              </p>
+            </div>
+
             {/* Coordinator Info */}
             <div className="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-xs">
               <span className="text-slate-500 font-medium">Program Coordinator:</span>
@@ -993,14 +1071,19 @@ export default function AdminProgramsView() {
                 <label className="block text-xs font-bold text-slate-700 mb-1.5">
                   Department
                 </label>
-                <input
-                  type="text"
-                  value={formData.department || ""}
+                <select
+                  value={formData.department || "CSE"}
                   onChange={(e) =>
                     setFormData({ ...formData, department: e.target.value })
                   }
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-hidden focus:border-[#C69234]"
-                />
+                >
+                  {DEPARTMENTS.map((d) => (
+                    <option key={d} value={d}>
+                      {d}
+                    </option>
+                  ))}
+                </select>
               </div>
 
               <div>
@@ -1061,6 +1144,83 @@ export default function AdminProgramsView() {
                   setFormData({ ...formData, coordinator: e.target.value })
                 }
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-hidden focus:border-[#C69234]"
+              />
+            </div>
+
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                  Degree Level
+                </label>
+                <select
+                  value={formData.degreeLevel || "Bachelor"}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      degreeLevel: e.target.value as ProgramRecord["degreeLevel"],
+                    })
+                  }
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-hidden focus:border-[#C69234]"
+                >
+                  <option value="Bachelor">Bachelor</option>
+                  <option value="Master">Master</option>
+                  <option value="PhD">PhD</option>
+                  <option value="Diploma">Diploma</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                  Faculty
+                </label>
+                <select
+                  value={formData.faculty || "Faculty of Science & Engineering"}
+                  onChange={(e) => setFormData({ ...formData, faculty: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-hidden focus:border-[#C69234]"
+                >
+                  <option value="Faculty of Science & Engineering">Faculty of Science & Engineering</option>
+                  <option value="Faculty of Business Administration">Faculty of Business Administration</option>
+                  <option value="Faculty of Arts & Social Sciences">Faculty of Arts & Social Sciences</option>
+                  <option value="Faculty of Law & Legal Studies">Faculty of Law & Legal Studies</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                Program Description &amp; Outcomes
+              </label>
+              <textarea
+                rows={3}
+                value={formData.description || ""}
+                onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium focus:outline-hidden focus:border-[#C69234] resize-none"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                Curriculum
+              </label>
+              <textarea
+                rows={3}
+                placeholder="Semester-wise course outline..."
+                value={formData.curriculum || ""}
+                onChange={(e) => setFormData({ ...formData, curriculum: e.target.value })}
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium focus:outline-hidden focus:border-[#C69234] resize-none"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                Lecturers
+              </label>
+              <textarea
+                rows={2}
+                placeholder="e.g. Dr. Mohammad Rahman, Kamrul Hasan"
+                value={formData.lecturers || ""}
+                onChange={(e) => setFormData({ ...formData, lecturers: e.target.value })}
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-medium focus:outline-hidden focus:border-[#C69234] resize-none"
               />
             </div>
 

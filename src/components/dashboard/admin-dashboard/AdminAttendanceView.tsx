@@ -44,7 +44,7 @@ export interface CourseAttendanceRecord {
 const initialAttendanceData: CourseAttendanceRecord[] = [
   {
     code: "CSE-305",
-    title: "Database Management System",
+    title: "Database Management Systems",
     department: "CSE",
     instructor: "Dr. Mohammad Rahman",
     totalSessions: 28,
@@ -63,7 +63,7 @@ const initialAttendanceData: CourseAttendanceRecord[] = [
   },
   {
     code: "CSE-311",
-    title: "Software Engineering & Architecture",
+    title: "Software Engineering",
     department: "CSE",
     instructor: "Dr. Kamrul Hasan",
     totalSessions: 28,
@@ -80,7 +80,7 @@ const initialAttendanceData: CourseAttendanceRecord[] = [
   },
   {
     code: "CSE-315",
-    title: "Computer Networks & Architecture",
+    title: "Computer Networks",
     department: "CSE",
     instructor: "Ms. Sultana Ahmed",
     totalSessions: 28,
@@ -129,10 +129,10 @@ const initialAttendanceData: CourseAttendanceRecord[] = [
     ],
   },
   {
-    code: "CE-201",
-    title: "Structural Mechanics & Surveying",
-    department: "CE",
-    instructor: "Prof. Dr. M. A. Rashid",
+    code: "CSE-201",
+    title: "Data Structures",
+    department: "CSE",
+    instructor: "Prof. Dr. Milan Stanković",
     totalSessions: 28,
     conductedSessions: 22,
     enrolledStudents: 32,
@@ -161,7 +161,7 @@ const initialAttendanceData: CourseAttendanceRecord[] = [
   },
   {
     code: "CSE-401",
-    title: "Artificial Intelligence & Neural Nets",
+    title: "Artificial Intelligence",
     department: "CSE",
     instructor: "Prof. Dr. Milan Stanković",
     totalSessions: 28,
@@ -295,8 +295,8 @@ export default function AdminAttendanceView() {
               <option value="CSE">CSE (Computer Science)</option>
               <option value="EEE">EEE (Electrical Eng)</option>
               <option value="BBA">BBA (Business Admin)</option>
-              <option value="CE">CE (Civil Eng)</option>
-              <option value="ENG">ENG (English & Arts)</option>
+              <option value="ENG">ENG (English)</option>
+              <option value="LAW">LAW (Law)</option>
             </select>
             <ChevronDown className="w-3.5 h-3.5 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>

@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { DashboardModal, DashboardButton } from "@/components/shared";
 import { dashboardAdminData } from "@/data";
+import { CANONICAL_COURSES, PROGRAMS } from "./canonical";
 
 export interface StudentRecord {
   id: string;
@@ -28,12 +29,44 @@ export interface StudentRecord {
   email?: string;
   phone?: string;
   cgpa?: string;
+  feeStatus?: string;
+  guardianName?: string;
+  guardianPhone?: string;
+  address?: string;
+  assignedCourses?: string[];
 }
 
 export default function AdminStudentsView() {
-  const [students, setStudents] = useState<StudentRecord[]>(
-    dashboardAdminData.students as StudentRecord[]
-  );
+  const [students, setStudents] = useState<StudentRecord[]>(() => {
+    const programMap: Record<string, string> = {
+      "B.Sc. CSE": "B.Sc. CSE",
+      "BSc EE": "B.Sc. EEE",
+      BBA: "BBA",
+      "BA Eng": "BA English",
+      LLB: "LL.B",
+    };
+    const guardians = [
+      "Md. Rafiqul Kabir", "Robert Wilson", "Wei Chen", "Min-Jun Park",
+      "Carlos Torres", "David Anderson", "Abdul Ahmed", "Harun Khan",
+      "Yusuf Yasmin", "Pranab Sen",
+    ];
+    return (dashboardAdminData.students as StudentRecord[]).map((stu, i) => ({
+      ...stu,
+      program: programMap[stu.program] || stu.program,
+      feeStatus: stu.status === "Active" ? "Paid" : "Due",
+      guardianName: guardians[i] || "Guardian",
+      guardianPhone: `+381 64 900 00${String(i + 10)}`,
+      address: `${12 + i} Academic Street, Belgrade`,
+      assignedCourses:
+        stu.department === "CSE"
+          ? ["CSE-305 (A)", "CSE-311 (A)", "CSE-315 (B)"]
+          : stu.department === "EEE"
+          ? ["EEE-101 (A)"]
+          : stu.department === "BBA"
+          ? ["MGT-201 (A)"]
+          : ["ENG-101 (A)"],
+    }));
+  });
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedDept, setSelectedDept] = useState("All Departments");
   const [selectedProgram, setSelectedProgram] = useState("All Programs");
@@ -53,13 +86,18 @@ export default function AdminStudentsView() {
     id: "",
     name: "",
     department: "CSE",
-    program: "BSc CS",
+    program: "B.Sc. CSE",
     batch: "Fall 26",
     semester: "1st",
     status: "Active",
     email: "",
     phone: "",
     cgpa: "3.75",
+    feeStatus: "Paid",
+    guardianName: "",
+    guardianPhone: "",
+    address: "",
+    assignedCourses: [],
   });
 
   const [notification, setNotification] = useState<string | null>(null);
@@ -132,13 +170,18 @@ export default function AdminStudentsView() {
       id: newId,
       name: formData.name,
       department: formData.department || "CSE",
-      program: formData.program || "BSc CS",
+      program: formData.program || "B.Sc. CSE",
       batch: formData.batch || "Fall 26",
       semester: formData.semester || "1st",
       status: formData.status || "Active",
       email: formData.email || `${newId.toLowerCase()}@alfa.edu.rs`,
       phone: formData.phone || "+381 64 000 0000",
       cgpa: formData.cgpa || "3.75",
+      feeStatus: formData.feeStatus || "Paid",
+      guardianName: formData.guardianName || "",
+      guardianPhone: formData.guardianPhone || "",
+      address: formData.address || "",
+      assignedCourses: formData.assignedCourses || [],
     };
 
     setStudents([newStudent, ...students]);
@@ -148,13 +191,18 @@ export default function AdminStudentsView() {
       id: "",
       name: "",
       department: "CSE",
-      program: "BSc CS",
+      program: "B.Sc. CSE",
       batch: "Fall 26",
       semester: "1st",
       status: "Active",
       email: "",
       phone: "",
       cgpa: "3.75",
+      feeStatus: "Paid",
+      guardianName: "",
+      guardianPhone: "",
+      address: "",
+      assignedCourses: [],
     });
   };
 
@@ -218,13 +266,18 @@ export default function AdminStudentsView() {
                 id: `STU-2026-${String(students.length + 1).padStart(3, "0")}`,
                 name: "",
                 department: "CSE",
-                program: "BSc CS",
+                program: "B.Sc. CSE",
                 batch: "Fall 26",
                 semester: "1st",
                 status: "Active",
                 email: "",
                 phone: "",
                 cgpa: "3.75",
+                feeStatus: "Paid",
+                guardianName: "",
+                guardianPhone: "",
+                address: "",
+                assignedCourses: [],
               });
               setIsAddModalOpen(true);
             }}
@@ -272,11 +325,11 @@ export default function AdminStudentsView() {
               className="w-full appearance-none rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 pr-8 text-xs font-semibold text-slate-700 shadow-2xs focus:outline-hidden focus:border-[#C69234] cursor-pointer"
             >
               <option value="All Programs">All Programs</option>
-              <option value="BSc CS">BSc CS</option>
-              <option value="BSc EE">BSc EE</option>
-              <option value="BBA">BBA</option>
-              <option value="BA Eng">BA Eng</option>
-              <option value="LLB">LLB</option>
+              {PROGRAMS.map((prog) => (
+                <option key={prog} value={prog}>
+                  {prog}
+                </option>
+              ))}
             </select>
             <ChevronDown className="w-3.5 h-3.5 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>
@@ -358,6 +411,7 @@ export default function AdminStudentsView() {
               <tr className="bg-slate-50/80 border-b border-slate-100 text-[11px] font-bold text-slate-600 uppercase tracking-wider">
                 <th className="py-3.5 px-4 sm:px-6">Student ID</th>
                 <th className="py-3.5 px-4 sm:px-6">Name</th>
+                <th className="py-3.5 px-4 sm:px-6">Email</th>
                 <th className="py-3.5 px-4 sm:px-6">Department</th>
                 <th className="py-3.5 px-4 sm:px-6">Program</th>
                 <th className="py-3.5 px-4 sm:px-6">Batch</th>
@@ -378,6 +432,9 @@ export default function AdminStudentsView() {
                     </td>
                     <td className="py-4 px-4 sm:px-6 font-semibold text-slate-900 whitespace-nowrap">
                       {stu.name}
+                    </td>
+                    <td className="py-4 px-4 sm:px-6 text-slate-600 whitespace-nowrap">
+                      {stu.email}
                     </td>
                     <td className="py-4 px-4 sm:px-6 text-slate-600">
                       {stu.department}
@@ -438,7 +495,7 @@ export default function AdminStudentsView() {
               ) : (
                 <tr>
                   <td
-                    colSpan={8}
+                    colSpan={9}
                     className="py-12 text-center text-slate-400 text-xs"
                   >
                     No students match the current filter criteria.
@@ -574,6 +631,36 @@ export default function AdminStudentsView() {
                   {viewStudent.phone}
                 </span>
               </div>
+              <div>
+                <span className="text-slate-400 block">Fee Status</span>
+                <span className="font-semibold text-slate-800">
+                  {viewStudent.feeStatus || "—"}
+                </span>
+              </div>
+              <div>
+                <span className="text-slate-400 block">Guardian Name</span>
+                <span className="font-semibold text-slate-800">
+                  {viewStudent.guardianName || "—"}
+                </span>
+              </div>
+              <div>
+                <span className="text-slate-400 block">Guardian Phone</span>
+                <span className="font-semibold text-slate-800">
+                  {viewStudent.guardianPhone || "—"}
+                </span>
+              </div>
+              <div className="col-span-2">
+                <span className="text-slate-400 block">Address</span>
+                <span className="font-semibold text-slate-800">
+                  {viewStudent.address || "—"}
+                </span>
+              </div>
+              <div className="col-span-2">
+                <span className="text-slate-400 block">Assigned Courses / Sections</span>
+                <span className="font-semibold text-slate-800">
+                  {(viewStudent.assignedCourses || []).join(", ") || "—"}
+                </span>
+              </div>
             </div>
 
             <div className="p-3.5 rounded-xl border border-emerald-200/60 bg-emerald-50/50 flex items-center justify-between">
@@ -582,7 +669,7 @@ export default function AdminStudentsView() {
                   Enrolled Status: {viewStudent.status}
                 </span>
                 <span className="text-emerald-700 text-[11px]">
-                  All semester fee dues cleared & registered for Fall 2026 term.
+                  {viewStudent.feeStatus === "Due" ? "Semester fee due — please contact the accounts office." : "All semester fee dues cleared & registered for the current term."}
                 </span>
               </div>
               <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
@@ -692,17 +779,17 @@ export default function AdminStudentsView() {
                 Program
               </label>
               <select
-                value={formData.program || "BSc CS"}
+                value={formData.program || "B.Sc. CSE"}
                 onChange={(e) =>
                   setFormData({ ...formData, program: e.target.value })
                 }
                 className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-xs text-slate-800 focus:outline-hidden focus:border-[#C69234] bg-white"
               >
-                <option value="BSc CS">BSc CS</option>
-                <option value="BSc EE">BSc EE</option>
-                <option value="BBA">BBA</option>
-                <option value="BA Eng">BA Eng</option>
-                <option value="LLB">LLB</option>
+                {PROGRAMS.map((prog) => (
+                  <option key={prog} value={prog}>
+                    {prog}
+                  </option>
+                ))}
               </select>
             </div>
 
@@ -780,6 +867,119 @@ export default function AdminStudentsView() {
                 <option value="Active">Active</option>
                 <option value="Inactive">Inactive</option>
               </select>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                Phone
+              </label>
+              <input
+                type="tel"
+                placeholder="+381 64 000 0000"
+                value={formData.phone || ""}
+                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs text-slate-800 focus:outline-hidden focus:border-[#C69234]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                CGPA
+              </label>
+              <input
+                type="text"
+                placeholder="e.g. 3.75"
+                value={formData.cgpa || ""}
+                onChange={(e) => setFormData({ ...formData, cgpa: e.target.value })}
+                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs text-slate-800 focus:outline-hidden focus:border-[#C69234]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                Fee Status
+              </label>
+              <select
+                value={formData.feeStatus || "Paid"}
+                onChange={(e) => setFormData({ ...formData, feeStatus: e.target.value })}
+                className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-xs text-slate-800 focus:outline-hidden focus:border-[#C69234] bg-white"
+              >
+                <option value="Paid">Paid</option>
+                <option value="Partial">Partial</option>
+                <option value="Due">Due</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                Guardian Name
+              </label>
+              <input
+                type="text"
+                placeholder="Guardian full name"
+                value={formData.guardianName || ""}
+                onChange={(e) => setFormData({ ...formData, guardianName: e.target.value })}
+                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs text-slate-800 focus:outline-hidden focus:border-[#C69234]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                Guardian Phone
+              </label>
+              <input
+                type="tel"
+                placeholder="+381 64 000 0000"
+                value={formData.guardianPhone || ""}
+                onChange={(e) => setFormData({ ...formData, guardianPhone: e.target.value })}
+                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs text-slate-800 focus:outline-hidden focus:border-[#C69234]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                Address
+              </label>
+              <input
+                type="text"
+                placeholder="Home address"
+                value={formData.address || ""}
+                onChange={(e) => setFormData({ ...formData, address: e.target.value })}
+                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs text-slate-800 focus:outline-hidden focus:border-[#C69234]"
+              />
+            </div>
+
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                Assigned Courses / Sections
+              </label>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                {CANONICAL_COURSES.map((course) => {
+                  const value = `${course.code} (A)`;
+                  const checked = (formData.assignedCourses || []).includes(value);
+                  return (
+                    <label
+                      key={course.code}
+                      className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 cursor-pointer hover:bg-slate-50"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            assignedCourses: e.target.checked
+                              ? [...(formData.assignedCourses || []), value]
+                              : (formData.assignedCourses || []).filter((c) => c !== value),
+                          })
+                        }
+                        className="accent-[#C69234]"
+                      />
+                      {course.code} (A)
+                    </label>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </form>

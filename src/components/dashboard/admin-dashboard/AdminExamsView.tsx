@@ -21,13 +21,14 @@ import {
   Sparkles,
 } from "lucide-react";
 import { DashboardModal, DashboardButton } from "@/components/shared";
+import { DEPARTMENTS, EXAM_TYPES } from "./canonical";
 
 export interface ExamRecord {
   id: string;
   courseCode: string;
   courseTitle: string;
   department: string;
-  examType: "Final Exam" | "Midterm Exam" | "Supplementary";
+  examType: "Midterm" | "Final" | "Practical-Viva" | "Supplementary" | "Quiz";
   examDate: string;
   timeSlot: string;
   venue: string;
@@ -38,15 +39,17 @@ export interface ExamRecord {
   durationMinutes: number;
   allowedItems?: string[];
   roomAllocation?: string;
+  totalMarks?: number;
+  seatAssignment?: string;
 }
 
 const initialExams: ExamRecord[] = [
   {
     id: "EX-305",
     courseCode: "CSE-305",
-    courseTitle: "Database Management System",
+    courseTitle: "Database Management Systems",
     department: "CSE",
-    examType: "Final Exam",
+    examType: "Final",
     examDate: "Dec 18, 2026",
     timeSlot: "09:30 AM - 12:30 PM",
     venue: "Exam Hall A (Wing 3)",
@@ -57,13 +60,16 @@ const initialExams: ExamRecord[] = [
     durationMinutes: 180,
     allowedItems: ["Closed Book", "Scientific Calculator (FX-991)", "Admit Card & ID"],
     roomAllocation: "Hall A · Rows 1 - 5 (Roll: 9001 - 9042)",
+    totalMarks: 50,
+    seatAssignment:
+      "Per-student seats: Roll 9001-9021 → Hall A Seats A1-A21; Roll 9022-9042 → Hall A Seats B1-B21",
   },
   {
     id: "EX-311",
     courseCode: "CSE-311",
-    courseTitle: "Software Engineering & Architecture",
+    courseTitle: "Software Engineering",
     department: "CSE",
-    examType: "Final Exam",
+    examType: "Final",
     examDate: "Dec 20, 2026",
     timeSlot: "02:00 PM - 05:00 PM",
     venue: "Auditorium West",
@@ -74,13 +80,16 @@ const initialExams: ExamRecord[] = [
     durationMinutes: 180,
     allowedItems: ["Closed Book", "Standard Stationery", "Admit Card"],
     roomAllocation: "Auditorium · Left Section (Roll: 9101 - 9138)",
+    totalMarks: 50,
+    seatAssignment:
+      "Per-student seats: Roll 9101-9119 → Auditorium Left L1-L19; Roll 9120-9138 → Auditorium Left L20-L38",
   },
   {
     id: "EX-315",
     courseCode: "CSE-315",
-    courseTitle: "Computer Networks & Architecture",
+    courseTitle: "Computer Networks",
     department: "CSE",
-    examType: "Final Exam",
+    examType: "Final",
     examDate: "Dec 22, 2026",
     timeSlot: "09:30 AM - 12:30 PM",
     venue: "Room 402 & 404",
@@ -91,13 +100,16 @@ const initialExams: ExamRecord[] = [
     durationMinutes: 180,
     allowedItems: ["Closed Book", "Formula Sheet Provided", "ID Card"],
     roomAllocation: "Room 402 (20 seats), Room 404 (21 seats)",
+    totalMarks: 50,
+    seatAssignment:
+      "Per-student seats: Roll 9001-9020 → Room 402 Seats 1-20; Roll 9021-9041 → Room 404 Seats 1-21",
   },
   {
     id: "EX-101",
     courseCode: "EEE-101",
     courseTitle: "Electrical Circuits I",
     department: "EEE",
-    examType: "Final Exam",
+    examType: "Final",
     examDate: "Dec 23, 2026",
     timeSlot: "02:00 PM - 05:00 PM",
     venue: "Circuit Complex Hall 1",
@@ -108,13 +120,16 @@ const initialExams: ExamRecord[] = [
     durationMinutes: 180,
     allowedItems: ["Scientific Calculator", "Non-programmable instruments"],
     roomAllocation: "Circuits Hall 1 · (Roll: 8801 - 8835)",
+    totalMarks: 50,
+    seatAssignment:
+      "Per-student seats: Roll 8801-8835 → Circuits Hall 1 Seats C1-C35",
   },
   {
     id: "EX-201",
     courseCode: "MGT-201",
     courseTitle: "Principles of Strategic Marketing",
     department: "BBA",
-    examType: "Final Exam",
+    examType: "Final",
     examDate: "Dec 26, 2026",
     timeSlot: "09:30 AM - 12:30 PM",
     venue: "Business School Hall B",
@@ -125,13 +140,16 @@ const initialExams: ExamRecord[] = [
     durationMinutes: 180,
     allowedItems: ["Case Study Booklet (Provided)", "Pen & Admit Card"],
     roomAllocation: "Hall B · All Rows (Roll: 9201 - 9255)",
+    totalMarks: 50,
+    seatAssignment:
+      "Per-student seats: Roll 9201-9255 → Hall B Seats B1-B55",
   },
   {
     id: "EX-401",
     courseCode: "CSE-401",
-    courseTitle: "Artificial Intelligence & Neural Nets",
+    courseTitle: "Artificial Intelligence",
     department: "CSE",
-    examType: "Final Exam",
+    examType: "Final",
     examDate: "Dec 28, 2026",
     timeSlot: "02:00 PM - 05:00 PM",
     venue: "Central Seminar Hall",
@@ -142,22 +160,29 @@ const initialExams: ExamRecord[] = [
     durationMinutes: 180,
     allowedItems: ["Closed Book", "Calculator allowed"],
     roomAllocation: "Seminar Hall · (Roll: 9301 - 9335)",
+    totalMarks: 50,
+    seatAssignment:
+      "Per-student seats: Roll 9301-9335 → Seminar Hall Seats S1-S35",
   },
   {
-    id: "EX-207-MID",
-    courseCode: "CSE-207",
-    courseTitle: "Data Structures & Algorithms",
+    id: "EX-201-MID",
+    courseCode: "CSE-201",
+    courseTitle: "Data Structures",
     department: "CSE",
-    examType: "Midterm Exam",
+    examType: "Midterm",
     examDate: "Oct 28, 2026",
     timeSlot: "11:00 AM - 01:00 PM",
     venue: "Hall 301 & 302",
     candidatesCount: 46,
     chiefInvigilator: "Prof. Dr. Milan Stanković",
+    assistantInvigilator: "Doc. Dr. Jelena Novak",
     status: "Completed",
     durationMinutes: 120,
     allowedItems: ["Closed Book", "ID Card"],
     roomAllocation: "Hall 301 (23 seats), Hall 302 (23 seats)",
+    totalMarks: 30,
+    seatAssignment:
+      "Per-student seats: Roll 8701-8723 → Hall 301 Seats 1-23; Roll 8724-8746 → Hall 302 Seats 1-23",
   },
 ];
 
@@ -178,9 +203,9 @@ export default function AdminExamsView() {
   // Form State
   const [formData, setFormData] = useState<Partial<ExamRecord>>({
     courseCode: "CSE-305",
-    courseTitle: "Database Management System",
+    courseTitle: "Database Management Systems",
     department: "CSE",
-    examType: "Final Exam",
+    examType: "Final",
     examDate: "Dec 30, 2026",
     timeSlot: "09:30 AM - 12:30 PM",
     venue: "Exam Hall A",
@@ -189,6 +214,8 @@ export default function AdminExamsView() {
     assistantInvigilator: "Department Assistant",
     status: "Scheduled",
     durationMinutes: 180,
+    totalMarks: 50,
+    seatAssignment: "Per-student seats: Roll 9001-9040 → Exam Hall A Seats A1-A40",
   });
 
   const [notification, setNotification] = useState<string | null>(null);
@@ -226,7 +253,7 @@ export default function AdminExamsView() {
       courseCode: "",
       courseTitle: "",
       department: "CSE",
-      examType: "Final Exam",
+      examType: "Final",
       examDate: "Dec 30, 2026",
       timeSlot: "09:30 AM - 12:30 PM",
       venue: "Exam Hall A",
@@ -235,6 +262,8 @@ export default function AdminExamsView() {
       assistantInvigilator: "Md. Tanvir Hasan",
       status: "Scheduled",
       durationMinutes: 180,
+      totalMarks: 50,
+      seatAssignment: "Per-student seats: Roll 9001-9040 → Exam Hall A Seats A1-A40",
     });
     setIsAddModalOpen(true);
   };
@@ -250,7 +279,7 @@ export default function AdminExamsView() {
       courseCode: formData.courseCode.toUpperCase(),
       courseTitle: formData.courseTitle,
       department: formData.department || "CSE",
-      examType: (formData.examType as ExamRecord["examType"]) || "Final Exam",
+      examType: (formData.examType as ExamRecord["examType"]) || "Final",
       examDate: formData.examDate || "Dec 30, 2026",
       timeSlot: formData.timeSlot || "09:30 AM - 12:30 PM",
       venue: formData.venue || "Exam Hall A",
@@ -261,6 +290,10 @@ export default function AdminExamsView() {
       durationMinutes: Number(formData.durationMinutes) || 180,
       allowedItems: ["Closed Book", "Calculator allowed", "Admit Card"],
       roomAllocation: `${formData.venue} · All candidates`,
+      totalMarks: Number(formData.totalMarks) || 50,
+      seatAssignment:
+        formData.seatAssignment ||
+        `Per-student seats assigned in ${formData.venue} by roll order`,
     };
 
     setExams([newRecord, ...exams]);
@@ -354,8 +387,8 @@ export default function AdminExamsView() {
               <option value="CSE">CSE (Computer Science)</option>
               <option value="EEE">EEE (Electrical Eng)</option>
               <option value="BBA">BBA (Business Admin)</option>
-              <option value="CE">CE (Civil Eng)</option>
-              <option value="ENG">ENG (English & Arts)</option>
+              <option value="ENG">ENG (English)</option>
+              <option value="LAW">LAW (Law)</option>
             </select>
             <ChevronDown className="w-3.5 h-3.5 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>
@@ -373,9 +406,11 @@ export default function AdminExamsView() {
               className="w-full appearance-none rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 pr-8 text-xs font-semibold text-slate-700 shadow-2xs focus:outline-hidden focus:border-[#C69234] cursor-pointer"
             >
               <option value="All Exam Types">All Exam Types</option>
-              <option value="Final Exam">Final Exam</option>
-              <option value="Midterm Exam">Midterm Exam</option>
-              <option value="Supplementary">Supplementary Exam</option>
+              {EXAM_TYPES.map((t) => (
+                <option key={t} value={t}>
+                  {t}
+                </option>
+              ))}
             </select>
             <ChevronDown className="w-3.5 h-3.5 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>
@@ -426,6 +461,8 @@ export default function AdminExamsView() {
                 <th className="py-3 px-2 sm:px-2.5 lg:px-3">Exam Venue</th>
                 <th className="py-3 px-2 sm:px-2.5 lg:px-3">Candidates</th>
                 <th className="py-3 px-2 sm:px-2.5 lg:px-3">Chief Invigilator</th>
+                <th className="py-3 px-2 sm:px-2.5 lg:px-3">Assistant Invigilator</th>
+                <th className="py-3 px-2 sm:px-2.5 lg:px-3">Total Marks</th>
                 <th className="py-3 px-2 sm:px-2.5 lg:px-3">Status</th>
                 <th className="py-3 px-2 sm:px-2.5 lg:px-3 text-right">Actions</th>
               </tr>
@@ -453,7 +490,7 @@ export default function AdminExamsView() {
                     <td className="py-3 px-2 sm:px-2.5 lg:px-3 whitespace-nowrap">
                       <span
                         className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold ${
-                          e.examType === "Final Exam"
+                          e.examType === "Final"
                             ? "bg-amber-100 text-amber-800"
                             : "bg-blue-100 text-blue-800"
                         }`}
@@ -484,6 +521,12 @@ export default function AdminExamsView() {
                     {/* Chief Invigilator */}
                     <td className="py-3 px-2 sm:px-2.5 lg:px-3 text-slate-700 whitespace-nowrap font-medium text-[11px]">
                       {e.chiefInvigilator}
+                    </td>
+                    <td className="py-3 px-2 sm:px-2.5 lg:px-3 text-slate-700 whitespace-nowrap font-medium text-[11px]">
+                      {e.assistantInvigilator || "—"}
+                    </td>
+                    <td className="py-3 px-2 sm:px-2.5 lg:px-3 whitespace-nowrap font-bold text-slate-800">
+                      {e.totalMarks ?? 50}
                     </td>
 
                     {/* Status Pill */}
@@ -540,7 +583,7 @@ export default function AdminExamsView() {
               ) : (
                 <tr>
                   <td
-                    colSpan={9}
+                    colSpan={11}
                     className="py-12 text-center text-slate-400 text-xs"
                   >
                     No examination slots match the selected criteria.
@@ -644,11 +687,11 @@ export default function AdminExamsView() {
                 }
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-hidden focus:border-[#C69234]"
               >
-                <option value="CSE">CSE</option>
-                <option value="EEE">EEE</option>
-                <option value="BBA">BBA</option>
-                <option value="CE">CE</option>
-                <option value="ENG">ENG</option>
+                {DEPARTMENTS.map((d) => (
+                  <option key={d} value={d}>
+                    {d}
+                  </option>
+                ))}
               </select>
             </div>
           </div>
@@ -659,7 +702,7 @@ export default function AdminExamsView() {
             </label>
             <input
               type="text"
-              placeholder="e.g. Database Management System"
+              placeholder="e.g. Database Management Systems"
               value={formData.courseTitle || ""}
               onChange={(e) =>
                 setFormData({ ...formData, courseTitle: e.target.value })
@@ -674,7 +717,7 @@ export default function AdminExamsView() {
                 Exam Type
               </label>
               <select
-                value={formData.examType || "Final Exam"}
+                value={formData.examType || "Final"}
                 onChange={(e) =>
                   setFormData({
                     ...formData,
@@ -683,9 +726,11 @@ export default function AdminExamsView() {
                 }
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-hidden focus:border-[#C69234]"
               >
-                <option value="Final Exam">Final Exam</option>
-                <option value="Midterm Exam">Midterm Exam</option>
-                <option value="Supplementary">Supplementary</option>
+                {EXAM_TYPES.map((t) => (
+                  <option key={t} value={t}>
+                    {t}
+                  </option>
+                ))}
               </select>
             </div>
 
@@ -790,6 +835,53 @@ export default function AdminExamsView() {
             </div>
           </div>
 
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                Total Marks
+              </label>
+              <input
+                type="number"
+                placeholder="50"
+                value={formData.totalMarks || 50}
+                onChange={(e) =>
+                  setFormData({ ...formData, totalMarks: Number(e.target.value) })
+                }
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-hidden focus:border-[#C69234]"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                Duration (Minutes)
+              </label>
+              <input
+                type="number"
+                placeholder="180"
+                value={formData.durationMinutes || 180}
+                onChange={(e) =>
+                  setFormData({ ...formData, durationMinutes: Number(e.target.value) })
+                }
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-hidden focus:border-[#C69234]"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold text-slate-700 mb-1.5">
+              Per-Student Seat Assignment (Seat Range / Room Seat Plan)
+            </label>
+            <textarea
+              rows={2}
+              placeholder="e.g. Roll 9001-9021 → Hall A Seats A1-A21; Roll 9022-9042 → Hall A Seats B1-B21"
+              value={formData.seatAssignment || ""}
+              onChange={(e) =>
+                setFormData({ ...formData, seatAssignment: e.target.value })
+              }
+              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-hidden focus:border-[#C69234] resize-none"
+            />
+          </div>
+
           <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
             <DashboardButton
               variant="outline"
@@ -815,7 +907,7 @@ export default function AdminExamsView() {
         {viewExam && (
           <div className="space-y-5">
             {/* Highlights Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
                 <span className="text-[11px] font-semibold text-slate-400 block mb-1">
                   Exam Type
@@ -842,6 +934,14 @@ export default function AdminExamsView() {
               </div>
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
                 <span className="text-[11px] font-semibold text-slate-400 block mb-1">
+                  Total Marks
+                </span>
+                <span className="text-xs font-bold text-slate-800">
+                  {viewExam.totalMarks ?? 50} Marks
+                </span>
+              </div>
+              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                <span className="text-[11px] font-semibold text-slate-400 block mb-1">
                   Status
                 </span>
                 <span className="text-xs font-bold text-emerald-600">
@@ -862,6 +962,11 @@ export default function AdminExamsView() {
               <p className="text-xs text-slate-500">
                 {viewExam.roomAllocation || "Hall seating plan arranged alphabetically by student registration ID."}
               </p>
+              <p className="text-xs font-semibold text-slate-700">
+                Seat Assignment:{" "}
+                {viewExam.seatAssignment ||
+                  "Per-student seats assigned by roll order in the exam venue."}
+              </p>
             </div>
 
             {/* Invigilator Duty */}
@@ -875,12 +980,12 @@ export default function AdminExamsView() {
                   <span className="text-slate-400 block text-[11px]">Chief Invigilator:</span>
                   <span className="font-bold text-slate-900">{viewExam.chiefInvigilator}</span>
                 </div>
-                {viewExam.assistantInvigilator && (
-                  <div className="text-xs">
-                    <span className="text-slate-400 block text-[11px]">Assistant Invigilator:</span>
-                    <span className="font-bold text-slate-900">{viewExam.assistantInvigilator}</span>
-                  </div>
-                )}
+                <div className="text-xs">
+                  <span className="text-slate-400 block text-[11px]">Assistant Invigilator:</span>
+                  <span className="font-bold text-slate-900">
+                    {viewExam.assistantInvigilator || "Not assigned"}
+                  </span>
+                </div>
               </div>
             </div>
 
@@ -1029,6 +1134,92 @@ export default function AdminExamsView() {
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-hidden focus:border-[#C69234]"
                 />
               </div>
+            </div>
+
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                  Department
+                </label>
+                <select
+                  value={formData.department || "CSE"}
+                  onChange={(e) =>
+                    setFormData({ ...formData, department: e.target.value })
+                  }
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-hidden focus:border-[#C69234]"
+                >
+                  {DEPARTMENTS.map((d) => (
+                    <option key={d} value={d}>
+                      {d}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                  Exam Type
+                </label>
+                <select
+                  value={formData.examType || "Final"}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      examType: e.target.value as ExamRecord["examType"],
+                    })
+                  }
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-hidden focus:border-[#C69234]"
+                >
+                  {EXAM_TYPES.map((t) => (
+                    <option key={t} value={t}>
+                      {t}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                  Assistant Invigilator
+                </label>
+                <input
+                  type="text"
+                  value={formData.assistantInvigilator || ""}
+                  onChange={(e) =>
+                    setFormData({ ...formData, assistantInvigilator: e.target.value })
+                  }
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-hidden focus:border-[#C69234]"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                  Total Marks
+                </label>
+                <input
+                  type="number"
+                  value={formData.totalMarks || 50}
+                  onChange={(e) =>
+                    setFormData({ ...formData, totalMarks: Number(e.target.value) })
+                  }
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-hidden focus:border-[#C69234]"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                Per-Student Seat Assignment (Seat Range / Room Seat Plan)
+              </label>
+              <textarea
+                rows={2}
+                value={formData.seatAssignment || ""}
+                onChange={(e) =>
+                  setFormData({ ...formData, seatAssignment: e.target.value })
+                }
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-hidden focus:border-[#C69234] resize-none"
+              />
             </div>
 
             <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">

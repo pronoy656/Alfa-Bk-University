@@ -13,6 +13,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { DashboardModal, DashboardButton } from "@/components/shared";
+import { DEPARTMENTS } from "./canonical";
 
 interface DepartmentInfo {
   code: string;
@@ -38,10 +39,10 @@ const initialFaculties: FacultyRecord[] = [
     id: "fac-1",
     shortCode: "FSE",
     name: "Faculty of Science & Engineering",
-    dean: "Dean: Prof. Dr. M. A. Rashid",
-    departmentCount: 4,
-    studentCount: 520,
-    coursesCount: 84,
+    dean: "Dean: Prof. Dr. Milan Stanković",
+    departmentCount: 2,
+    studentCount: 420,
+    coursesCount: 66,
     departments: [
       {
         code: "CSE",
@@ -57,20 +58,6 @@ const initialFaculties: FacultyRecord[] = [
         students: 140,
         courses: 24,
       },
-      {
-        code: "CE",
-        name: "Dept. of Civil Engineering",
-        head: "Prof. Dr. M. A. Rashid",
-        students: 65,
-        courses: 12,
-      },
-      {
-        code: "MNS",
-        name: "Dept. of Mathematics & Natural Sciences",
-        head: "Doc. Dr. Jelena Novak",
-        students: 35,
-        courses: 6,
-      },
     ],
   },
   {
@@ -78,23 +65,16 @@ const initialFaculties: FacultyRecord[] = [
     shortCode: "FBA",
     name: "Faculty of Business Administration",
     dean: "Dean: Prof. Dr. Israt Jahan",
-    departmentCount: 2,
-    studentCount: 380,
-    coursesCount: 42,
+    departmentCount: 1,
+    studentCount: 210,
+    coursesCount: 24,
     departments: [
       {
-        code: "MGT",
-        name: "Dept. of Management & Marketing",
+        code: "BBA",
+        name: "Dept. of Business Administration",
         head: "Prof. Dr. Israt Jahan",
         students: 210,
         courses: 24,
-      },
-      {
-        code: "ACT",
-        name: "Dept. of Accounting & Finance",
-        head: "Dr. Nusrat Jahan",
-        students: 170,
-        courses: 18,
       },
     ],
   },
@@ -103,23 +83,16 @@ const initialFaculties: FacultyRecord[] = [
     shortCode: "FASS",
     name: "Faculty of Arts & Social Sciences",
     dean: "Dean: Prof. Dr. Tanvir Anjum",
-    departmentCount: 2,
-    studentCount: 290,
-    coursesCount: 30,
+    departmentCount: 1,
+    studentCount: 160,
+    coursesCount: 18,
     departments: [
       {
         code: "ENG",
-        name: "Dept. of English & Modern Languages",
+        name: "Dept. of English",
         head: "Dr. Tanvir Anjum",
         students: 160,
         courses: 18,
-      },
-      {
-        code: "ECO",
-        name: "Dept. of Economics & Governance",
-        head: "Dr. Hasan Mahmud",
-        students: 130,
-        courses: 12,
       },
     ],
   },
@@ -134,7 +107,7 @@ const initialFaculties: FacultyRecord[] = [
     departments: [
       {
         code: "LAW",
-        name: "Dept. of Law & Jurisprudence",
+        name: "Dept. of Law",
         head: "Dr. Syeda Sultana",
         students: 55,
         courses: 14,
@@ -154,7 +127,7 @@ export default function AdminFacultyView() {
     name: "",
     shortCode: "",
     dean: "",
-    departmentCount: 1,
+    departments: [] as string[],
   });
 
   const [notification, setNotification] = useState<string | null>(null);
@@ -184,16 +157,22 @@ export default function AdminFacultyView() {
       shortCode: formData.shortCode || "NEW",
       name: formData.name,
       dean: formData.dean.startsWith("Dean:") ? formData.dean : `Dean: ${formData.dean}`,
-      departmentCount: Number(formData.departmentCount) || 1,
+      departmentCount: formData.departments.length,
       studentCount: 0,
       coursesCount: 0,
-      departments: [],
+      departments: formData.departments.map((code) => ({
+        code,
+        name: `Dept. of ${code}`,
+        head: "To be appointed",
+        students: 0,
+        courses: 0,
+      })),
     };
 
     setFaculties([...faculties, newFaculty]);
     setIsAddModalOpen(false);
     showToast(`Faculty "${newFaculty.name}" added successfully!`);
-    setFormData({ name: "", shortCode: "", dean: "", departmentCount: 1 });
+    setFormData({ name: "", shortCode: "", dean: "", departments: [] });
   };
 
   return (
@@ -267,8 +246,8 @@ export default function AdminFacultyView() {
                   {/* Metric 1: Departments */}
                   <div className="text-left sm:text-center">
                     <p className="text-xs sm:text-sm font-extrabold text-slate-900">
-                      {fac.departmentCount}{" "}
-                      {fac.departmentCount === 1 ? "Department" : "Departments"}
+                      {fac.departments.length}{" "}
+                      {fac.departments.length === 1 ? "Department" : "Departments"}
                     </p>
                     <span className="text-[11px] text-slate-400 font-medium block">
                       Departments
@@ -419,21 +398,35 @@ export default function AdminFacultyView() {
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
-                Department Count
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                Departments
               </label>
-              <input
-                type="number"
-                min={1}
-                value={formData.departmentCount}
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    departmentCount: Number(e.target.value),
-                  })
-                }
-                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs text-slate-800 focus:outline-hidden focus:border-[#C69234]"
-              />
+              <div className="flex flex-wrap gap-2">
+                {DEPARTMENTS.map((code) => {
+                  const checked = formData.departments.includes(code);
+                  return (
+                    <label
+                      key={code}
+                      className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 cursor-pointer hover:bg-slate-50"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            departments: e.target.checked
+                              ? [...formData.departments, code]
+                              : formData.departments.filter((c) => c !== code),
+                          })
+                        }
+                        className="accent-[#C69234]"
+                      />
+                      {code}
+                    </label>
+                  );
+                })}
+              </div>
             </div>
           </div>
 

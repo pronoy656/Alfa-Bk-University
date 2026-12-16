@@ -16,6 +16,7 @@ import {
   GraduationCap,
 } from "lucide-react";
 import { DashboardModal, DashboardButton } from "@/components/shared";
+import { DEPARTMENTS, GRADING_SCHEME_TEXT, TEACHER_ROSTER } from "./canonical";
 
 export interface CourseRecord {
   code: string;
@@ -29,12 +30,17 @@ export interface CourseRecord {
   syllabus?: string;
   schedule?: string;
   room?: string;
+  section?: string;
+  description?: string;
+  learningOutcomes?: string;
+  officeHours?: string;
+  gradingBreakdown?: string;
 }
 
 const initialCourses: CourseRecord[] = [
   {
     code: "CSE-305",
-    title: "Database Management System",
+    title: "Database Management Systems",
     department: "CSE",
     credits: 3.0,
     term: "Fall 26",
@@ -46,7 +52,7 @@ const initialCourses: CourseRecord[] = [
   },
   {
     code: "CSE-311",
-    title: "Software Engineering & Architecture",
+    title: "Software Engineering",
     department: "CSE",
     credits: 3.0,
     term: "Fall 26",
@@ -58,7 +64,7 @@ const initialCourses: CourseRecord[] = [
   },
   {
     code: "CSE-315",
-    title: "Computer Networks & Architecture",
+    title: "Computer Networks",
     department: "CSE",
     credits: 3.0,
     term: "Fall 25",
@@ -82,7 +88,7 @@ const initialCourses: CourseRecord[] = [
   },
   {
     code: "CSE-401",
-    title: "Artificial Intelligence & Neural Networks",
+    title: "Artificial Intelligence",
     department: "CSE",
     credits: 3.0,
     term: "Fall 26",
@@ -93,15 +99,15 @@ const initialCourses: CourseRecord[] = [
     room: "Room 501",
   },
   {
-    code: "CSE-602",
-    title: "Strategic Algorithm Analysis",
+    code: "CSE-320",
+    title: "Web Development",
     department: "CSE",
     credits: 3.0,
     term: "Spring 26",
-    instructor: "Mr. Shafiul Alam",
+    instructor: "Ms. Farhana Sultana",
     enrolled: 22,
     status: "Archived",
-    schedule: "Saturday · 03:00 PM - 06:00 PM",
+    schedule: "Thu · 03:00 PM - 06:00 PM",
     room: "Seminar Room A",
   },
   {
@@ -125,20 +131,20 @@ const initialCourses: CourseRecord[] = [
     instructor: "Mr. Abu Noman",
     enrolled: 40,
     status: "Active",
-    schedule: "Friday · 08:30 AM - 11:30 AM",
+    schedule: "Sun · 08:30 AM - 11:30 AM",
     room: "Online Seminar",
   },
   {
-    code: "CE-201",
-    title: "Structural Mechanics & Surveying",
-    department: "CE",
+    code: "CSE-201",
+    title: "Data Structures",
+    department: "CSE",
     credits: 4.0,
     term: "Spring 26",
-    instructor: "Prof. Dr. M. A. Rashid",
+    instructor: "Prof. Dr. Milan Stanković",
     enrolled: 25,
     status: "Active",
     schedule: "Tue & Thu · 09:00 AM - 11:00 AM",
-    room: "Structures Hall 104",
+    room: "Room 301",
   },
   {
     code: "CSE-499",
@@ -154,8 +160,27 @@ const initialCourses: CourseRecord[] = [
   },
 ];
 
+const courseDetails: Record<string, Partial<CourseRecord>> = {
+  "CSE-305": { section: "A", description: "Relational model, SQL, normalization, transactions and database design.", learningOutcomes: "Design normalized schemas; write complex SQL; explain transaction isolation.", officeHours: "Sun & Tue · 11:00 AM - 12:00 PM", gradingBreakdown: GRADING_SCHEME_TEXT },
+  "CSE-311": { section: "A", description: "Software process models, requirements, design, testing and project management.", learningOutcomes: "Gather requirements; model systems with UML; plan and test a team project.", officeHours: "Mon & Wed · 12:00 PM - 01:00 PM", gradingBreakdown: GRADING_SCHEME_TEXT },
+  "CSE-315": { section: "B", description: "Network layers, routing, TCP/IP, and network security fundamentals.", learningOutcomes: "Explain the OSI/TCP-IP stack; configure basic routing; analyze packets.", officeHours: "Sun · 02:00 PM - 03:00 PM", gradingBreakdown: GRADING_SCHEME_TEXT },
+  "CSE-401": { section: "A", description: "Search, knowledge representation, machine learning and neural networks.", learningOutcomes: "Implement search algorithms; train basic ML models; evaluate AI systems.", officeHours: "Tue & Thu · 03:00 PM - 04:00 PM", gradingBreakdown: GRADING_SCHEME_TEXT },
+  "CSE-320": { section: "A", description: "Modern frontend and backend web development with React and Next.js.", learningOutcomes: "Build responsive UIs; consume REST APIs; deploy a full-stack app.", officeHours: "Wed · 11:00 AM - 12:00 PM", gradingBreakdown: GRADING_SCHEME_TEXT },
+  "CSE-201": { section: "A", description: "Arrays, linked lists, stacks, queues, trees, graphs and hashing.", learningOutcomes: "Choose the right data structure; analyze time and space complexity.", officeHours: "Mon · 09:00 AM - 10:00 AM", gradingBreakdown: GRADING_SCHEME_TEXT },
+};
+
+const enrichedCourses: CourseRecord[] = initialCourses.map((c) => ({
+  section: "A",
+  description: `${c.title} — core concepts, practical work and assessment for ${c.department} students.`,
+  learningOutcomes: "Understand the core concepts and apply them in coursework and projects.",
+  officeHours: "Sun & Tue · 11:00 AM - 12:00 PM",
+  gradingBreakdown: GRADING_SCHEME_TEXT,
+  ...c,
+  ...(courseDetails[c.code] || {}),
+}));
+
 export default function AdminCoursesView() {
-  const [courses, setCourses] = useState<CourseRecord[]>(initialCourses);
+  const [courses, setCourses] = useState<CourseRecord[]>(enrichedCourses);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedDept, setSelectedDept] = useState("All Departments");
   const [selectedCredits, setSelectedCredits] = useState("All Credits");
@@ -181,6 +206,11 @@ export default function AdminCoursesView() {
     status: "Active",
     room: "Room 302",
     schedule: "Mon & Wed · 10:00 AM - 11:30 AM",
+    section: "A",
+    description: "",
+    learningOutcomes: "",
+    officeHours: "Sun & Tue · 11:00 AM - 12:00 PM",
+    gradingBreakdown: GRADING_SCHEME_TEXT,
   });
 
   const [notification, setNotification] = useState<string | null>(null);
@@ -203,7 +233,7 @@ export default function AdminCoursesView() {
 
       const matchesCredits =
         selectedCredits === "All Credits" ||
-        String(c.credits) === selectedCredits.replace(" Credits", "");
+        c.credits === Number(selectedCredits.replace(" Credits", ""));
 
       const matchesTerm =
         selectedTerm === "All Terms" || c.term === selectedTerm;
@@ -236,6 +266,11 @@ export default function AdminCoursesView() {
       status: formData.status || "Active",
       schedule: formData.schedule || "TBA",
       room: formData.room || "Room 402",
+      section: formData.section || "A",
+      description: formData.description || "",
+      learningOutcomes: formData.learningOutcomes || "",
+      officeHours: formData.officeHours || "",
+      gradingBreakdown: formData.gradingBreakdown || GRADING_SCHEME_TEXT,
     };
 
     setCourses([newCourse, ...courses]);
@@ -310,6 +345,11 @@ export default function AdminCoursesView() {
                 status: "Active",
                 room: "Room 302",
                 schedule: "Mon & Wed · 10:00 AM - 11:30 AM",
+                section: "A",
+                description: "",
+                learningOutcomes: "",
+                officeHours: "Sun & Tue · 11:00 AM - 12:00 PM",
+                gradingBreakdown: GRADING_SCHEME_TEXT,
               });
               setIsAddModalOpen(true);
             }}
@@ -339,7 +379,7 @@ export default function AdminCoursesView() {
               <option value="EEE">EEE</option>
               <option value="BBA">BBA</option>
               <option value="ENG">ENG</option>
-              <option value="CE">CE</option>
+              <option value="LAW">LAW</option>
             </select>
             <ChevronDown className="w-3.5 h-3.5 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>
@@ -359,6 +399,7 @@ export default function AdminCoursesView() {
               <option value="All Credits">All Credits</option>
               <option value="3.0">3.0 Credits</option>
               <option value="4.0">4.0 Credits</option>
+              <option value="2.0">2.0 Credits</option>
               <option value="1.5">1.5 Credits</option>
             </select>
             <ChevronDown className="w-3.5 h-3.5 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -425,6 +466,8 @@ export default function AdminCoursesView() {
                 <th className="py-3 px-2.5 sm:px-3 lg:px-3.5">Credits</th>
                 <th className="py-3 px-2.5 sm:px-3 lg:px-3.5">Term</th>
                 <th className="py-3 px-2.5 sm:px-3 lg:px-3.5">Instructor</th>
+                <th className="py-3 px-2.5 sm:px-3 lg:px-3.5">Section</th>
+                <th className="py-3 px-2.5 sm:px-3 lg:px-3.5">Allocated Room</th>
                 <th className="py-3 px-2.5 sm:px-3 lg:px-3.5">Enrolled</th>
                 <th className="py-3 px-2.5 sm:px-3 lg:px-3.5">Status</th>
                 <th className="py-3 px-2.5 sm:px-3 lg:px-3.5 text-right">Actions</th>
@@ -456,6 +499,12 @@ export default function AdminCoursesView() {
                     </td>
                     <td className="py-3.5 px-2.5 sm:px-3 lg:px-3.5 text-slate-800 font-medium whitespace-nowrap">
                       {c.instructor}
+                    </td>
+                    <td className="py-3.5 px-2.5 sm:px-3 lg:px-3.5 text-slate-600 whitespace-nowrap">
+                      Section {c.section || "A"}
+                    </td>
+                    <td className="py-3.5 px-2.5 sm:px-3 lg:px-3.5 text-slate-600 whitespace-nowrap">
+                      {c.room || "TBA"}
                     </td>
                     <td className="py-3.5 px-2.5 sm:px-3 lg:px-3.5 whitespace-nowrap font-semibold text-slate-800">
                       {c.enrolled} Students
@@ -507,7 +556,7 @@ export default function AdminCoursesView() {
               ) : (
                 <tr>
                   <td
-                    colSpan={9}
+                    colSpan={11}
                     className="py-12 text-center text-slate-400 text-xs"
                   >
                     No courses match the current filter criteria.
@@ -643,6 +692,39 @@ export default function AdminCoursesView() {
                   {viewCourse.schedule}
                 </span>
               </div>
+              <div>
+                <span className="text-slate-400 block">Section</span>
+                <span className="font-semibold text-slate-800">
+                  Section {viewCourse.section || "A"}
+                </span>
+              </div>
+              <div>
+                <span className="text-slate-400 block">Office Hours</span>
+                <span className="font-semibold text-slate-800">
+                  {viewCourse.officeHours || "—"}
+                </span>
+              </div>
+            </div>
+
+            <div className="space-y-3 p-4 rounded-xl border border-slate-200/80">
+              <div>
+                <span className="text-slate-400 block">Course Description</span>
+                <p className="font-medium text-slate-700 leading-relaxed">
+                  {viewCourse.description || "—"}
+                </p>
+              </div>
+              <div>
+                <span className="text-slate-400 block">Learning Outcomes</span>
+                <p className="font-medium text-slate-700 leading-relaxed">
+                  {viewCourse.learningOutcomes || "—"}
+                </p>
+              </div>
+              <div>
+                <span className="text-slate-400 block">Grading Breakdown</span>
+                <p className="font-bold text-slate-800">
+                  {viewCourse.gradingBreakdown || GRADING_SCHEME_TEXT}
+                </p>
+              </div>
             </div>
 
             <div className="p-3.5 rounded-xl border border-blue-200/60 bg-blue-50/50 flex items-center justify-between">
@@ -728,7 +810,7 @@ export default function AdminCoursesView() {
               <input
                 type="text"
                 required
-                placeholder="e.g. Database Management System"
+                placeholder="e.g. Database Management Systems"
                 value={formData.title || ""}
                 onChange={(e) =>
                   setFormData({ ...formData, title: e.target.value })
@@ -748,11 +830,11 @@ export default function AdminCoursesView() {
                 }
                 className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-xs text-slate-800 focus:outline-hidden focus:border-[#C69234] bg-white"
               >
-                <option value="CSE">CSE</option>
-                <option value="EEE">EEE</option>
-                <option value="BBA">BBA</option>
-                <option value="ENG">ENG</option>
-                <option value="CE">CE</option>
+                {DEPARTMENTS.map((d) => (
+                  <option key={d} value={d}>
+                    {d}
+                  </option>
+                ))}
               </select>
             </div>
 
@@ -795,15 +877,19 @@ export default function AdminCoursesView() {
               <label className="block text-xs font-bold text-slate-700 mb-1">
                 Instructor
               </label>
-              <input
-                type="text"
-                placeholder="e.g. Dr. Mohammad Rahman"
-                value={formData.instructor || ""}
+              <select
+                value={formData.instructor || "Dr. Mohammad Rahman"}
                 onChange={(e) =>
                   setFormData({ ...formData, instructor: e.target.value })
                 }
-                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs text-slate-800 focus:outline-hidden focus:border-[#C69234]"
-              />
+                className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-xs text-slate-800 focus:outline-hidden focus:border-[#C69234] bg-white"
+              >
+                {TEACHER_ROSTER.map((t) => (
+                  <option key={t} value={t}>
+                    {t}
+                  </option>
+                ))}
+              </select>
             </div>
 
             <div>
@@ -838,6 +924,97 @@ export default function AdminCoursesView() {
                 <option value="Active">Active</option>
                 <option value="Archived">Archived</option>
               </select>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                Section
+              </label>
+              <select
+                value={formData.section || "A"}
+                onChange={(e) =>
+                  setFormData({ ...formData, section: e.target.value })
+                }
+                className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-xs text-slate-800 focus:outline-hidden focus:border-[#C69234] bg-white"
+              >
+                <option value="A">Section A</option>
+                <option value="B">Section B</option>
+                <option value="C">Section C</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                Schedule (Day / Time)
+              </label>
+              <input
+                type="text"
+                placeholder="e.g. Sun & Tue · 09:00 AM - 10:30 AM"
+                value={formData.schedule || ""}
+                onChange={(e) =>
+                  setFormData({ ...formData, schedule: e.target.value })
+                }
+                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs text-slate-800 focus:outline-hidden focus:border-[#C69234]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                Office Hours
+              </label>
+              <input
+                type="text"
+                placeholder="e.g. Sun & Tue · 11:00 AM - 12:00 PM"
+                value={formData.officeHours || ""}
+                onChange={(e) =>
+                  setFormData({ ...formData, officeHours: e.target.value })
+                }
+                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs text-slate-800 focus:outline-hidden focus:border-[#C69234]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                Grading Breakdown
+              </label>
+              <input
+                type="text"
+                value={formData.gradingBreakdown || GRADING_SCHEME_TEXT}
+                onChange={(e) =>
+                  setFormData({ ...formData, gradingBreakdown: e.target.value })
+                }
+                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs text-slate-800 focus:outline-hidden focus:border-[#C69234]"
+              />
+            </div>
+
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                Course Description
+              </label>
+              <textarea
+                rows={2}
+                placeholder="What this course covers..."
+                value={formData.description || ""}
+                onChange={(e) =>
+                  setFormData({ ...formData, description: e.target.value })
+                }
+                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs text-slate-800 focus:outline-hidden focus:border-[#C69234] resize-none"
+              />
+            </div>
+
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                Learning Outcomes
+              </label>
+              <textarea
+                rows={2}
+                placeholder="What students will be able to do after this course..."
+                value={formData.learningOutcomes || ""}
+                onChange={(e) =>
+                  setFormData({ ...formData, learningOutcomes: e.target.value })
+                }
+                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs text-slate-800 focus:outline-hidden focus:border-[#C69234] resize-none"
+              />
             </div>
           </div>
         </form>
