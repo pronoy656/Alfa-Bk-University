@@ -1,0 +1,2031 @@
+{
+  "note": "Faculty programme list kept separate from the 19-program public catalogue (programs.json) by owner decision. These entries only power program detail pages linked from faculty detail pages.",
+  "programs": [
+    {
+      "id": "english-language-literature",
+      "slug": "english-language-literature",
+      "title": "English Language and Literature (Anglistics)",
+      "faculty": "Faculty of Foreign Languages",
+      "facultySlug": "foreign-languages",
+      "level": "Bachelor",
+      "levelCategory": "Bachelor",
+      "duration": "4 years",
+      "ects": "240 ECTS",
+      "status": "Accredited",
+      "overview": "Comprehensive program covering modern English linguistics, literature, culture, and teaching methodologies.",
+      "details": {
+        "studyLevel": "Bachelor",
+        "duration": "4 years",
+        "ectsCredits": 240,
+        "language": "Serbian",
+        "mode": "Full-time",
+        "faculty": "Foreign Languages",
+        "accreditation": "Accredited"
+      },
+      "studyStructure": [
+        {
+          "yearNumber": 1,
+          "yearTitle": "YEAR 1 – FOUNDATIONAL PRINCIPLES",
+          "semesters": [
+            {
+              "number": 1,
+              "title": "Semester 1 • Winter",
+              "courses": [
+                "English Grammar & Syntax"
+              ]
+            },
+            {
+              "number": 2,
+              "title": "Semester 2 • Summer",
+              "courses": [
+                "Phonetics and Phonology"
+              ]
+            }
+          ]
+        },
+        {
+          "yearNumber": 2,
+          "yearTitle": "YEAR 2 – CORE DISCIPLINE",
+          "semesters": [
+            {
+              "number": 3,
+              "title": "Semester 3 • Winter",
+              "courses": [
+                "British Literature: Classics to Modern"
+              ]
+            },
+            {
+              "number": 4,
+              "title": "Semester 4 • Summer",
+              "courses": [
+                "American Literature"
+              ]
+            }
+          ]
+        },
+        {
+          "yearNumber": 3,
+          "yearTitle": "YEAR 3 – CORE DISCIPLINE",
+          "semesters": [
+            {
+              "number": 5,
+              "title": "Semester 5 • Winter",
+              "courses": [
+                "Academic Writing & Composition"
+              ]
+            },
+            {
+              "number": 6,
+              "title": "Semester 6 • Summer",
+              "courses": [
+                "Linguistics and Semantics"
+              ]
+            }
+          ]
+        },
+        {
+          "yearNumber": 4,
+          "yearTitle": "YEAR 4 – ADVANCED SPECIALIZATION",
+          "semesters": [
+            {
+              "number": 7,
+              "title": "Semester 7 • Winter",
+              "courses": [
+                "Literary Theory and Criticism"
+              ]
+            },
+            {
+              "number": 8,
+              "title": "Semester 8 • Summer",
+              "courses": [
+                "Translation Studies Fundamentals"
+              ]
+            }
+          ]
+        }
+      ],
+      "careerOpportunities": [
+        {
+          "title": "English Language Teacher",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Editor / Proofreader",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Content Writer",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Translator",
+          "icon": "Briefcase"
+        }
+      ]
+    },
+    {
+      "id": "applied-translation",
+      "slug": "applied-translation",
+      "title": "Applied Translation and Intercultural Communication",
+      "faculty": "Faculty of Foreign Languages",
+      "facultySlug": "foreign-languages",
+      "level": "Bachelor",
+      "levelCategory": "Bachelor",
+      "duration": "4 years",
+      "ects": "240 ECTS",
+      "status": "Accredited",
+      "overview": "Specialized training in written translation, consecutive interpreting, and terminology management.",
+      "details": {
+        "studyLevel": "Bachelor",
+        "duration": "4 years",
+        "ectsCredits": 240,
+        "language": "Serbian",
+        "mode": "Full-time",
+        "faculty": "Foreign Languages",
+        "accreditation": "Accredited"
+      },
+      "studyStructure": [
+        {
+          "yearNumber": 1,
+          "yearTitle": "YEAR 1 – FOUNDATIONAL PRINCIPLES",
+          "semesters": [
+            {
+              "number": 1,
+              "title": "Semester 1 • Winter",
+              "courses": [
+                "Translation Theory & Practice"
+              ]
+            },
+            {
+              "number": 2,
+              "title": "Semester 2 • Summer",
+              "courses": [
+                "Consecutive Interpreting"
+              ]
+            }
+          ]
+        },
+        {
+          "yearNumber": 2,
+          "yearTitle": "YEAR 2 – CORE DISCIPLINE",
+          "semesters": [
+            {
+              "number": 3,
+              "title": "Semester 3 • Winter",
+              "courses": [
+                "Simultaneous Interpreting"
+              ]
+            },
+            {
+              "number": 4,
+              "title": "Semester 4 • Summer",
+              "courses": [
+                "Terminology Management"
+              ]
+            }
+          ]
+        },
+        {
+          "yearNumber": 3,
+          "yearTitle": "YEAR 3 – CORE DISCIPLINE",
+          "semesters": [
+            {
+              "number": 5,
+              "title": "Semester 5 • Winter",
+              "courses": [
+                "Intercultural Communication"
+              ]
+            },
+            {
+              "number": 6,
+              "title": "Semester 6 • Summer",
+              "courses": [
+                "Legal & Technical Translation"
+              ]
+            }
+          ]
+        },
+        {
+          "yearNumber": 4,
+          "yearTitle": "YEAR 4 – ADVANCED SPECIALIZATION",
+          "semesters": [
+            {
+              "number": 7,
+              "title": "Semester 7 • Winter",
+              "courses": [
+                "Audiovisual Translation"
+              ]
+            },
+            {
+              "number": 8,
+              "title": "Semester 8 • Summer",
+              "courses": [
+                "Localization Tools (CAT)"
+              ]
+            }
+          ]
+        }
+      ],
+      "careerOpportunities": [
+        {
+          "title": "Conference Interpreter",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Certified Translator",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Localization Specialist",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Cultural Mediator",
+          "icon": "Briefcase"
+        }
+      ]
+    },
+    {
+      "id": "master-english-philology",
+      "slug": "master-english-philology",
+      "title": "English Philology and Cultural Studies",
+      "faculty": "Faculty of Foreign Languages",
+      "facultySlug": "foreign-languages",
+      "level": "Master",
+      "levelCategory": "Master",
+      "duration": "1 year",
+      "ects": "60 ECTS",
+      "status": "Accredited",
+      "overview": "Master program exploring contemporary discourse analysis, literary theories, and specialized translation.",
+      "details": {
+        "studyLevel": "Master",
+        "duration": "1 year",
+        "ectsCredits": 60,
+        "language": "Serbian",
+        "mode": "Full-time",
+        "faculty": "Foreign Languages",
+        "accreditation": "Accredited"
+      },
+      "studyStructure": [
+        {
+          "yearNumber": 1,
+          "yearTitle": "YEAR 1 – FOUNDATIONAL PRINCIPLES",
+          "semesters": [
+            {
+              "number": 1,
+              "title": "Semester 1 • Winter",
+              "courses": [
+                "Advanced Discourse Analysis",
+                "Contemporary Literary Theory",
+                "Specialized Translation Seminar",
+                "Sociolinguistics"
+              ]
+            },
+            {
+              "number": 2,
+              "title": "Semester 2 • Summer",
+              "courses": [
+                "Corpus Linguistics",
+                "Cultural Studies Research",
+                "Academic Publishing",
+                "Master Thesis Seminar"
+              ]
+            }
+          ]
+        }
+      ],
+      "careerOpportunities": [
+        {
+          "title": "University Lecturer",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Researcher in Philology",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Senior Editor",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Translation Project Manager",
+          "icon": "Briefcase"
+        }
+      ]
+    },
+    {
+      "id": "sports-management",
+      "slug": "sports-management",
+      "title": "Sports Management",
+      "faculty": "Faculty of Management in Sports",
+      "facultySlug": "management-sports",
+      "level": "Bachelor",
+      "levelCategory": "Bachelor",
+      "duration": "3 years",
+      "ects": "180 ECTS",
+      "status": "Accredited",
+      "overview": "Strategic leadership of sports clubs, athletic federations, sport complexes, and international sporting events.",
+      "details": {
+        "studyLevel": "Bachelor",
+        "duration": "3 years",
+        "ectsCredits": 180,
+        "language": "Serbian",
+        "mode": "Full-time",
+        "faculty": "Management in Sports",
+        "accreditation": "Accredited"
+      },
+      "studyStructure": [
+        {
+          "yearNumber": 1,
+          "yearTitle": "YEAR 1 – FOUNDATIONAL PRINCIPLES",
+          "semesters": [
+            {
+              "number": 1,
+              "title": "Semester 1 • Winter",
+              "courses": [
+                "Foundations of Sports Management",
+                "Sports Marketing & Sponsorship"
+              ]
+            },
+            {
+              "number": 2,
+              "title": "Semester 2 • Summer",
+              "courses": [
+                "Event Management in Sport"
+              ]
+            }
+          ]
+        },
+        {
+          "yearNumber": 2,
+          "yearTitle": "YEAR 2 – CORE DISCIPLINE",
+          "semesters": [
+            {
+              "number": 3,
+              "title": "Semester 3 • Winter",
+              "courses": [
+                "Sports Finance",
+                "Facility & Operations Management"
+              ]
+            },
+            {
+              "number": 4,
+              "title": "Semester 4 • Summer",
+              "courses": [
+                "Sports Law and Governance"
+              ]
+            }
+          ]
+        },
+        {
+          "yearNumber": 3,
+          "yearTitle": "YEAR 3 – ADVANCED SPECIALIZATION",
+          "semesters": [
+            {
+              "number": 5,
+              "title": "Semester 5 • Winter",
+              "courses": [
+                "Media and Public Relations in Sport"
+              ]
+            },
+            {
+              "number": 6,
+              "title": "Semester 6 • Summer",
+              "courses": [
+                "Strategic Planning for Sports Organizations"
+              ]
+            }
+          ]
+        }
+      ],
+      "careerOpportunities": [
+        {
+          "title": "Sports Club Manager",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Event Coordinator",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Sponsorship Manager",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Federation Administrator",
+          "icon": "Briefcase"
+        }
+      ]
+    },
+    {
+      "id": "sports-coaching",
+      "slug": "sports-coaching",
+      "title": "Sports Coaching and Athletic Training",
+      "faculty": "Faculty of Management in Sports",
+      "facultySlug": "management-sports",
+      "level": "Bachelor",
+      "levelCategory": "Bachelor",
+      "duration": "3 years",
+      "ects": "180 ECTS",
+      "status": "Accredited",
+      "overview": "Scientific conditioning, physical education, tactical preparation, and youth athlete development.",
+      "details": {
+        "studyLevel": "Bachelor",
+        "duration": "3 years",
+        "ectsCredits": 180,
+        "language": "Serbian",
+        "mode": "Full-time",
+        "faculty": "Management in Sports",
+        "accreditation": "Accredited"
+      },
+      "studyStructure": [
+        {
+          "yearNumber": 1,
+          "yearTitle": "YEAR 1 – FOUNDATIONAL PRINCIPLES",
+          "semesters": [
+            {
+              "number": 1,
+              "title": "Semester 1 • Winter",
+              "courses": [
+                "Coaching Principles & Pedagogy",
+                "Exercise Physiology"
+              ]
+            },
+            {
+              "number": 2,
+              "title": "Semester 2 • Summer",
+              "courses": [
+                "Strength and Conditioning"
+              ]
+            }
+          ]
+        },
+        {
+          "yearNumber": 2,
+          "yearTitle": "YEAR 2 – CORE DISCIPLINE",
+          "semesters": [
+            {
+              "number": 3,
+              "title": "Semester 3 • Winter",
+              "courses": [
+                "Sports Nutrition",
+                "Performance Analysis"
+              ]
+            },
+            {
+              "number": 4,
+              "title": "Semester 4 • Summer",
+              "courses": [
+                "Injury Prevention & Rehabilitation"
+              ]
+            }
+          ]
+        },
+        {
+          "yearNumber": 3,
+          "yearTitle": "YEAR 3 – ADVANCED SPECIALIZATION",
+          "semesters": [
+            {
+              "number": 5,
+              "title": "Semester 5 • Winter",
+              "courses": [
+                "Talent Identification"
+              ]
+            },
+            {
+              "number": 6,
+              "title": "Semester 6 • Summer",
+              "courses": [
+                "Athlete Psychology"
+              ]
+            }
+          ]
+        }
+      ],
+      "careerOpportunities": [
+        {
+          "title": "Head Coach",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Strength & Conditioning Coach",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Performance Analyst",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Academy Director",
+          "icon": "Briefcase"
+        }
+      ]
+    },
+    {
+      "id": "master-sports-management",
+      "slug": "master-sports-management",
+      "title": "Strategic Sports Management and Marketing",
+      "faculty": "Faculty of Management in Sports",
+      "facultySlug": "management-sports",
+      "level": "Master",
+      "levelCategory": "Master",
+      "duration": "2 years",
+      "ects": "120 ECTS",
+      "status": "Accredited",
+      "overview": "Advanced executive study covering sports rights, athlete representation, sponsorship, and global federation governance.",
+      "details": {
+        "studyLevel": "Master",
+        "duration": "2 years",
+        "ectsCredits": 120,
+        "language": "Serbian",
+        "mode": "Full-time",
+        "faculty": "Management in Sports",
+        "accreditation": "Accredited"
+      },
+      "studyStructure": [
+        {
+          "yearNumber": 1,
+          "yearTitle": "YEAR 1 – FOUNDATIONAL PRINCIPLES",
+          "semesters": [
+            {
+              "number": 1,
+              "title": "Semester 1 • Winter",
+              "courses": [
+                "Strategic Sports Marketing",
+                "Sports Rights & Broadcasting"
+              ]
+            },
+            {
+              "number": 2,
+              "title": "Semester 2 • Summer",
+              "courses": [
+                "Athlete Representation",
+                "Sponsorship Valuation"
+              ]
+            }
+          ]
+        },
+        {
+          "yearNumber": 2,
+          "yearTitle": "YEAR 2 – ADVANCED SPECIALIZATION",
+          "semesters": [
+            {
+              "number": 3,
+              "title": "Semester 3 • Winter",
+              "courses": [
+                "Global Federation Governance",
+                "Sports Analytics for Executives"
+              ]
+            },
+            {
+              "number": 4,
+              "title": "Semester 4 • Summer",
+              "courses": [
+                "Crisis & Reputation Management",
+                "Executive Research Project"
+              ]
+            }
+          ]
+        }
+      ],
+      "careerOpportunities": [
+        {
+          "title": "Commercial Director",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Sports Agent",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Broadcasting Manager",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Federation Executive",
+          "icon": "Briefcase"
+        }
+      ]
+    },
+    {
+      "id": "doctoral-sports-management",
+      "slug": "doctoral-sports-management",
+      "title": "Sports Management and Kinesiology",
+      "faculty": "Faculty of Management in Sports",
+      "facultySlug": "management-sports",
+      "level": "PhD",
+      "levelCategory": "PhD",
+      "duration": "3 years",
+      "ects": "180 ECTS",
+      "status": "Accredited",
+      "overview": "Doctoral research program advancing research in athletic performance systems and sport sociology.",
+      "details": {
+        "studyLevel": "PhD",
+        "duration": "3 years",
+        "ectsCredits": 180,
+        "language": "Serbian",
+        "mode": "Full-time",
+        "faculty": "Management in Sports",
+        "accreditation": "Accredited"
+      },
+      "studyStructure": [
+        {
+          "yearNumber": 1,
+          "yearTitle": "YEAR 1 – FOUNDATIONAL PRINCIPLES",
+          "semesters": [
+            {
+              "number": 1,
+              "title": "Semester 1 • Winter",
+              "courses": [
+                "Advanced Research Methodology",
+                "Sport Sociology"
+              ]
+            },
+            {
+              "number": 2,
+              "title": "Semester 2 • Summer",
+              "courses": [
+                "Athletic Performance Systems"
+              ]
+            }
+          ]
+        },
+        {
+          "yearNumber": 2,
+          "yearTitle": "YEAR 2 – CORE DISCIPLINE",
+          "semesters": [
+            {
+              "number": 3,
+              "title": "Semester 3 • Winter",
+              "courses": [
+                "Quantitative Methods in Sport Science",
+                "Sport Policy Analysis"
+              ]
+            },
+            {
+              "number": 4,
+              "title": "Semester 4 • Summer",
+              "courses": [
+                "Doctoral Seminar I"
+              ]
+            }
+          ]
+        },
+        {
+          "yearNumber": 3,
+          "yearTitle": "YEAR 3 – ADVANCED SPECIALIZATION",
+          "semesters": [
+            {
+              "number": 5,
+              "title": "Semester 5 • Winter",
+              "courses": [
+                "Doctoral Seminar II"
+              ]
+            },
+            {
+              "number": 6,
+              "title": "Semester 6 • Summer",
+              "courses": [
+                "Dissertation Research"
+              ]
+            }
+          ]
+        }
+      ],
+      "careerOpportunities": [
+        {
+          "title": "University Professor",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Sport Science Researcher",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Policy Advisor",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Performance Institute Director",
+          "icon": "Briefcase"
+        }
+      ]
+    },
+    {
+      "id": "software-engineering",
+      "slug": "software-engineering",
+      "title": "Software Engineering",
+      "faculty": "Faculty of Information Technologies",
+      "facultySlug": "information-technologies",
+      "level": "Bachelor",
+      "levelCategory": "Bachelor",
+      "duration": "4 years",
+      "ects": "240 ECTS",
+      "status": "Accredited",
+      "overview": "Full-stack development, modern frameworks, system design, databases, and enterprise software architecture.",
+      "details": {
+        "studyLevel": "Bachelor",
+        "duration": "4 years",
+        "ectsCredits": 240,
+        "language": "Serbian",
+        "mode": "Full-time",
+        "faculty": "Information Technologies",
+        "accreditation": "Accredited"
+      },
+      "studyStructure": [
+        {
+          "yearNumber": 1,
+          "yearTitle": "YEAR 1 – FOUNDATIONAL PRINCIPLES",
+          "semesters": [
+            {
+              "number": 1,
+              "title": "Semester 1 • Winter",
+              "courses": [
+                "Programming Fundamentals"
+              ]
+            },
+            {
+              "number": 2,
+              "title": "Semester 2 • Summer",
+              "courses": [
+                "Data Structures & Algorithms"
+              ]
+            }
+          ]
+        },
+        {
+          "yearNumber": 2,
+          "yearTitle": "YEAR 2 – CORE DISCIPLINE",
+          "semesters": [
+            {
+              "number": 3,
+              "title": "Semester 3 • Winter",
+              "courses": [
+                "Object-Oriented Design"
+              ]
+            },
+            {
+              "number": 4,
+              "title": "Semester 4 • Summer",
+              "courses": [
+                "Software Architecture"
+              ]
+            }
+          ]
+        },
+        {
+          "yearNumber": 3,
+          "yearTitle": "YEAR 3 – CORE DISCIPLINE",
+          "semesters": [
+            {
+              "number": 5,
+              "title": "Semester 5 • Winter",
+              "courses": [
+                "Databases for Developers"
+              ]
+            },
+            {
+              "number": 6,
+              "title": "Semester 6 • Summer",
+              "courses": [
+                "Web Application Development"
+              ]
+            }
+          ]
+        },
+        {
+          "yearNumber": 4,
+          "yearTitle": "YEAR 4 – ADVANCED SPECIALIZATION",
+          "semesters": [
+            {
+              "number": 7,
+              "title": "Semester 7 • Winter",
+              "courses": [
+                "Software Testing & QA"
+              ]
+            },
+            {
+              "number": 8,
+              "title": "Semester 8 • Summer",
+              "courses": [
+                "Agile Team Project"
+              ]
+            }
+          ]
+        }
+      ],
+      "careerOpportunities": [
+        {
+          "title": "Software Engineer",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Full-Stack Developer",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "QA Engineer",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Technical Lead",
+          "icon": "Briefcase"
+        }
+      ]
+    },
+    {
+      "id": "information-systems",
+      "slug": "information-systems",
+      "title": "Information Systems & Cloud Technologies",
+      "faculty": "Faculty of Information Technologies",
+      "facultySlug": "information-technologies",
+      "level": "Bachelor",
+      "levelCategory": "Bachelor",
+      "duration": "3 years",
+      "ects": "180 ECTS",
+      "status": "Accredited",
+      "overview": "Enterprise cloud platforms, system administration, database management, and network infrastructure.",
+      "details": {
+        "studyLevel": "Bachelor",
+        "duration": "3 years",
+        "ectsCredits": 180,
+        "language": "Serbian",
+        "mode": "Full-time",
+        "faculty": "Information Technologies",
+        "accreditation": "Accredited"
+      },
+      "studyStructure": [
+        {
+          "yearNumber": 1,
+          "yearTitle": "YEAR 1 – FOUNDATIONAL PRINCIPLES",
+          "semesters": [
+            {
+              "number": 1,
+              "title": "Semester 1 • Winter",
+              "courses": [
+                "Information Systems Foundations",
+                "Cloud Computing Essentials"
+              ]
+            },
+            {
+              "number": 2,
+              "title": "Semester 2 • Summer",
+              "courses": [
+                "Systems Analysis & Design"
+              ]
+            }
+          ]
+        },
+        {
+          "yearNumber": 2,
+          "yearTitle": "YEAR 2 – CORE DISCIPLINE",
+          "semesters": [
+            {
+              "number": 3,
+              "title": "Semester 3 • Winter",
+              "courses": [
+                "Database Administration",
+                "Enterprise Systems (ERP/CRM)"
+              ]
+            },
+            {
+              "number": 4,
+              "title": "Semester 4 • Summer",
+              "courses": [
+                "DevOps & CI/CD"
+              ]
+            }
+          ]
+        },
+        {
+          "yearNumber": 3,
+          "yearTitle": "YEAR 3 – ADVANCED SPECIALIZATION",
+          "semesters": [
+            {
+              "number": 5,
+              "title": "Semester 5 • Winter",
+              "courses": [
+                "IT Project Management"
+              ]
+            },
+            {
+              "number": 6,
+              "title": "Semester 6 • Summer",
+              "courses": [
+                "Cloud Architecture Capstone"
+              ]
+            }
+          ]
+        }
+      ],
+      "careerOpportunities": [
+        {
+          "title": "Systems Analyst",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Cloud Engineer",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "DevOps Engineer",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "IT Project Manager",
+          "icon": "Briefcase"
+        }
+      ]
+    },
+    {
+      "id": "cybersecurity",
+      "slug": "cybersecurity",
+      "title": "Cybersecurity & Network Defense",
+      "faculty": "Faculty of Information Technologies",
+      "facultySlug": "information-technologies",
+      "level": "Bachelor",
+      "levelCategory": "Bachelor",
+      "duration": "3 years",
+      "ects": "180 ECTS",
+      "status": "Accredited",
+      "overview": "Network security, cryptography, penetration testing, threat intelligence, and security compliance.",
+      "details": {
+        "studyLevel": "Bachelor",
+        "duration": "3 years",
+        "ectsCredits": 180,
+        "language": "Serbian",
+        "mode": "Full-time",
+        "faculty": "Information Technologies",
+        "accreditation": "Accredited"
+      },
+      "studyStructure": [
+        {
+          "yearNumber": 1,
+          "yearTitle": "YEAR 1 – FOUNDATIONAL PRINCIPLES",
+          "semesters": [
+            {
+              "number": 1,
+              "title": "Semester 1 • Winter",
+              "courses": [
+                "Network Security Fundamentals",
+                "Cryptography Essentials"
+              ]
+            },
+            {
+              "number": 2,
+              "title": "Semester 2 • Summer",
+              "courses": [
+                "Ethical Hacking & Penetration Testing"
+              ]
+            }
+          ]
+        },
+        {
+          "yearNumber": 2,
+          "yearTitle": "YEAR 2 – CORE DISCIPLINE",
+          "semesters": [
+            {
+              "number": 3,
+              "title": "Semester 3 • Winter",
+              "courses": [
+                "Security Operations (SOC)",
+                "Digital Forensics"
+              ]
+            },
+            {
+              "number": 4,
+              "title": "Semester 4 • Summer",
+              "courses": [
+                "Web Application Security"
+              ]
+            }
+          ]
+        },
+        {
+          "yearNumber": 3,
+          "yearTitle": "YEAR 3 – ADVANCED SPECIALIZATION",
+          "semesters": [
+            {
+              "number": 5,
+              "title": "Semester 5 • Winter",
+              "courses": [
+                "Risk Management & Compliance"
+              ]
+            },
+            {
+              "number": 6,
+              "title": "Semester 6 • Summer",
+              "courses": [
+                "Incident Response Capstone"
+              ]
+            }
+          ]
+        }
+      ],
+      "careerOpportunities": [
+        {
+          "title": "Security Analyst",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Penetration Tester",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "SOC Engineer",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Information Security Officer",
+          "icon": "Briefcase"
+        }
+      ]
+    },
+    {
+      "id": "master-ai-data",
+      "slug": "master-ai-data",
+      "title": "Artificial Intelligence & Data Analytics",
+      "faculty": "Faculty of Information Technologies",
+      "facultySlug": "information-technologies",
+      "level": "Master",
+      "levelCategory": "Master",
+      "duration": "2 years",
+      "ects": "120 ECTS",
+      "status": "Accredited",
+      "overview": "Graduate specialization in deep learning, machine learning pipelines, NLP, and big data architectures.",
+      "details": {
+        "studyLevel": "Master",
+        "duration": "2 years",
+        "ectsCredits": 120,
+        "language": "Serbian",
+        "mode": "Full-time",
+        "faculty": "Information Technologies",
+        "accreditation": "Accredited"
+      },
+      "studyStructure": [
+        {
+          "yearNumber": 1,
+          "yearTitle": "YEAR 1 – FOUNDATIONAL PRINCIPLES",
+          "semesters": [
+            {
+              "number": 1,
+              "title": "Semester 1 • Winter",
+              "courses": [
+                "Machine Learning Advanced",
+                "Deep Learning & Neural Networks"
+              ]
+            },
+            {
+              "number": 2,
+              "title": "Semester 2 • Summer",
+              "courses": [
+                "Natural Language Processing",
+                "Big Data Architectures"
+              ]
+            }
+          ]
+        },
+        {
+          "yearNumber": 2,
+          "yearTitle": "YEAR 2 – ADVANCED SPECIALIZATION",
+          "semesters": [
+            {
+              "number": 3,
+              "title": "Semester 3 • Winter",
+              "courses": [
+                "Computer Vision",
+                "MLOps & Model Deployment"
+              ]
+            },
+            {
+              "number": 4,
+              "title": "Semester 4 • Summer",
+              "courses": [
+                "Data Engineering Pipelines",
+                "AI Research Project"
+              ]
+            }
+          ]
+        }
+      ],
+      "careerOpportunities": [
+        {
+          "title": "Machine Learning Engineer",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Data Scientist",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "AI Product Engineer",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "NLP Engineer",
+          "icon": "Briefcase"
+        }
+      ]
+    },
+    {
+      "id": "doctoral-computer-science",
+      "slug": "doctoral-computer-science",
+      "title": "Computer Science and Informatics",
+      "faculty": "Faculty of Information Technologies",
+      "facultySlug": "information-technologies",
+      "level": "PhD",
+      "levelCategory": "PhD",
+      "duration": "3 years",
+      "ects": "180 ECTS",
+      "status": "Accredited",
+      "overview": "Doctoral research covering algorithmic optimizations, distributed systems, and neural computing.",
+      "details": {
+        "studyLevel": "PhD",
+        "duration": "3 years",
+        "ectsCredits": 180,
+        "language": "Serbian",
+        "mode": "Full-time",
+        "faculty": "Information Technologies",
+        "accreditation": "Accredited"
+      },
+      "studyStructure": [
+        {
+          "yearNumber": 1,
+          "yearTitle": "YEAR 1 – FOUNDATIONAL PRINCIPLES",
+          "semesters": [
+            {
+              "number": 1,
+              "title": "Semester 1 • Winter",
+              "courses": [
+                "Advanced Algorithms",
+                "Distributed Systems Research"
+              ]
+            },
+            {
+              "number": 2,
+              "title": "Semester 2 • Summer",
+              "courses": [
+                "Neural Computing"
+              ]
+            }
+          ]
+        },
+        {
+          "yearNumber": 2,
+          "yearTitle": "YEAR 2 – CORE DISCIPLINE",
+          "semesters": [
+            {
+              "number": 3,
+              "title": "Semester 3 • Winter",
+              "courses": [
+                "Formal Methods",
+                "Research Methodology"
+              ]
+            },
+            {
+              "number": 4,
+              "title": "Semester 4 • Summer",
+              "courses": [
+                "Doctoral Seminar I"
+              ]
+            }
+          ]
+        },
+        {
+          "yearNumber": 3,
+          "yearTitle": "YEAR 3 – ADVANCED SPECIALIZATION",
+          "semesters": [
+            {
+              "number": 5,
+              "title": "Semester 5 • Winter",
+              "courses": [
+                "Doctoral Seminar II"
+              ]
+            },
+            {
+              "number": 6,
+              "title": "Semester 6 • Summer",
+              "courses": [
+                "Dissertation Research"
+              ]
+            }
+          ]
+        }
+      ],
+      "careerOpportunities": [
+        {
+          "title": "University Professor",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Research Scientist",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "R&D Lead",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Chief Technology Officer",
+          "icon": "Briefcase"
+        }
+      ]
+    },
+    {
+      "id": "applied-mathematics",
+      "slug": "applied-mathematics",
+      "title": "Applied Mathematics & Mathematical Modeling",
+      "faculty": "Faculty of Mathematics and Computer Science",
+      "facultySlug": "mathematics-computer-science",
+      "level": "Bachelor",
+      "levelCategory": "Bachelor",
+      "duration": "3 years",
+      "ects": "180 ECTS",
+      "status": "Accredited",
+      "overview": "Differential equations, numerical analysis, stochastic processes, and mathematical optimization.",
+      "details": {
+        "studyLevel": "Bachelor",
+        "duration": "3 years",
+        "ectsCredits": 180,
+        "language": "Serbian",
+        "mode": "Full-time",
+        "faculty": "Mathematics and Computer Science",
+        "accreditation": "Accredited"
+      },
+      "studyStructure": [
+        {
+          "yearNumber": 1,
+          "yearTitle": "YEAR 1 – FOUNDATIONAL PRINCIPLES",
+          "semesters": [
+            {
+              "number": 1,
+              "title": "Semester 1 • Winter",
+              "courses": [
+                "Calculus & Analysis",
+                "Linear Algebra"
+              ]
+            },
+            {
+              "number": 2,
+              "title": "Semester 2 • Summer",
+              "courses": [
+                "Differential Equations"
+              ]
+            }
+          ]
+        },
+        {
+          "yearNumber": 2,
+          "yearTitle": "YEAR 2 – CORE DISCIPLINE",
+          "semesters": [
+            {
+              "number": 3,
+              "title": "Semester 3 • Winter",
+              "courses": [
+                "Numerical Methods",
+                "Mathematical Modeling"
+              ]
+            },
+            {
+              "number": 4,
+              "title": "Semester 4 • Summer",
+              "courses": [
+                "Probability & Statistics"
+              ]
+            }
+          ]
+        },
+        {
+          "yearNumber": 3,
+          "yearTitle": "YEAR 3 – ADVANCED SPECIALIZATION",
+          "semesters": [
+            {
+              "number": 5,
+              "title": "Semester 5 • Winter",
+              "courses": [
+                "Optimization Theory"
+              ]
+            },
+            {
+              "number": 6,
+              "title": "Semester 6 • Summer",
+              "courses": [
+                "Applied Modeling Project"
+              ]
+            }
+          ]
+        }
+      ],
+      "careerOpportunities": [
+        {
+          "title": "Applied Mathematician",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Data Analyst",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Quantitative Analyst",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Research Engineer",
+          "icon": "Briefcase"
+        }
+      ]
+    },
+    {
+      "id": "computational-science",
+      "slug": "computational-science",
+      "title": "Theoretical Computer Science & Cryptography",
+      "faculty": "Faculty of Mathematics and Computer Science",
+      "facultySlug": "mathematics-computer-science",
+      "level": "Bachelor",
+      "levelCategory": "Bachelor",
+      "duration": "3 years",
+      "ects": "180 ECTS",
+      "status": "Accredited",
+      "overview": "Complexity theory, formal methods, graph algorithms, and cryptographic protocol design.",
+      "details": {
+        "studyLevel": "Bachelor",
+        "duration": "3 years",
+        "ectsCredits": 180,
+        "language": "Serbian",
+        "mode": "Full-time",
+        "faculty": "Mathematics and Computer Science",
+        "accreditation": "Accredited"
+      },
+      "studyStructure": [
+        {
+          "yearNumber": 1,
+          "yearTitle": "YEAR 1 – FOUNDATIONAL PRINCIPLES",
+          "semesters": [
+            {
+              "number": 1,
+              "title": "Semester 1 • Winter",
+              "courses": [
+                "Discrete Mathematics",
+                "Theory of Computation"
+              ]
+            },
+            {
+              "number": 2,
+              "title": "Semester 2 • Summer",
+              "courses": [
+                "Cryptography & Number Theory"
+              ]
+            }
+          ]
+        },
+        {
+          "yearNumber": 2,
+          "yearTitle": "YEAR 2 – CORE DISCIPLINE",
+          "semesters": [
+            {
+              "number": 3,
+              "title": "Semester 3 • Winter",
+              "courses": [
+                "Algorithm Design",
+                "Computational Complexity"
+              ]
+            },
+            {
+              "number": 4,
+              "title": "Semester 4 • Summer",
+              "courses": [
+                "Formal Languages & Automata"
+              ]
+            }
+          ]
+        },
+        {
+          "yearNumber": 3,
+          "yearTitle": "YEAR 3 – ADVANCED SPECIALIZATION",
+          "semesters": [
+            {
+              "number": 5,
+              "title": "Semester 5 • Winter",
+              "courses": [
+                "Quantum Computing Introduction"
+              ]
+            },
+            {
+              "number": 6,
+              "title": "Semester 6 • Summer",
+              "courses": [
+                "Research Project"
+              ]
+            }
+          ]
+        }
+      ],
+      "careerOpportunities": [
+        {
+          "title": "Cryptographer",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Algorithm Engineer",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Security Researcher",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Software Architect",
+          "icon": "Briefcase"
+        }
+      ]
+    },
+    {
+      "id": "master-financial-mathematics",
+      "slug": "master-financial-mathematics",
+      "title": "Financial Mathematics & Actuarial Science",
+      "faculty": "Faculty of Mathematics and Computer Science",
+      "facultySlug": "mathematics-computer-science",
+      "level": "Master",
+      "levelCategory": "Master",
+      "duration": "2 years",
+      "ects": "120 ECTS",
+      "status": "Accredited",
+      "overview": "Advanced risk modeling, quantitative finance, pricing derivatives, and actuarial computations.",
+      "details": {
+        "studyLevel": "Master",
+        "duration": "2 years",
+        "ectsCredits": 120,
+        "language": "Serbian",
+        "mode": "Full-time",
+        "faculty": "Mathematics and Computer Science",
+        "accreditation": "Accredited"
+      },
+      "studyStructure": [
+        {
+          "yearNumber": 1,
+          "yearTitle": "YEAR 1 – FOUNDATIONAL PRINCIPLES",
+          "semesters": [
+            {
+              "number": 1,
+              "title": "Semester 1 • Winter",
+              "courses": [
+                "Stochastic Calculus",
+                "Derivative Pricing Models"
+              ]
+            },
+            {
+              "number": 2,
+              "title": "Semester 2 • Summer",
+              "courses": [
+                "Risk Modeling & VaR",
+                "Actuarial Mathematics"
+              ]
+            }
+          ]
+        },
+        {
+          "yearNumber": 2,
+          "yearTitle": "YEAR 2 – ADVANCED SPECIALIZATION",
+          "semesters": [
+            {
+              "number": 3,
+              "title": "Semester 3 • Winter",
+              "courses": [
+                "Quantitative Portfolio Theory",
+                "Financial Time Series"
+              ]
+            },
+            {
+              "number": 4,
+              "title": "Semester 4 • Summer",
+              "courses": [
+                "Computational Finance Lab",
+                "Master Thesis"
+              ]
+            }
+          ]
+        }
+      ],
+      "careerOpportunities": [
+        {
+          "title": "Quantitative Analyst",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Actuary",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Risk Manager",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Financial Engineer",
+          "icon": "Briefcase"
+        }
+      ]
+    },
+    {
+      "id": "doctoral-mathematics",
+      "slug": "doctoral-mathematics",
+      "title": "Mathematical Sciences",
+      "faculty": "Faculty of Mathematics and Computer Science",
+      "facultySlug": "mathematics-computer-science",
+      "level": "PhD",
+      "levelCategory": "PhD",
+      "duration": "3 years",
+      "ects": "180 ECTS",
+      "status": "Accredited",
+      "overview": "Doctoral research program focused on topology, algebra, analysis, and applied computational mathematics.",
+      "details": {
+        "studyLevel": "PhD",
+        "duration": "3 years",
+        "ectsCredits": 180,
+        "language": "Serbian",
+        "mode": "Full-time",
+        "faculty": "Mathematics and Computer Science",
+        "accreditation": "Accredited"
+      },
+      "studyStructure": [
+        {
+          "yearNumber": 1,
+          "yearTitle": "YEAR 1 – FOUNDATIONAL PRINCIPLES",
+          "semesters": [
+            {
+              "number": 1,
+              "title": "Semester 1 • Winter",
+              "courses": [
+                "Advanced Algebra",
+                "Topology"
+              ]
+            },
+            {
+              "number": 2,
+              "title": "Semester 2 • Summer",
+              "courses": [
+                "Functional Analysis"
+              ]
+            }
+          ]
+        },
+        {
+          "yearNumber": 2,
+          "yearTitle": "YEAR 2 – CORE DISCIPLINE",
+          "semesters": [
+            {
+              "number": 3,
+              "title": "Semester 3 • Winter",
+              "courses": [
+                "Applied Computational Mathematics",
+                "Research Methodology"
+              ]
+            },
+            {
+              "number": 4,
+              "title": "Semester 4 • Summer",
+              "courses": [
+                "Doctoral Seminar I"
+              ]
+            }
+          ]
+        },
+        {
+          "yearNumber": 3,
+          "yearTitle": "YEAR 3 – ADVANCED SPECIALIZATION",
+          "semesters": [
+            {
+              "number": 5,
+              "title": "Semester 5 • Winter",
+              "courses": [
+                "Doctoral Seminar II"
+              ]
+            },
+            {
+              "number": 6,
+              "title": "Semester 6 • Summer",
+              "courses": [
+                "Dissertation Research"
+              ]
+            }
+          ]
+        }
+      ],
+      "careerOpportunities": [
+        {
+          "title": "University Professor",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Mathematics Researcher",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Senior Quantitative Analyst",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Scientific Computing Lead",
+          "icon": "Briefcase"
+        }
+      ]
+    },
+    {
+      "id": "general-psychology",
+      "slug": "general-psychology",
+      "title": "Psychology (General & Applied)",
+      "faculty": "Faculty of Psychology",
+      "facultySlug": "psychology",
+      "level": "Bachelor",
+      "levelCategory": "Bachelor",
+      "duration": "4 years",
+      "ects": "240 ECTS",
+      "status": "Accredited",
+      "overview": "Foundation in developmental, cognitive, social, and physiological psychology, testing, and research design.",
+      "details": {
+        "studyLevel": "Bachelor",
+        "duration": "4 years",
+        "ectsCredits": 240,
+        "language": "Serbian",
+        "mode": "Full-time",
+        "faculty": "Psychology",
+        "accreditation": "Accredited"
+      },
+      "studyStructure": [
+        {
+          "yearNumber": 1,
+          "yearTitle": "YEAR 1 – FOUNDATIONAL PRINCIPLES",
+          "semesters": [
+            {
+              "number": 1,
+              "title": "Semester 1 • Winter",
+              "courses": [
+                "Introduction to Psychology"
+              ]
+            },
+            {
+              "number": 2,
+              "title": "Semester 2 • Summer",
+              "courses": [
+                "Cognitive Psychology"
+              ]
+            }
+          ]
+        },
+        {
+          "yearNumber": 2,
+          "yearTitle": "YEAR 2 – CORE DISCIPLINE",
+          "semesters": [
+            {
+              "number": 3,
+              "title": "Semester 3 • Winter",
+              "courses": [
+                "Developmental Psychology"
+              ]
+            },
+            {
+              "number": 4,
+              "title": "Semester 4 • Summer",
+              "courses": [
+                "Personality Theories"
+              ]
+            }
+          ]
+        },
+        {
+          "yearNumber": 3,
+          "yearTitle": "YEAR 3 – CORE DISCIPLINE",
+          "semesters": [
+            {
+              "number": 5,
+              "title": "Semester 5 • Winter",
+              "courses": [
+                "Social Psychology"
+              ]
+            },
+            {
+              "number": 6,
+              "title": "Semester 6 • Summer",
+              "courses": [
+                "Psychological Assessment"
+              ]
+            }
+          ]
+        },
+        {
+          "yearNumber": 4,
+          "yearTitle": "YEAR 4 – ADVANCED SPECIALIZATION",
+          "semesters": [
+            {
+              "number": 7,
+              "title": "Semester 7 • Winter",
+              "courses": [
+                "Research Methods & Statistics"
+              ]
+            },
+            {
+              "number": 8,
+              "title": "Semester 8 • Summer",
+              "courses": [
+                "Applied Psychology Practicum"
+              ]
+            }
+          ]
+        }
+      ],
+      "careerOpportunities": [
+        {
+          "title": "School Psychologist",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "HR Specialist",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Counselor",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Research Assistant",
+          "icon": "Briefcase"
+        }
+      ]
+    },
+    {
+      "id": "organizational-psychology",
+      "slug": "organizational-psychology",
+      "title": "Organizational & HR Psychology",
+      "faculty": "Faculty of Psychology",
+      "facultySlug": "psychology",
+      "level": "Bachelor",
+      "levelCategory": "Bachelor",
+      "duration": "3 years",
+      "ects": "180 ECTS",
+      "status": "Accredited",
+      "overview": "Workplace behavior, talent development, employee wellbeing, leadership assessment, and organizational culture.",
+      "details": {
+        "studyLevel": "Bachelor",
+        "duration": "3 years",
+        "ectsCredits": 180,
+        "language": "Serbian",
+        "mode": "Full-time",
+        "faculty": "Psychology",
+        "accreditation": "Accredited"
+      },
+      "studyStructure": [
+        {
+          "yearNumber": 1,
+          "yearTitle": "YEAR 1 – FOUNDATIONAL PRINCIPLES",
+          "semesters": [
+            {
+              "number": 1,
+              "title": "Semester 1 • Winter",
+              "courses": [
+                "Organizational Behavior",
+                "Industrial Psychology"
+              ]
+            },
+            {
+              "number": 2,
+              "title": "Semester 2 • Summer",
+              "courses": [
+                "Recruitment & Selection"
+              ]
+            }
+          ]
+        },
+        {
+          "yearNumber": 2,
+          "yearTitle": "YEAR 2 – CORE DISCIPLINE",
+          "semesters": [
+            {
+              "number": 3,
+              "title": "Semester 3 • Winter",
+              "courses": [
+                "Training & Development",
+                "Leadership Psychology"
+              ]
+            },
+            {
+              "number": 4,
+              "title": "Semester 4 • Summer",
+              "courses": [
+                "Workplace Wellbeing"
+              ]
+            }
+          ]
+        },
+        {
+          "yearNumber": 3,
+          "yearTitle": "YEAR 3 – ADVANCED SPECIALIZATION",
+          "semesters": [
+            {
+              "number": 5,
+              "title": "Semester 5 • Winter",
+              "courses": [
+                "Change Management"
+              ]
+            },
+            {
+              "number": 6,
+              "title": "Semester 6 • Summer",
+              "courses": [
+                "HR Analytics Practicum"
+              ]
+            }
+          ]
+        }
+      ],
+      "careerOpportunities": [
+        {
+          "title": "Organizational Psychologist",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "HR Manager",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Talent Development Specialist",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "People Analytics Consultant",
+          "icon": "Briefcase"
+        }
+      ]
+    },
+    {
+      "id": "master-clinical-psychology",
+      "slug": "master-clinical-psychology",
+      "title": "Clinical Psychology and Psychotherapy",
+      "faculty": "Faculty of Psychology",
+      "facultySlug": "psychology",
+      "level": "Master",
+      "levelCategory": "Master",
+      "duration": "1 year",
+      "ects": "60 ECTS",
+      "status": "Accredited",
+      "overview": "Advanced training in psychological diagnostics, clinical intervention, and counseling psychology.",
+      "details": {
+        "studyLevel": "Master",
+        "duration": "1 year",
+        "ectsCredits": 60,
+        "language": "Serbian",
+        "mode": "Full-time",
+        "faculty": "Psychology",
+        "accreditation": "Accredited"
+      },
+      "studyStructure": [
+        {
+          "yearNumber": 1,
+          "yearTitle": "YEAR 1 – FOUNDATIONAL PRINCIPLES",
+          "semesters": [
+            {
+              "number": 1,
+              "title": "Semester 1 • Winter",
+              "courses": [
+                "Clinical Diagnostics",
+                "Psychotherapy Approaches",
+                "Counseling Psychology",
+                "Psychopathology"
+              ]
+            },
+            {
+              "number": 2,
+              "title": "Semester 2 • Summer",
+              "courses": [
+                "Clinical Assessment Lab",
+                "Family & Group Therapy",
+                "Ethics in Clinical Practice",
+                "Supervised Clinical Practicum"
+              ]
+            }
+          ]
+        }
+      ],
+      "careerOpportunities": [
+        {
+          "title": "Clinical Psychologist",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Psychotherapist",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Mental Health Counselor",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Hospital Psychologist",
+          "icon": "Briefcase"
+        }
+      ]
+    },
+    {
+      "id": "doctoral-psychology",
+      "slug": "doctoral-psychology",
+      "title": "Psychology",
+      "faculty": "Faculty of Psychology",
+      "facultySlug": "psychology",
+      "level": "PhD",
+      "levelCategory": "PhD",
+      "duration": "3 years",
+      "ects": "180 ECTS",
+      "status": "Accredited",
+      "overview": "Doctoral dissertation research in neuropsychology, health psychology, and behavioral science.",
+      "details": {
+        "studyLevel": "PhD",
+        "duration": "3 years",
+        "ectsCredits": 180,
+        "language": "Serbian",
+        "mode": "Full-time",
+        "faculty": "Psychology",
+        "accreditation": "Accredited"
+      },
+      "studyStructure": [
+        {
+          "yearNumber": 1,
+          "yearTitle": "YEAR 1 – FOUNDATIONAL PRINCIPLES",
+          "semesters": [
+            {
+              "number": 1,
+              "title": "Semester 1 • Winter",
+              "courses": [
+                "Neuropsychology Research",
+                "Health Psychology"
+              ]
+            },
+            {
+              "number": 2,
+              "title": "Semester 2 • Summer",
+              "courses": [
+                "Behavioral Science Methods"
+              ]
+            }
+          ]
+        },
+        {
+          "yearNumber": 2,
+          "yearTitle": "YEAR 2 – CORE DISCIPLINE",
+          "semesters": [
+            {
+              "number": 3,
+              "title": "Semester 3 • Winter",
+              "courses": [
+                "Advanced Statistics",
+                "Research Methodology"
+              ]
+            },
+            {
+              "number": 4,
+              "title": "Semester 4 • Summer",
+              "courses": [
+                "Doctoral Seminar I"
+              ]
+            }
+          ]
+        },
+        {
+          "yearNumber": 3,
+          "yearTitle": "YEAR 3 – ADVANCED SPECIALIZATION",
+          "semesters": [
+            {
+              "number": 5,
+              "title": "Semester 5 • Winter",
+              "courses": [
+                "Doctoral Seminar II"
+              ]
+            },
+            {
+              "number": 6,
+              "title": "Semester 6 • Summer",
+              "courses": [
+                "Dissertation Research"
+              ]
+            }
+          ]
+        }
+      ],
+      "careerOpportunities": [
+        {
+          "title": "University Professor",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Clinical Researcher",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Neuropsychologist",
+          "icon": "Briefcase"
+        },
+        {
+          "title": "Health Psychology Consultant",
+          "icon": "Briefcase"
+        }
+      ]
+    }
+  ]
+}

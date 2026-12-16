@@ -3,6 +3,7 @@ import facultiesRaw from "./faculties.json";
 import professorsRaw from "./professors.json";
 import universityRaw from "./university.json";
 import programsRaw from "./programs.json";
+import facultyProgramsRaw from "./facultyPrograms.json";
 import newsEventsRaw from "./newsEvents.json";
 import homeDataRaw from "./homeData.json";
 
@@ -141,9 +142,17 @@ export function getFacultyBySlug(slug: string): FacultyDetail | undefined {
   return facultiesData[slug];
 }
 
+// Faculty detail pages keep their own programme list, separate from the
+// 19-program public catalogue above (owner decision). Those programmes are
+// not added to programsData, so the Programs page catalogue stays at 19;
+// they only resolve here so every faculty programme link opens its own
+// correct detail page instead of falling back to the first catalogue entry.
+export const facultyProgramsData = facultyProgramsRaw.programs as unknown as typeof programsData.programs;
+
 export function getProgramBySlug(slug: string) {
   return (
     programsData.programs.find((p) => p.slug === slug || p.id === slug) ||
+    facultyProgramsData.find((p) => p.slug === slug || p.id === slug) ||
     programsData.programs[0]
   );
 }
