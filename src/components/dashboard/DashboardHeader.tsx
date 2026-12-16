@@ -39,14 +39,30 @@ export default function DashboardHeader({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  const role = user.role?.toLowerCase() || "";
+  const isAdmin = role.includes("admin") || user.id.startsWith("ADM");
+  const isTeacher =
+    role.includes("teacher") ||
+    role.includes("professor") ||
+    role.includes("faculty") ||
+    user.id.startsWith("FAC");
+
   const getSettingsHref = () => {
-    if (user.role?.toLowerCase().includes("admin") || user.id.startsWith("ADM")) {
-      return "/dashboard/admin/settings";
-    }
-    if (user.role?.toLowerCase().includes("teacher") || user.id.startsWith("FAC")) {
-      return "/dashboard/teacher";
-    }
+    if (isAdmin) return "/dashboard/admin/settings";
+    if (isTeacher) return "/dashboard/teacher/settings";
     return "/dashboard/student/settings";
+  };
+
+  const getMessagesHref = () => {
+    if (isAdmin) return "/dashboard/admin/messages";
+    if (isTeacher) return "/dashboard/teacher/messages";
+    return "/dashboard/student/messages";
+  };
+
+  const getNotificationsHref = () => {
+    if (isAdmin) return "/dashboard/admin/announcements";
+    if (isTeacher) return "/dashboard/teacher/announcements";
+    return "/dashboard/student/notices";
   };
 
   return (
@@ -68,12 +84,9 @@ export default function DashboardHeader({
 
         <Link
           href={
-            user.role?.toLowerCase().includes("admin") || user.id.startsWith("ADM")
+            isAdmin
               ? "/dashboard/admin"
-              : user.role?.toLowerCase().includes("professor") ||
-                user.role?.toLowerCase().includes("faculty") ||
-                user.role?.toLowerCase().includes("teacher") ||
-                user.id.startsWith("FAC")
+              : isTeacher
               ? "/dashboard/teacher"
               : "/dashboard/student"
           }
@@ -100,30 +113,32 @@ export default function DashboardHeader({
         </button>
 
         {/* Notifications */}
-        <button
-          type="button"
+        <Link
+          href={getNotificationsHref()}
           onClick={onNotificationClick}
           className="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center relative transition"
           title="Notifications"
+          aria-label="Notifications"
         >
           <Bell className="w-4 h-4" />
           {unreadNotifications > 0 && (
             <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-amber-500 ring-2 ring-white" />
           )}
-        </button>
+        </Link>
 
         {/* Messages */}
-        <button
-          type="button"
+        <Link
+          href={getMessagesHref()}
           onClick={onMessageClick}
           className="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center relative transition"
           title="Messages"
+          aria-label="Messages"
         >
           <Mail className="w-4 h-4" />
           {unreadMessages > 0 && (
             <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-red-500 ring-2 ring-white" />
           )}
-        </button>
+        </Link>
 
         <div className="h-6 w-px bg-slate-200 mx-0.5 hidden sm:block" />
 
