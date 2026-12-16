@@ -15,6 +15,9 @@ import {
   Megaphone,
   BarChart3,
   Settings,
+  FileCheck,
+  TicketCheck,
+  MessageSquare,
 } from "lucide-react";
 import { DashboardNavItem, DashboardUser } from "@/components/dashboard/types";
 
@@ -99,6 +102,24 @@ export const adminNavItems: DashboardNavItem[] = [
     label: "Attendance",
     icon: UserCheck,
     href: "/dashboard/admin/attendance",
+  },
+  {
+    id: "applications",
+    label: "Applications",
+    icon: FileCheck,
+    href: "/dashboard/admin/applications",
+  },
+  {
+    id: "event-attendees",
+    label: "Event Attendees",
+    icon: TicketCheck,
+    href: "/dashboard/admin/event-attendees",
+  },
+  {
+    id: "messages",
+    label: "Messages",
+    icon: MessageSquare,
+    href: "/dashboard/admin/messages",
   },
   {
     id: "documents",

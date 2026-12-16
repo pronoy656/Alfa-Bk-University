@@ -1,5 +1,5 @@
-import AdminAnnouncementsDocumentsView from "@/components/dashboard/admin-dashboard/AdminAnnouncementsDocumentsView";
+import { AdminDocumentsView } from "@/components/dashboard/admin-dashboard";
 
 export default function DocumentsPage() {
-  return <AdminAnnouncementsDocumentsView />;
+  return <AdminDocumentsView />;
 }
