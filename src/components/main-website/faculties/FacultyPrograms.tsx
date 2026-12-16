@@ -81,7 +81,7 @@ export default function FacultyPrograms({
         <div className="flex items-center gap-2 mb-6">
           <span className="h-[2px] w-6 bg-[#2563EB] inline-block" />
           <h3 className="text-xs font-bold tracking-wider text-[#2563EB] uppercase">
-            BACHELOR PROGRAMMES (BSC • 3 YEARS • 180 ECTS)
+            BACHELOR PROGRAMMES (BSC)
           </h3>
         </div>
 
