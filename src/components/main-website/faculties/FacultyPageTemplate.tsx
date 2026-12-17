@@ -47,7 +47,7 @@ export default function FacultyPageTemplate({
       />
 
       {/* 4. CAREERS & INDUSTRY SECTION (WHAT CAN YOU DO WITH THIS DEGREE?) */}
-      <FacultyCareersSection />
+      <FacultyCareersSection facultySlug={faculty.slug} />
 
       {/* 5. MEET OUR PROFESSORS & TEACHING STAFF BANNER */}
       <ProfessorsBanner />

@@ -48,20 +48,92 @@ const facultyKeyInfoMap: Record<string, KeyInfoItem[]> = {
       text: "Applications open for 2026/2027. Contact the faculty office or apply online.",
     },
   ],
+  "management-sports": [
+    {
+      kicker: "WHY STUDY HERE?",
+      text: "Expert faculty and a career-first curriculum.",
+    },
+    {
+      kicker: "WHAT WILL I LEARN?",
+      text: "Sports club leadership, event management, coaching science, sports marketing and federation governance.",
+    },
+    {
+      kicker: "WHAT CAN I BECOME?",
+      text: "Club manager, coach, event manager, federation administrator or sports marketing specialist.",
+    },
+    {
+      kicker: "HOW DO I APPLY?",
+      text: "Applications open for 2026/2027. Contact the faculty office or apply online.",
+    },
+  ],
+  "information-technologies": [
+    {
+      kicker: "WHY STUDY HERE?",
+      text: "Expert faculty and a career-first curriculum.",
+    },
+    {
+      kicker: "WHAT WILL I LEARN?",
+      text: "Software engineering, cloud systems, cybersecurity, artificial intelligence and data analytics.",
+    },
+    {
+      kicker: "WHAT CAN I BECOME?",
+      text: "Software engineer, cloud engineer, cybersecurity specialist, data scientist or systems architect.",
+    },
+    {
+      kicker: "HOW DO I APPLY?",
+      text: "Applications open for 2026/2027. Contact the faculty office or apply online.",
+    },
+  ],
+  "mathematics-computer-science": [
+    {
+      kicker: "WHY STUDY HERE?",
+      text: "Expert faculty and a career-first curriculum.",
+    },
+    {
+      kicker: "WHAT WILL I LEARN?",
+      text: "Applied mathematics, mathematical modeling, algorithms, cryptography and financial mathematics.",
+    },
+    {
+      kicker: "WHAT CAN I BECOME?",
+      text: "Quantitative analyst, actuary, cryptography engineer, algorithm engineer or researcher.",
+    },
+    {
+      kicker: "HOW DO I APPLY?",
+      text: "Applications open for 2026/2027. Contact the faculty office or apply online.",
+    },
+  ],
+  psychology: [
+    {
+      kicker: "WHY STUDY HERE?",
+      text: "Expert faculty and a career-first curriculum.",
+    },
+    {
+      kicker: "WHAT WILL I LEARN?",
+      text: "Clinical, cognitive, developmental and organizational psychology, testing and research design.",
+    },
+    {
+      kicker: "WHAT CAN I BECOME?",
+      text: "Clinical psychologist, counsellor, HR psychologist, educational psychologist or researcher.",
+    },
+    {
+      kicker: "HOW DO I APPLY?",
+      text: "Applications open for 2026/2027. Contact the faculty office or apply online.",
+    },
+  ],
 };
 
 const defaultKeyInfo: KeyInfoItem[] = [
   {
     kicker: "WHY STUDY HERE?",
-    text: "Expert faculty, EU-recognised qualifications and a career-first curriculum.",
+    text: "Expert faculty and a career-first curriculum.",
   },
   {
     kicker: "WHAT WILL I LEARN?",
-    text: "Anglistics, linguistics theory, translation, teaching methodology and cross-cultural communication.",
+    text: "A career-first curriculum combining theory with practical, project-based study.",
   },
   {
     kicker: "WHAT CAN I BECOME?",
-    text: "Translator, teacher, diplomat, communications specialist or language consultant.",
+    text: "A specialist in your field, ready for industry or postgraduate study.",
   },
   {
     kicker: "HOW DO I APPLY?",
